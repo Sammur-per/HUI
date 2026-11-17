@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import {move} from '../web/physics.js';assert.deepEqual(move({x:20,y:20},-100,-100),{x:18,y:18});assert.deepEqual(move({x:290,y:150},10,0),{x:290,y:150});assert.deepEqual(move({x:90,y:330},10,0),{x:100,y:330});console.log('3 physics assertions passed');
