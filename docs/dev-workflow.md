@@ -49,3 +49,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/deploy-android.ps1
 ## 提交和汇报
 
 提交工具、文档和需要审查的截图。build/、config.local.ps1、密钥及 APK 均不提交。完成汇报写明做了什么、如何验证及实际检查输出、与设计文档的差距、未完成项和风险。
+
+部署会先停止应用旧进程再启动。引擎、AndroidRuntime 错误或 Fatal 会返回失败，其他进程内组件 Error 会完整输出并标 WARN，需要人工复核。首次安装的着色器错误应保留日志，冷启动无错不能证明首次运行问题已修复。

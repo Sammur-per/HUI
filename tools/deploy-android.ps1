@@ -50,6 +50,7 @@ try {
     $resolved = Invoke-CheckedProcess $adb @('-s',$Serial,'shell','cmd','package','resolve-activity','--brief',$package) $step
     $activity = $resolved -split '\r?\n' | Where-Object { $_ -match '^[\w.]+/[\w.$]+$' } | Select-Object -Last 1
     if (-not $activity) { throw '找不到启动界面，请检查包名和 APK 安装结果。' }
+    $null = Invoke-CheckedProcess $adb @('-s',$Serial,'shell','am','force-stop',$package) '停止旧进程'
     $started = Invoke-CheckedProcess $adb @('-s',$Serial,'shell','am','start','-W','-n',$activity) $step
     if ($started -match 'Error:|Exception') { throw $started }
     Start-Sleep -Seconds 4
@@ -65,7 +66,12 @@ try {
     $step = '应用错误日志'
     $errors = Invoke-CheckedProcess $adb @('-s',$Serial,'logcat','-d',"--pid=$appPid",'*:E') $step
     Write-Host "应用 Error/Fatal 日志：`n$errors"
-    if ($errors -match '(?m)^\d\d-\d\d.*\s[EF]\s') { throw '应用存在错误，请检查上方日志。' }
+    if ($errors -match '(?m)^\d\d-\d\d.*\sF\s|\sE\s+(godot|AndroidRuntime)\s*:') {
+        throw '检测到引擎错误或致命异常，请检查上方日志。'
+    }
+    if ($errors -match '(?m)^\d\d-\d\d.*\sE\s') {
+        Write-Host 'WARN 进程内存在系统组件 Error 日志，已完整输出，请人工复核。部署完成不代表日志全部无错。'
+    }
     Write-Host "PASS 部署完成，截图：$target"
     exit 0
 } catch {

@@ -15,3 +15,5 @@
 
 2026-11-22 M0：完成规则、设计摘要、视觉规范、Godot 工程、空白主场景和 Android 导出预设。Windows 使用 Godot 4.7.2 验证主场景，实际渲染帧为 960×540 米黄底，见 [运行截图](screenshots/m0-windows.png)。受限会话中出现用户目录写入和系统证书库读取报错，主场景仍完成渲染。Android SDK 和 JDK 路径待确认，对应版本的导出模板待确认，APK 导出、安装、启动与 Android 截图未执行。移动、碰撞、互动、切场、触屏和 AI 尚未实现或验证。
 2026-11-22 工具链：完成独立于 Android 的 check.ps1、Windows 截图、Android 部署脚本和开发流程。PowerShell 5.1 / Godot 4.7.2 检查 4/4 PASS，无效 JSON 和 GDScript 均失败即停。Windows 截图通过并核对米黄底。Android 因 SDK/JDK 路径未确认停止，导出、安装、设备截图与日志采集未实测。
+
+2026-11-22 M0 Android：安装官方 4.7.2.stable Android debug/release 模板并校验 CRC，生成本机 debug keystore。部署脚本成功导出、安装到 Redmi 3b170d7d、冷启动及截图，check 4/4 PASS。最终部署退出 0，保留系统组件 WARN；首次启动着色器错误随后两次冷启动未复现，根因待查。截图见 screenshots/android-20261122-121155.png。

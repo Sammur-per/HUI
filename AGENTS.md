@@ -40,3 +40,6 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 - PowerShell 5.1 的 Start-Process 退出码可能丢失。等待退出前保留进程句柄，并检查标准输出和错误输出。
 - Godot 编辑器会读取用户的 Android 配置。check.ps1 使用 build/ 下的独立用户配置，只需 Godot，避免依赖 Android SDK/JDK。
 - 受限会话可能拒绝 Godot 写入用户目录或读取证书库。这类错误会使检查失败，需要在具备正常本机权限的终端运行。
+
+- Android 导出需要开启 rendering/textures/vram_compression/import_etc2_astc 并指定应用图标。缺图标时 Godot 可能退出码为 0 仍输出 ERROR，需同时检查日志。
+- Redmi 首次运行出现 CopyShaderGLES3 链接错误，随后两次冷启动未复现，尚未确认根因。系统组件也会在应用 PID 下写 Error 日志；部署完整显示日志，引擎错误或 Fatal 失败，其余标 WARN，人工复核。
