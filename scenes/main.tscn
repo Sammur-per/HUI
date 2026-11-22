@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/forest_world.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/forest_visual.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/core/player.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/core/fox_visual.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/sprint_button.gd" id="6"]
 [sub_resource type="CircleShape2D" id="Footprint"]
 radius = 13.0
 
@@ -44,3 +45,8 @@ position_smoothing_enabled = true
 layout_mode = 0
 mouse_filter = 2
 script = ExtResource("5")
+
+[node name="SprintButton" type="Control" parent="HUD"]
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("6")

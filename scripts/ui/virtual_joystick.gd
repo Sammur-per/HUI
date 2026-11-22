@@ -1,6 +1,7 @@
 class_name HuiJoystick
 extends Control
 
+signal session_ended
 var direction := Vector2.ZERO
 var finger := -1
 var mouse_active := false
@@ -38,7 +39,7 @@ func _notification(what: int) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if event.pressed and finger == -1 and event.position.distance_to(center) <= radius:
+		if event.pressed and not event.canceled and finger == -1 and event.position.distance_to(center) <= radius:
 			finger = event.index
 			_update_knob(event.position)
 		elif not event.pressed and event.index == finger:
@@ -63,11 +64,14 @@ func _update_knob(point: Vector2) -> void:
 	queue_redraw()
 
 func _reset() -> void:
+	var was_active := finger >= 0 or mouse_active
 	finger = -1
 	mouse_active = false
 	knob = Vector2.ZERO
 	direction = Vector2.ZERO
 	queue_redraw()
+	if was_active:
+		session_ended.emit()
 
 func _draw() -> void:
 	if radius <= 0:

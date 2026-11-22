@@ -24,7 +24,7 @@ func animate(facing: Vector2, speed: float, delta: float) -> void:
 	if facing.x != 0:
 		sprite.frame = 2 if facing.x < 0 else 3
 	if speed > 0.05:
-		phase += delta * settings.walk_frequency * clampf(speed, 0.4, 1.0)
+		phase += delta * settings.walk_frequency * clampf(speed, 0.4, 3.0)
 		sprite.rotation = sin(phase) * deg_to_rad(settings.sway_degrees)
 		sprite.position.y = -settings.height * 0.38 - absf(sin(phase)) * settings.bob_height
 	else:

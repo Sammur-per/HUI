@@ -19,8 +19,9 @@ static func point(value: Variant, bounds: Vector2) -> bool:
 
 static func validate_tuning(data: Dictionary) -> bool:
 	var ranges := {
-		"player": {"move_speed": [30, 500], "collision_radius": [5, 30]},
+		"player": {"move_speed": [30, 500], "collision_radius": [5, 30], "sprint_speed_multiplier": [1, 3], "sprint_accel_time": [0.01, 2], "sprint_decel_time": [0.01, 2]},
 		"joystick": {"radius": [48, 140], "knob_radius": [16, 60], "deadzone": [0, 0.8], "margin": [8, 100]},
+		"sprint": {"sprint_button_size": [64, 160], "sprint_button_margin": [8, 150]},
 		"camera": {"smoothing_speed": [0.5, 30], "zoom": [0.75, 2]},
 		"fox": {"height": [50, 160], "walk_frequency": [1, 20], "bob_height": [0, 8], "sway_degrees": [0, 10]},
 		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}

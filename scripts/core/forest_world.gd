@@ -11,6 +11,7 @@ var sample_distance := 0.0
 var previous_position := Vector2.ZERO
 var collision_frames := 0
 var last_sample_tick := 0
+var sprint_frames := 0
 
 func _ready() -> void:
 	tuning = Data.read_json("res://data/tuning.json")
@@ -36,6 +37,10 @@ func _ready() -> void:
 	var joystick: HuiJoystick = $HUD/VirtualJoystick
 	joystick.configure(tuning.joystick)
 	player.joystick = joystick
+	var sprint: SprintButton = $HUD/SprintButton
+	sprint.configure(tuning.sprint)
+	player.sprint_button = sprint
+	joystick.session_ended.connect(player.interrupt_input)
 	var camera: Camera2D = $Actors/Player/Camera2D
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = tuning.camera.smoothing_speed
@@ -48,7 +53,7 @@ func _ready() -> void:
 	print("HUI_READY map=", map_size, " spawn=", player.position, " viewport=", get_viewport_rect().size)
 
 func _configure_keyboard() -> void:
-	var keys := {"move_left": KEY_A, "move_right": KEY_D, "move_up": KEY_W, "move_down": KEY_S}
+	var keys := {"move_left": KEY_A, "move_right": KEY_D, "move_up": KEY_W, "move_down": KEY_S, "sprint": KEY_SHIFT}
 	for action in keys:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -106,12 +111,7 @@ func _process(_delta: float) -> void:
 	var wall_delta := (tick - last_sample_tick) / 1000000.0
 	last_sample_tick = tick
 	if not is_instance_valid(player) or not DisplayServer.window_is_focused():
-		sample_elapsed = 0
-		sample_frames.clear()
-		sample_distance = 0
-		collision_frames = 0
-		if is_instance_valid(player):
-			previous_position = player.position
+		_reset_sample()
 		return
 	sample_elapsed += wall_delta
 	sample_frames.append(wall_delta * 1000)
@@ -119,12 +119,29 @@ func _process(_delta: float) -> void:
 	previous_position = player.position
 	if player.get_slide_collision_count() > 0:
 		collision_frames += 1
+	if player.sprint_requested:
+		sprint_frames += 1
 	if sample_elapsed >= tuning.performance.sample_interval_seconds:
 		sample_frames.sort()
 		var p95 := sample_frames[mini(int(sample_frames.size() * 0.95), sample_frames.size() - 1)]
 		var average := sample_frames.size() / sample_elapsed
-		print("HUI_PERF fps=%.2f p95_ms=%.2f max_ms=%.2f frames=%d seconds=%.2f distance=%.1f collisions=%d position=(%.1f,%.1f)" % [average, p95, sample_frames[-1], sample_frames.size(), sample_elapsed, sample_distance, collision_frames, player.position.x, player.position.y])
+		print("HUI_PERF fps=%.2f p95_ms=%.2f max_ms=%.2f frames=%d seconds=%.2f distance=%.1f collisions=%d sprint_frames=%d position=(%.1f,%.1f)" % [average, p95, sample_frames[-1], sample_frames.size(), sample_elapsed, sample_distance, collision_frames, sprint_frames, player.position.x, player.position.y])
 		sample_elapsed = 0
 		sample_frames.clear()
 		sample_distance = 0
 		collision_frames = 0
+		sprint_frames = 0
+
+func _reset_sample() -> void:
+	last_sample_tick = Time.get_ticks_usec()
+	sample_elapsed = 0
+	sample_frames.clear()
+	sample_distance = 0
+	collision_frames = 0
+	sprint_frames = 0
+	if is_instance_valid(player):
+		previous_position = player.position
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED]:
+		_reset_sample()
