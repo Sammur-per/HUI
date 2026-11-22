@@ -48,9 +48,22 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
 	camera.reset_smoothing()
+	WorldState.state_replaced.connect(_restore_player)
+	SaveService.before_save.connect(_sync_position)
+	SaveService.load_game()
+	_restore_player()
 	set_process(OS.is_debug_build())
 	last_sample_tick = Time.get_ticks_usec()
 	print("HUI_READY map=", map_size, " spawn=", player.position, " viewport=", get_viewport_rect().size)
+
+func _sync_position() -> void:
+	if is_instance_valid(player):
+		WorldState.update_player_position(player.position)
+
+func _restore_player() -> void:
+	player.position = WorldState.get_player_position()
+	previous_position = player.position
+	player.get_node("Camera2D").reset_smoothing()
 
 func _configure_keyboard() -> void:
 	var keys := {"move_left": KEY_A, "move_right": KEY_D, "move_up": KEY_W, "move_down": KEY_S, "sprint": KEY_SHIFT}

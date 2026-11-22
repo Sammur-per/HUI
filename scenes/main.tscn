@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/forest_world.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/forest_visual.gd" id="2"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://scripts/core/fox_visual.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/ui/sprint_button.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/core/time_director.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/core/developer_controls.gd" id="8"]
 [sub_resource type="CircleShape2D" id="Footprint"]
 radius = 13.0
 
@@ -39,6 +41,9 @@ position_smoothing_enabled = true
 
 [node name="ScentLayer" type="Node2D" parent="."]
 
+[node name="TimeDirector" type="Node" parent="."]
+script = ExtResource("7")
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="VirtualJoystick" type="Control" parent="HUD"]
@@ -50,3 +55,6 @@ script = ExtResource("5")
 layout_mode = 0
 mouse_filter = 2
 script = ExtResource("6")
+
+[node name="DeveloperControls" type="Node" parent="HUD"]
+script = ExtResource("8")

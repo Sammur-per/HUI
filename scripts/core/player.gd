@@ -1,6 +1,7 @@
 class_name FoxPlayer
 extends CharacterBody2D
 
+@onready var _world_state: Node = get_node("/root/WorldState")
 var joystick: HuiJoystick
 var move_speed: float
 var facing := Vector2.DOWN
@@ -47,6 +48,7 @@ func _physics_process(delta: float) -> void:
 	current_speed = move_toward(current_speed, target_speed, move_speed * (sprint_multiplier - 1.0) * delta / transition_time)
 	velocity = direction.limit_length() * current_speed
 	move_and_slide()
+	_world_state.update_player_position(position)
 	if direction.length_squared() > 0.001:
 		if absf(direction.x) > absf(direction.y):
 			facing = Vector2(signf(direction.x), 0)

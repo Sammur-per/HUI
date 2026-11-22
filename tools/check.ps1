@@ -20,9 +20,9 @@ try {
     $step = 'b) GDScript 解析'
     $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--editor','--import') '工程导入' 90 -GodotOutput
     $scripts = @(Get-ChildItem $ProjectRoot -Filter *.gd -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](\.godot|build|dist|\.git)[\\/]' })
-    foreach ($script in $scripts) {
-        $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--check-only','--script',$script.FullName) "解析 $($script.Name)" 30 -GodotOutput
-    }
+    $paths = @($scripts | ForEach-Object { 'res://' + $_.FullName.Substring($ProjectRoot.Length + 1).Replace('\', '/') })
+    ConvertTo-Json -InputObject $paths | Set-Content -Encoding UTF8 (Join-Path $BuildRoot 'check-script-paths.json')
+    $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_scripts.gd')) 'GDScript 工程上下文解析' 60 -GodotOutput
     Write-Host "PASS b) GDScript 解析（$($scripts.Count) 个脚本，含工程导入）"
     $passed++
     $step = 'c) 主场景启动'
@@ -35,11 +35,18 @@ try {
     }
     Write-Host 'PASS d) 约定目录（8/8）'
     $passed++
-    Write-Host 'PASS 汇总：4/4 检查通过'
+    $step = 'e) events.json 格式与存档读写一致性'
+    $result = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'verify_m2.gd')) 'M2 无头数据验证' 60 -GodotOutput
+    if ($result -notmatch 'M2_TEST PASS assertions=') { throw 'M2 测试未输出成功标记，请查看 build 日志。' }
+    $sceneResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m2_scene.gd'),'--quit-after','1000') 'M2 场景接线验证' 30 -GodotOutput
+    if ($sceneResult -notmatch 'M2_SCENE PASS assertions=') { throw 'M2 场景测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS e) events.json 格式与存档读写一致性（含坏档、非法事件、写入失败）'
+    $passed++
+    Write-Host 'PASS 汇总：5/5 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/4 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/5 已通过，后续检查已停止"
     exit 1
 }
 
