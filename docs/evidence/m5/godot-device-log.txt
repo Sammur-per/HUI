@@ -73,7 +73,7 @@
 11-22 23:33:06.983 16609 11907 I godot   : HUI_PERF fps=59.17 p95_ms=17.76 max_ms=33.21 frames=592 seconds=10.00 distance=0.0 collisions=0 sprint_frames=0 scent_frames=0 visible_scent_frames=0 choice_frames=0 position=(1843.2,1131.6)
 11-22 23:33:17.572 27780 20897 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 11-22 23:33:17.724 27780 20897 I godot   : OpenGL API OpenGL ES 3.2 V@0615.99 (GIT@35ebe05c3f, Iffba89f8fb, 1753433034) (Date:07/25/25) - Compatibility - Using Device: Qualcomm - Adreno (TM) 710
-11-22 23:33:17.779 27780 20897 I godot   : 
+11-22 23:33:17.779 27780 20897 I godot   :
 11-22 23:33:19.410 27780 20897 I godot   : HUI_SAVE loaded act=4 position=(1843.219, 1131.619) events=14
 11-22 23:33:19.531 27780 20897 I godot   : HUI_READY map=(2560.0, 1440.0) spawn=(1843.219, 1131.619) viewport=(1600.0, 720.0)
 11-22 23:33:23.561 27780 20897 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
@@ -123,6 +123,6 @@
 11-22 23:40:15.482 27780 20897 I godot   : HUI_SAVE saved act=4 position=(1937.973, 788.9111) events=14
 11-22 23:40:17.006  7448 22692 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 11-22 23:40:17.171  7448 22692 I godot   : OpenGL API OpenGL ES 3.2 V@0615.99 (GIT@35ebe05c3f, Iffba89f8fb, 1753433034) (Date:07/25/25) - Compatibility - Using Device: Qualcomm - Adreno (TM) 710
-11-22 23:40:17.224  7448 22692 I godot   : 
+11-22 23:40:17.224  7448 22692 I godot   :
 11-22 23:40:18.680  7448 22692 I godot   : HUI_SAVE loaded act=4 position=(1937.973, 788.9111) events=14
 11-22 23:40:18.795  7448 22692 I godot   : HUI_READY map=(2560.0, 1440.0) spawn=(1937.973, 788.9111) viewport=(1600.0, 720.0)
