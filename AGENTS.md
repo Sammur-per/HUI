@@ -43,3 +43,10 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 
 - Android 导出需要开启 rendering/textures/vram_compression/import_etc2_astc 并指定应用图标。缺图标时 Godot 可能退出码为 0 仍输出 ERROR，需同时检查日志。
 - Redmi 首次运行出现 CopyShaderGLES3 链接错误，随后两次冷启动未复现，尚未确认根因。系统组件也会在应用 PID 下写 Error 日志；部署完整显示日志，引擎错误或 Fatal 失败，其余标 WARN，人工复核。
+
+- Godot 4.7.2 已有原生 VirtualJoystick 类，项目摇杆使用 HuiJoystick 避免重名。
+- 仅导出所选场景时，数据辅助脚本在真机 APK 中曾缺失。导出预设使用明确的游戏资源清单，新增运行时资源必须同步清单，并实际验证 APK 数据加载。
+- M1 性能采样使用 Time.get_ticks_usec 的真实帧间隔；无头固定帧测试只能验证行为，不能作为真机帧率证据。
+
+- 本机 SDK 的 API 37 平台目录实际名为 android-37.0。编译临时真机输入测试工具时应先确认 android.jar 的实际位置。
+- 后台恢复首个帧率窗口可能含恢复绘制延迟，需要单独记录，持续前台移动采样不能混入后台切换时段。

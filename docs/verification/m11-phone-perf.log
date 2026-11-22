@@ -1,0 +1,98 @@
+11-22 12:59:57.854 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:01.854 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.47 max_ms=20.76 frames=601 seconds=10.02 distance=45.4 collisions=234 sprint_frames=241 position=(2001.6,667.4)
+11-22 13:00:06.403 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:00:08.470 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:11.854 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.28 max_ms=18.63 frames=600 seconds=10.00 distance=649.5 collisions=438 sprint_frames=476 position=(1957.4,37.0)
+11-22 13:00:17.003 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:00:19.069 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:21.870 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.34 max_ms=21.32 frames=601 seconds=10.02 distance=573.0 collisions=601 sprint_frames=477 position=(1384.6,37.1)
+11-22 13:00:27.619 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:00:29.669 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:31.886 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.30 max_ms=18.56 frames=601 seconds=10.02 distance=1723.3 collisions=467 sprint_frames=478 position=(115.0,490.5)
+11-22 13:00:38.218 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:00:40.269 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:41.886 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.25 max_ms=19.76 frames=600 seconds=10.00 distance=1245.3 collisions=234 sprint_frames=477 position=(448.4,1402.6)
+11-22 13:00:48.802 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:00:50.818 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:00:51.902 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.39 max_ms=18.70 frames=601 seconds=10.02 distance=1729.6 collisions=8 sprint_frames=480 position=(1947.5,1182.7)
+11-22 13:00:59.368 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:01.368 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:01:01.902 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.25 max_ms=19.02 frames=600 seconds=10.00 distance=1256.5 collisions=277 sprint_frames=480 position=(1827.8,37.1)
+11-22 13:01:09.934 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:11.923 25567 30100 I godot   : HUI_PERF fps=59.97 p95_ms=17.40 max_ms=22.75 frames=601 seconds=10.02 distance=1735.4 collisions=601 sprint_frames=481 position=(92.4,37.1)
+11-22 13:01:11.935 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:01:20.500 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:21.935 25567 30100 I godot   : HUI_PERF fps=60.03 p95_ms=17.15 max_ms=19.09 frames=601 seconds=10.01 distance=1366.0 collisions=200 sprint_frames=514 position=(93.4,1402.9)
+11-22 13:01:22.552 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:01:31.116 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:31.951 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.32 max_ms=20.52 frames=601 seconds=10.02 distance=1846.2 collisions=36 sprint_frames=514 position=(1939.6,1400.9)
+11-22 13:01:33.116 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:01:41.699 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:41.967 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.42 max_ms=21.78 frames=601 seconds=10.02 distance=1364.4 collisions=139 sprint_frames=515 position=(1936.7,37.0)
+11-22 13:01:43.716 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:01:51.983 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.58 max_ms=19.98 frames=601 seconds=10.02 distance=1692.5 collisions=601 sprint_frames=497 position=(244.3,37.1)
+11-22 13:01:52.282 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:01:54.332 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:01.999 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.34 max_ms=20.66 frames=601 seconds=10.02 distance=1519.7 collisions=200 sprint_frames=478 position=(91.6,1403.0)
+11-22 13:02:02.882 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:04.899 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:12.015 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.53 max_ms=20.04 frames=601 seconds=10.02 distance=1457.0 collisions=173 sprint_frames=480 position=(1548.5,1401.4)
+11-22 13:02:13.448 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:15.516 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:22.016 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.54 max_ms=38.65 frames=600 seconds=10.00 distance=1716.5 collisions=0 sprint_frames=476 position=(1935.4,70.3)
+11-22 13:02:24.065 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:26.115 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:32.032 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.34 max_ms=19.37 frames=601 seconds=10.02 distance=1244.6 collisions=592 sprint_frames=478 position=(724.2,37.1)
+11-22 13:02:34.665 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:36.682 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:42.048 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.47 max_ms=20.40 frames=601 seconds=10.02 distance=1730.1 collisions=278 sprint_frames=480 position=(93.5,1135.6)
+11-22 13:02:45.231 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:47.248 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:02:52.048 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.27 max_ms=21.35 frames=600 seconds=10.00 distance=1250.0 collisions=233 sprint_frames=479 position=(1076.1,1401.9)
+11-22 13:02:55.797 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:02:57.814 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:02.064 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.14 max_ms=19.75 frames=601 seconds=10.02 distance=1730.1 collisions=2 sprint_frames=480 position=(1936.2,531.2)
+11-22 13:03:06.364 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:03:08.413 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:12.064 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.36 max_ms=18.58 frames=600 seconds=10.00 distance=1241.2 collisions=456 sprint_frames=477 position=(1189.6,37.1)
+11-22 13:03:16.963 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:03:19.013 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:22.080 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.28 max_ms=21.21 frames=601 seconds=10.02 distance=1725.4 collisions=415 sprint_frames=478 position=(94.3,666.7)
+11-22 13:03:27.563 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:03:29.579 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:32.080 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.13 max_ms=19.34 frames=600 seconds=10.00 distance=1247.8 collisions=234 sprint_frames=479 position=(606.3,1402.3)
+11-22 13:03:38.129 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:03:40.129 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:42.095 25567 30100 I godot   : HUI_PERF fps=60.01 p95_ms=17.32 max_ms=18.89 frames=601 seconds=10.02 distance=1733.5 collisions=0 sprint_frames=481 position=(1937.9,998.4)
+11-22 13:03:48.695 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:03:50.745 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:03:52.096 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.31 max_ms=19.47 frames=600 seconds=10.00 distance=1239.6 collisions=324 sprint_frames=477 position=(1658.5,37.1)
+11-22 13:03:59.295 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:01.311 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:04:02.111 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.44 max_ms=22.14 frames=601 seconds=10.02 distance=1730.1 collisions=552 sprint_frames=480 position=(91.8,200.3)
+11-22 13:04:09.878 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:11.928 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:04:12.128 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.12 max_ms=20.20 frames=601 seconds=10.02 distance=1243.1 collisions=236 sprint_frames=478 position=(133.1,1402.9)
+11-22 13:04:20.494 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:22.129 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.30 max_ms=19.78 frames=600 seconds=10.00 distance=1803.7 collisions=0 sprint_frames=501 position=(1936.7,1400.9)
+11-22 13:04:22.527 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:04:31.077 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:32.144 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.13 max_ms=20.15 frames=601 seconds=10.02 distance=1364.1 collisions=181 sprint_frames=513 position=(1936.6,37.1)
+11-22 13:04:33.093 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:04:41.643 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:42.160 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.38 max_ms=21.18 frames=601 seconds=10.02 distance=1819.3 collisions=601 sprint_frames=513 position=(117.3,37.1)
+11-22 13:04:43.676 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:04:52.176 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.16 max_ms=21.99 frames=601 seconds=10.02 distance=1389.4 collisions=200 sprint_frames=511 position=(94.9,1403.0)
+11-22 13:04:52.243 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:04:54.244 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:05:02.193 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.43 max_ms=25.11 frames=601 seconds=10.02 distance=1627.7 collisions=123 sprint_frames=481 position=(1722.4,1401.2)
+11-22 13:05:02.792 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:05:04.809 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:05:12.209 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.34 max_ms=22.80 frames=601 seconds=10.02 distance=1579.3 collisions=50 sprint_frames=480 position=(1936.6,37.0)
+11-22 13:05:13.358 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:05:15.392 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:05:22.225 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.36 max_ms=20.26 frames=601 seconds=10.02 distance=1399.0 collisions=601 sprint_frames=479 position=(537.7,37.1)
+11-22 13:05:23.942 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+11-22 13:05:26.008 25567 30100 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 13:05:32.241 25567 30100 I godot   : HUI_PERF fps=60.00 p95_ms=17.11 max_ms=21.29 frames=601 seconds=10.02 distance=1719.9 collisions=226 sprint_frames=477 position=(94.8,1313.1)
+11-22 13:05:34.574 25567 30100 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1

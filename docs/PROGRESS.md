@@ -17,3 +17,7 @@
 2026-11-22 工具链：完成独立于 Android 的 check.ps1、Windows 截图、Android 部署脚本和开发流程。PowerShell 5.1 / Godot 4.7.2 检查 4/4 PASS，无效 JSON 和 GDScript 均失败即停。Windows 截图通过并核对米黄底。Android 因 SDK/JDK 路径未确认停止，导出、安装、设备截图与日志采集未实测。
 
 2026-11-22 M0 Android：安装官方 4.7.2.stable Android debug/release 模板并校验 CRC，生成本机 debug keystore。部署脚本成功导出、安装到 Redmi 3b170d7d、冷启动及截图，check 4/4 PASS。最终部署退出 0，保留系统组件 WARN；首次启动着色器错误随后两次冷启动未复现，根因待查。截图见 screenshots/android-20261122-121155.png。
+
+2026-11-22 M1：完成数据驱动森林、四向绘本幼狐、摇杆/WASD、碰撞和受限平滑相机，手机横屏铺满。M1 普通移动采样 300.46 秒、平均 59.98fps。M1.1 完成独立双指加速与 Shift、平滑变速及中断清零，加速采样 340.49 秒、平均 59.99fps，最大帧间隔 38.65ms。check 4/4 PASS，移动/碰撞/相机/双指/冲刺回归通过，真机后台恢复停止移动和加速。详情见 m1-verification.md。互动、切场和 AI 尚未进入实现与验证。
+
+2026-11-22 M1.1 布局微调：加速直径 96→120，摇杆/加速外缘边距统一为 88，横向采用两侧较大安全区避让量。check 4/4 PASS、双指回归 PASS、Redmi 部署及截图通过。中央狐狸与水岸可见，控件覆盖少量角落树冠。

@@ -1,0 +1,53 @@
+class_name WorldData
+extends RefCounted
+
+static func read_json(path: String) -> Dictionary:
+	var parser := JSON.new()
+	if not FileAccess.file_exists(path):
+		push_error("Missing data file: " + path)
+		return {}
+	if parser.parse(FileAccess.get_file_as_string(path)) != OK or not parser.data is Dictionary:
+		push_error("Invalid JSON object: " + path)
+		return {}
+	return parser.data
+
+static func number(value: Variant, minimum: float, maximum: float) -> bool:
+	return (value is float or value is int) and is_finite(float(value)) and value >= minimum and value <= maximum
+
+static func point(value: Variant, bounds: Vector2) -> bool:
+	return value is Array and value.size() == 2 and number(value[0], 0, bounds.x) and number(value[1], 0, bounds.y)
+
+static func validate_tuning(data: Dictionary) -> bool:
+	var ranges := {
+		"player": {"move_speed": [30, 500], "collision_radius": [5, 30], "sprint_speed_multiplier": [1, 3], "sprint_accel_time": [0.01, 2], "sprint_decel_time": [0.01, 2]},
+		"joystick": {"radius": [48, 140], "knob_radius": [16, 60], "deadzone": [0, 0.8], "margin": [8, 100]},
+		"sprint": {"sprint_button_size": [64, 160], "sprint_button_margin": [8, 150]},
+		"camera": {"smoothing_speed": [0.5, 30], "zoom": [0.75, 2]},
+		"fox": {"height": [50, 160], "walk_frequency": [1, 20], "bob_height": [0, 8], "sway_degrees": [0, 10]},
+		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}
+	}
+	for section in ranges:
+		if not data.get(section) is Dictionary:
+			return false
+		for key in ranges[section]:
+			var limits: Array = ranges[section][key]
+			if not number(data[section].get(key), limits[0], limits[1]):
+				return false
+	return data.joystick.knob_radius < data.joystick.radius
+
+static func validate_map(data: Dictionary) -> bool:
+	if not point(data.get("size"), Vector2(8192, 8192)):
+		return false
+	var bounds := Vector2(data.size[0], data.size[1])
+	if bounds.x < 2000 or bounds.y < 1200 or not point(data.get("spawn"), bounds):
+		return false
+	if not data.get("obstacles") is Array or not number(data.get("decoration_seed"), 0, 2147483647):
+		return false
+	for item in data.obstacles:
+		if not item is Dictionary or not item.get("type") in ["tree", "rock", "water"]:
+			return false
+		if not point(item.get("position"), bounds):
+			return false
+		if not number(item.get("radius"), 12, 300) or not number(item.get("variant"), 0, 3):
+			return false
+	return true
