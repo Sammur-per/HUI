@@ -47,11 +47,16 @@ try {
     if ($chapterResult -notmatch 'M3_TEST PASS assertions=') { throw 'M3 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS f) M3 数据格式与第一幕流程（序章、迁移、事件、浆果、气味、触控）'
     $passed++
-    Write-Host 'PASS 汇总：6/6 检查通过'
+    $step = 'g) M4 数据格式与第二幕分支'
+    $act2Result = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m4.gd'),'--quit-after','6000') 'M4 无头分支验证' 60 -GodotOutput
+    if ($act2Result -notmatch 'M4_TEST PASS assertions=') { throw 'M4 测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS g) M4 数据格式与第二幕分支（选择、存读档、迁移、触控与路线）'
+    $passed++
+    Write-Host 'PASS 汇总：7/7 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/6 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/7 已通过，后续检查已停止"
     exit 1
 }
 
