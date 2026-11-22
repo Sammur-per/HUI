@@ -2,6 +2,7 @@ extends Node2D
 
 const Data = preload("res://scripts/core/world_data.gd")
 const Chapter = preload("res://scripts/core/act1_director.gd")
+const SecondChapter = preload("res://scripts/core/act2_director.gd")
 var tuning: Dictionary
 var map_data: Dictionary
 var map_size := Vector2.ZERO
@@ -14,7 +15,15 @@ var collision_frames := 0
 var last_sample_tick := 0
 var sprint_frames := 0
 var scent_frames := 0
+var visible_scent_frames := 0
+var choice_frames := 0
 var chapter: Node
+var act2: Node
+# Shared presentation remains one instance across acts; chapter aliases preserve
+# the first-act callers while the scene owns the references.
+var scent_view: ScentView
+var dialogue_bubble: DialogueBubble
+var text_sequence: TextSequence
 
 func _ready() -> void:
 	tuning = Data.read_json("res://data/tuning.json")
@@ -59,6 +68,13 @@ func _ready() -> void:
 	chapter.name = "Act1Director"
 	add_child(chapter)
 	chapter.configure(self, tuning)
+	scent_view = chapter.scent
+	dialogue_bubble = chapter.bubble
+	text_sequence = chapter.sequence
+	act2 = SecondChapter.new()
+	act2.name = "Act2Director"
+	add_child(act2)
+	act2.configure(self, tuning)
 	set_process(OS.is_debug_build())
 	last_sample_tick = Time.get_ticks_usec()
 	print("HUI_READY map=", map_size, " spawn=", player.position, " viewport=", get_viewport_rect().size)
@@ -143,17 +159,23 @@ func _process(_delta: float) -> void:
 		sprint_frames += 1
 	if is_instance_valid(chapter) and chapter.scent.active:
 		scent_frames += 1
+		if chapter.scent.has_visible_source():
+			visible_scent_frames += 1
+	if is_instance_valid(act2) and act2.choice_panel.active:
+		choice_frames += 1
 	if sample_elapsed >= tuning.performance.sample_interval_seconds:
 		sample_frames.sort()
 		var p95 := sample_frames[mini(int(sample_frames.size() * 0.95), sample_frames.size() - 1)]
 		var average := sample_frames.size() / sample_elapsed
-		print("HUI_PERF fps=%.2f p95_ms=%.2f max_ms=%.2f frames=%d seconds=%.2f distance=%.1f collisions=%d sprint_frames=%d scent_frames=%d position=(%.1f,%.1f)" % [average, p95, sample_frames[-1], sample_frames.size(), sample_elapsed, sample_distance, collision_frames, sprint_frames, scent_frames, player.position.x, player.position.y])
+		print("HUI_PERF fps=%.2f p95_ms=%.2f max_ms=%.2f frames=%d seconds=%.2f distance=%.1f collisions=%d sprint_frames=%d scent_frames=%d visible_scent_frames=%d choice_frames=%d position=(%.1f,%.1f)" % [average, p95, sample_frames[-1], sample_frames.size(), sample_elapsed, sample_distance, collision_frames, sprint_frames, scent_frames, visible_scent_frames, choice_frames, player.position.x, player.position.y])
 		sample_elapsed = 0
 		sample_frames.clear()
 		sample_distance = 0
 		collision_frames = 0
 		sprint_frames = 0
 		scent_frames = 0
+		visible_scent_frames = 0
+		choice_frames = 0
 
 func _reset_sample() -> void:
 	last_sample_tick = Time.get_ticks_usec()
@@ -163,6 +185,8 @@ func _reset_sample() -> void:
 	collision_frames = 0
 	sprint_frames = 0
 	scent_frames = 0
+	visible_scent_frames = 0
+	choice_frames = 0
 	if is_instance_valid(player):
 		previous_position = player.position
 

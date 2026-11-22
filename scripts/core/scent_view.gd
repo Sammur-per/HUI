@@ -4,8 +4,10 @@ extends Node2D
 var active := false
 var cooldown := 0.0
 var player: Node2D
-var mother_distance := 0.0
-var berry_available := true
+var act := 1
+var source_enabled: Dictionary = {}
+var trace_distances: Dictionary = {}
+var source_ranges: Dictionary = {}
 var _settings: Dictionary
 var _sources: Array
 var _remaining := 0.0
@@ -16,6 +18,8 @@ var _focused := true
 func configure(settings: Dictionary, sources: Array, actor: Node2D) -> void:
 	_settings = settings
 	_sources = sources
+	for source in _sources:
+		source.acts = source.acts.map(func(value: Variant) -> int: return int(value))
 	player = actor
 	_particles.resize(int(settings.max_particles))
 
@@ -32,6 +36,25 @@ func reset() -> void:
 	cooldown = 0
 	_remaining = 0
 	queue_redraw()
+
+func source_visible(source_id: String) -> bool:
+	for source in _sources:
+		if source.source_id != source_id:
+			continue
+		if not act in source.acts or not source_enabled.get(source_id, false):
+			return false
+		if source_ranges.has(source_id):
+			var origin := Vector2(source.path[0][0], source.path[0][1])
+			if origin.distance_to(player.position) > source_ranges[source_id]:
+				return false
+		return true
+	return false
+
+func has_visible_source() -> bool:
+	for source in _sources:
+		if source_visible(source.source_id):
+			return true
+	return false
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
@@ -62,12 +85,11 @@ func _draw() -> void:
 	draw_colored_polygon(corners, Color(Color("#435850"), _settings.darken_strength * fade))
 	var allocated := 0
 	for source in _sources:
-		var mother: bool = source.source_id == "mother"
-		if (mother and mother_distance <= 0) or (not mother and not berry_available):
+		if not source_visible(source.source_id):
 			continue
 		var path: Array = source.path.duplicate()
-		if mother:
-			path = _mother_trace(path)
+		if trace_distances.has(source.source_id):
+			path = _trace(path, trace_distances[source.source_id])
 		else:
 			path = _to_player(path)
 		var length := Act1Data.path_length(path)
@@ -78,7 +100,9 @@ func _draw() -> void:
 			vertices.append(Vector2(point[0], point[1]))
 		var color := Color(source.color)
 		draw_polyline(vertices, Color(color, 0.14 * fade), source.width, true)
-		var count := int(_particles.size() / 2)
+		var count := mini(int(_particles.size() / 2), _particles.size() - allocated)
+		if count == 0:
+			break
 		for index in count:
 			var distance := fposmod(_elapsed * _settings.flow_speed + index * length / count, length)
 			var point := Act1Data.path_point(path, distance)
@@ -108,9 +132,9 @@ func _to_player(path: Array) -> Array:
 	result.append([player.position.x, player.position.y])
 	return result
 
-func _mother_trace(path: Array) -> Array:
+func _trace(path: Array, distance: float) -> Array:
 	var result: Array = [path[0]]
-	var left := mother_distance
+	var left := distance
 	for index in range(1, path.size()):
 		var start := Vector2(path[index - 1][0], path[index - 1][1])
 		var end := Vector2(path[index][0], path[index][1])

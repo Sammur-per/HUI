@@ -12,6 +12,21 @@
       "result_event_id": "ate_berry",
       "first_result_event_id": "ate_first_berry",
       "quantity": 3
+    },
+    {
+      "id": "squirrel_acorn",
+      "type": "acorn",
+      "position": [
+        440,
+        225
+      ],
+      "trigger_radius": 96,
+      "prompt": "看看松果",
+      "quantity": 1,
+      "result_event_ids": [
+        "took_acorn",
+        "left_acorn"
+      ]
     }
   ]
 }

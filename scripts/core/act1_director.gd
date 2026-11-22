@@ -150,9 +150,12 @@ func _show_dialogue() -> void:
 	_saves.save_game()
 
 func _dialogue_finished() -> void:
-	_departing = true
+	if _state.get_act() == 1:
+		_departing = true
 
 func sniff() -> bool:
+	if _state.get_act() == 2 and is_instance_valid(world.act2):
+		return world.act2.sniff()
 	if sequence.active or not _state.has_event("mother_left") or not scent.activate():
 		return false
 	if berry.remaining > 0 and _record("smelled_berry"):
@@ -162,10 +165,14 @@ func sniff() -> bool:
 	return true
 
 func interact() -> bool:
-	if sequence.active or _debounce > 0 or not _state.has_event("smelled_berry"):
+	if sequence.active or _debounce > 0:
 		return false
 	var object := _interaction.nearest(world.player.position)
 	if object == null:
+		return false
+	if object.data.type == "acorn":
+		return world.act2.open_choice()
+	if not _state.has_event("smelled_berry"):
 		return false
 	var first: bool = not _state.has_event("ate_first_berry")
 	var before: Dictionary = _state.snapshot()
@@ -193,6 +200,8 @@ func _act_changed(act: int) -> void:
 	_update_ui()
 
 func _update_ui() -> void:
+	if _state.get_act() >= 2 and is_instance_valid(world.act2):
+		return
 	var playing := not sequence.active
 	sniff_button.visible = playing
 	sniff_button.available = playing and _state.has_event("mother_left") and not scent.active and scent.cooldown <= 0
@@ -219,6 +228,7 @@ func _process(delta: float) -> void:
 	_feedback_left = maxf(0, _feedback_left - delta)
 	_continuation_left = maxf(0, _continuation_left - delta)
 	var progress: Dictionary = _state.get_progress()
+	scent.act = _state.get_act()
 	var length := Chapter.path_length(_data.act.mother_path)
 	if _state.get_act() == 1 and not _state.has_event("met_mother") and world.player.position.distance_to(mother.position) <= _tuning.act1.mother_trigger_radius:
 		_show_dialogue()
@@ -230,12 +240,13 @@ func _process(delta: float) -> void:
 		_state.update_progress("mother_route_distance", distance)
 		if _record("mother_left"):
 			_saves.save_game()
-		scent.mother_distance = distance
+		scent.trace_distances["mother"] = distance
 	else:
-		scent.mother_distance = progress.mother_route_distance
+		scent.trace_distances["mother"] = progress.mother_route_distance
 	mother.visible = progress.mother_route_distance < length and (_state.get_act() == 1 or _departing)
 	mother.modulate.a = clampf((length - progress.mother_route_distance) / _tuning.act1.mother_fade_distance, 0, 1)
-	scent.berry_available = berry.remaining > 0
+	scent.source_enabled[berry.data.id] = berry.remaining > 0
+	scent.source_enabled["mother"] = progress.mother_route_distance > 0
 
 func _input(event: InputEvent) -> void:
 	if sequence == null or sequence.active:

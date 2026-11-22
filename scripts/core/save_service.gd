@@ -2,7 +2,7 @@ extends Node
 
 signal before_save
 
-const VERSION := 2
+const VERSION := 3
 const StateScript = preload("res://scripts/core/world_state.gd")
 var world: Node
 var save_path := "user://save.json"
@@ -44,6 +44,8 @@ func _read(path: String) -> Dictionary:
 		return {"ok": false, "reason": "unsupported version"}
 	if int(envelope.version) == 1:
 		envelope.state = world.migrate_v1(envelope.state)
+	elif int(envelope.version) == 2:
+		envelope.state = world.migrate_v2(envelope.state)
 	if not world.validate_snapshot(envelope.state):
 		return {"ok": false, "reason": "invalid state fields or values"}
 	return {"ok": true, "state": envelope.state, "version": int(envelope.version)}
@@ -68,7 +70,7 @@ func load_game() -> bool:
 	if result.ok:
 		world.restore(result.state)
 		if result.version < VERSION:
-			print("HUI_SAVE migrating version 1 to 2")
+			print("HUI_SAVE migrating version ", result.version, " to ", VERSION)
 			save_game()
 		print("HUI_SAVE loaded act=", world.get_act(), " position=", world.get_player_position(), " events=", world.get_event_log().size())
 		return true

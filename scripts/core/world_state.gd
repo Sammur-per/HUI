@@ -36,6 +36,9 @@ func initialize() -> bool:
 	if not Chapter.validate(chapter, tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
 		push_error("M3 invalid chapter data or references")
 		return false
+	if not Act2Data.validate(Act2Data.load_all(), tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
+		push_error("M4 invalid chapter data or references")
+		return false
 	_intro_count = chapter.intro.lines.size()
 	_route_length = Chapter.path_length(chapter.act.mother_path)
 	_berry_count = int(chapter.interactables.objects[0].quantity)
@@ -117,7 +120,7 @@ func validate_snapshot(value: Variant) -> bool:
 		return false
 	if not value.event_log is Array:
 		return false
-	if not exact_keys(value.act_progress, ["1"]):
+	if not exact_keys(value.act_progress, ["1", "2"]) or not Act2Data.valid_progress(value.act_progress["2"]):
 		return false
 	var progress: Variant = value.act_progress["1"]
 	if not exact_keys(progress, ["intro_index", "mother_route_distance", "berries_remaining"]):
@@ -191,7 +194,14 @@ func log_event(id: String, description: String) -> bool:
 	return true
 
 func default_progress() -> Dictionary:
-	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}}
+	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}, "2": Act2Data.default_progress()}
+
+func migrate_v2(value: Variant) -> Dictionary:
+	if not exact_keys(value, FIELDS) or not exact_keys(value.act_progress, ["1"]):
+		return {}
+	var upgraded: Dictionary = value.duplicate(true)
+	upgraded.act_progress["2"] = Act2Data.default_progress()
+	return upgraded if validate_snapshot(upgraded) else {}
 
 func migrate_v1(value: Variant) -> Dictionary:
 	if not exact_keys(value, LEGACY_FIELDS):
@@ -206,10 +216,21 @@ func has_event(id: String) -> bool:
 			return true
 	return false
 
-func get_progress() -> Dictionary:
-	return _state.act_progress["1"].duplicate(true)
+func get_progress(act := 1) -> Dictionary:
+	return _state.act_progress.get(str(act), {}).duplicate(true)
 
-func update_progress(field: String, value: Variant) -> bool:
+func update_progress(field: String, value: Variant, act := 1) -> bool:
+	if act == 2:
+		var candidate: Dictionary = get_progress(2)
+		if not candidate.has(field):
+			return false
+		candidate[field] = value
+		if not Act2Data.valid_progress(candidate):
+			return false
+		_state.act_progress["2"] = candidate
+		return true
+	if act != 1:
+		return false
 	var valid := false
 	match field:
 		"intro_index": valid = integer(value, 0, _intro_count)

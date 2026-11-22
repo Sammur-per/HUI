@@ -31,6 +31,8 @@ static func validate_tuning(data: Dictionary) -> bool:
 		"act1_ui": {"sniff_size": [64, 120], "sniff_offset_x": [-300, 0], "sniff_offset_y": [-300, -100], "interact_width": [120, 220], "interact_height": [48, 80], "interact_offset_x": [-500, -120], "interact_offset_y": [-300, -100], "hint_offset_y": [-400, -200]},
 		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}
 	}
+	ranges["act2"] = {"squirrel_height": [50, 120], "squirrel_trigger_radius": [60, 200], "dig_cycle_seconds": [0.3, 3], "soil_particles": [0, 24], "rustle_leaves_per_patch": [0, 12], "rustle_amplitude": [0, 8], "acorn_scent_radius": [160, 600], "entry_hint_seconds": [2, 12], "take_reaction_seconds": [1, 8], "save_retry_seconds": [0.5, 10]}
+	ranges["choice"] = {"button_width": [140, 240], "button_height": [56, 80], "button_gap": [8, 24], "offset_x": [-100, 0], "offset_y": [-80, 0]}
 	for section in ranges:
 		if not data.get(section) is Dictionary:
 			return false
