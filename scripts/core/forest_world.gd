@@ -24,6 +24,7 @@ var act2: Node
 var scent_view: ScentView
 var dialogue_bubble: DialogueBubble
 var text_sequence: TextSequence
+var discovery_note: DiscoveryNote
 
 func _ready() -> void:
 	tuning = Data.read_json("res://data/tuning.json")
@@ -75,6 +76,10 @@ func _ready() -> void:
 	act2.name = "Act2Director"
 	add_child(act2)
 	act2.configure(self, tuning)
+	discovery_note = DiscoveryNote.new()
+	discovery_note.name = "DiscoveryNote"
+	$HUD.add_child(discovery_note)
+	discovery_note.configure(tuning.discovery, WorldState)
 	set_process(OS.is_debug_build())
 	last_sample_tick = Time.get_ticks_usec()
 	print("HUI_READY map=", map_size, " spawn=", player.position, " viewport=", get_viewport_rect().size)

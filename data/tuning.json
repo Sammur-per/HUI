@@ -95,5 +95,18 @@
     "button_gap": 10,
     "offset_x": 0,
     "offset_y": 0
+  },
+  "discovery": {
+    "width": 560,
+    "min_height": 96,
+    "font_size": 20,
+    "badge_font_size": 16,
+    "badge_width": 64,
+    "padding": 16,
+    "margin_right": 48,
+    "top": 92,
+    "fade_in_seconds": 0.25,
+    "hold_seconds": 4,
+    "fade_out_seconds": 0.6
   }
 }
