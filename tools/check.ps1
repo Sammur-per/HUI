@@ -52,11 +52,17 @@ try {
     if ($act2Result -notmatch 'M4_TEST PASS assertions=') { throw 'M4 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS g) M4 数据格式与第二幕分支（选择、存读档、迁移、触控与路线）'
     $passed++
-    Write-Host 'PASS 汇总：7/7 检查通过'
+    $step = 'h) 发现知识数据与队列'
+    $discoveryResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_discoveries.gd'),'--quit-after','3000') '发现系统无头验证' 60 -GodotOutput
+    if ($discoveryResult -notmatch 'DISCOVERY_TEST PASS assertions=') { throw '发现测试未输出成功标记，请查看 build 日志。' }
+    $discoveryResult -split '\r?\n' | Where-Object { $_ -match '^WARN .*未核对' } | ForEach-Object { Write-Host $_ }
+    Write-Host 'PASS h) 发现知识（格式、去重、存档迁移、纸条排队与输入）'
+    $passed++
+    Write-Host 'PASS 汇总：8/8 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/7 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/8 已通过，后续检查已停止"
     exit 1
 }
 

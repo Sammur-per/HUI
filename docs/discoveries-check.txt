@@ -1,0 +1,11 @@
+PASS a) JSON 语法（10 个文件，空目录跳过）
+PASS b) GDScript 解析（36 个脚本，含工程导入）
+PASS c) 主场景启动（180 帧，模拟 3 秒，无脚本错误）
+PASS d) 约定目录（8/8）
+PASS e) events.json 格式与存档读写一致性（含坏档、非法事件、写入失败）
+PASS f) M3 数据格式与第一幕流程（序章、迁移、事件、浆果、气味、触控）
+PASS g) M4 数据格式与第二幕分支（选择、存读档、迁移、触控与路线）
+WARN facts.json fox_scent：未核对（待核对）
+WARN facts.json squirrel_cache：未核对（待核对）
+PASS h) 发现知识（格式、去重、存档迁移、纸条排队与输入）
+PASS 汇总：8/8 检查通过
