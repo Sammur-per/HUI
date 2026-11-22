@@ -51,3 +51,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/deploy-android.ps1
 提交工具、文档和需要审查的截图。build/、config.local.ps1、密钥及 APK 均不提交。完成汇报写明做了什么、如何验证及实际检查输出、与设计文档的差距、未完成项和风险。
 
 部署会先停止应用旧进程再启动。引擎、AndroidRuntime 错误或 Fatal 会返回失败，其他进程内组件 Error 会完整输出并标 WARN，需要人工复核。首次安装的着色器错误应保留日志，冷启动无错不能证明首次运行问题已修复。
+
+## M1 移动回归与调参
+
+运行下面的行为检查，它会加载主场景并验证移动、碰撞、相机边界和合成触摸事件。通过后仍需真机触屏测试。
+
+```powershell
+. ./tools/config.local.ps1
+& $GodotPath --headless --path . --fixed-fps 60 --script tools/verify_m1.gd --quit-after 2500
+```
+
+调参只修改 data/tuning.json。move_speed 是每秒移动距离，radius 是摇杆半径，deadzone 是 0–1 的摇杆死区，smoothing_speed 越大相机追得越快，fox.height 是狐狸显示高度。每次改完运行 check.ps1、行为回归并重新部署。地图配置及参数单位见 docs/design.md。新增运行时脚本和图片时检查 export_presets.cfg 的资源清单，确保真机能加载。
+
+Debug 包每 10 秒输出 HUI_PERF，通过 adb logcat 的 godot 标签查看。采样采用真实时钟帧间隔，报告平均 FPS、P95/最大帧间隔、移动距离和碰撞帧数。连续用摇杆探索至少 5 分钟，覆盖树群、水岸、地图边缘，静止采样与移动采样应分别说明。Godot 无头固定帧运行的输出不能用作手机性能结果。
