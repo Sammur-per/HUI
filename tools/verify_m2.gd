@@ -55,7 +55,7 @@ func _test_catalog() -> void:
 
 func _test_round_trip() -> void:
 	_expect(saves.new_game(), "new game saved")
-	_expect(state.snapshot().size() == 15, "exact approved state fields")
+	_expect(state.snapshot().size() == 16, "exact approved state fields")
 	_expect(state.log_event("met_mother", "母狐留在窝边。"), "first event")
 	_expect(state.set_value("satiety", 55.123456789012345), "high precision satiety update")
 	_expect(state.set_value("alertness", 24), "integer supplied for numeric alertness")

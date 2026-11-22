@@ -16,7 +16,7 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/check.ps1
 ```
 
-看到最后一行 PASS 汇总：7/7 检查通过才算通过。FAIL 后先阅读具体文件和错误，再修正重跑。退出码 0 表示通过，1 表示失败。详细进程日志保存在 build/。JSON 为空时跳过。脚本先导入工程，再逐个解析 GDScript，最后以固定帧率模拟主场景 3 秒。它检查运行时错误，无法自动判断操作手感和内容是否好看。
+看到最后一行 PASS 汇总：8/8 检查通过才算通过。FAIL 后先阅读具体文件和错误，再修正重跑。退出码 0 表示通过，1 表示失败。详细进程日志保存在 build/。JSON 为空时跳过。脚本先导入工程，再逐个解析 GDScript，最后以固定帧率模拟主场景 3 秒。它检查运行时错误，无法自动判断操作手感和内容是否好看。
 
 ## Windows 画面自检
 
@@ -98,8 +98,17 @@ Debug 包顶部按钮长按1.2秒重开新游戏，短按仍是切幕。序章�
 
 ## M4 第2幕与选择存档
 
-当前check.ps1应输出7/7 PASS，新增M4_TEST PASS assertions=100，覆盖拿走/留下、食物增量、标记、事件顺序、一次性选择、读档恢复、气味来源及范围、真实碰撞路线、version2到3迁移、失败写入重试和失焦按压取消。原有M1–M3检查继续保留。
+M4原阶段为7/7，发现补充后为8/8 PASS，M4_TEST PASS assertions=100，覆盖拿走/留下、食物增量、标记、事件顺序、一次性选择、读档恢复、气味来源及范围、真实碰撞路线、version2到3迁移、失败写入重试和失焦按压取消。原有M1–M3检查继续保留。
 
 第2幕新增参数在tuning.act2和tuning.choice；不修改既有摇杆/加速/嗅参数。选择时只暂停玩家移动，挖土和气味继续。拿走无文本反馈，仅抚土；留下使用原文气泡。确认选择当次保存，结束表现才换到第3幕占位。读档已确认的选择不会再次加食物，仍在第2幕会恢复结果表现。
 
 存档version3保留顶层字段，act_progress新增第2幕条目。version1、2自动迁移，不补造剧情事件。Debug长按顶部按钮可新开游戏测试完整流程。HUI_PERF新增visible_scent_frames和choice_frames，分别表示实际可见气味帧和选择界面帧；仅scent_frames>0不保证当时有来源在感知范围。
+
+
+## M4补充：发现知识
+
+当前check.ps1应输出8/8 PASS。facts.json的两条知识尚未核对，检查会分别显示「WARN … 未核对」，仍可通过；不要把source改成编造的出处，也不要擅自将verified改为true。只有有出处并经过人工核对才可标记verified。
+
+成功记录smelled_berry和smelled_acorn时分别发现fox_scent和squirrel_cache。右上纸条不接收触摸、不暂停游戏，多条按顺序显示。显示参数在tuning.discovery：fade_in_seconds=0.25、hold_seconds=4、fade_out_seconds=0.6；width、font_size、margin_right和top控制布局。修改后检查并截图。
+
+存档version4新增discovered_facts有序ID数组；version1–3补空数组，不根据已有事件回填。get_discovered_facts返回副本，get_fact(id)读取对应内容，供以后洄归手记使用。读档不会重播发现纸条，后台仅冻结当前条的计时；显示队列不入档。需要从头验证两条发现时，长按Debug按钮新开游戏。

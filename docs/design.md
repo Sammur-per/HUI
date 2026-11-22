@@ -31,7 +31,7 @@ Demo 验收覆盖约 7–8 分钟固定五幕流程、断网通关、游玩选�
 
 ## M2 状态与存档结构
 
-WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 3，兼容迁移 1、2）与 `state`。state 严格包含下列14个基础字段和 M3 约定的 act_progress，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
+WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 4，兼容迁移 1–3）与 `state`。state 严格包含下列14个基础字段、M3 约定的 act_progress 与发现系统的 discovered_facts，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
 
 | 字段 | 类型、初始值与范围 |
 | --- | --- |
@@ -106,3 +106,16 @@ act2.json配置位置、路线、落叶位置、对白ID、交互ID、选项文�
 拿走：food_count恰好+1，left_acorn_for_squirrel=false，记录took_acorn，松鼠低头抚土3秒且无对白。留下：food_count不变，标记true，记录left_acorn，播放「谢了，小家伙。溪边那个洞，上个月我看见过田鼠。」约8秒，可点收起。选定当次锁定并整组保存；存档失败不重复结算、不推进幕。读档choice_done且仍在第2幕时恢复该分支表现，结束后act2_done与change_act(3)，不重复加物品。未确认的选项不记选择，读档可重新打开。
 
 通用ChoicePanel只返回choice_id，两个182×64纸质按钮竖排，间距10，位于交互按钮处及其上方、嗅按钮左侧。只暂停玩家移动并清空持有输入，其他世界表现继续。无倒计时、默认项或点外关闭，失焦取消按压。数值集中tuning.act2/choice。保留摇杆、加速和嗅时长/冷却，复用现有文字、气泡、气味与交互组件；共享HUD由主场景引用，幕导演仅编排本幕。
+
+
+## M4补充：发现知识（已确认）
+
+facts.json仅有两条用户原文：fox_scent由smelled_berry触发，squirrel_cache由smelled_acorn触发。每条严格包含id/text/trigger_event/source/verified；本轮source均为「待核对」，verified均为false，不新增或改写文案。未核对的知识在检查中输出WARN，不阻断游玩。
+
+WorldState.log_event成功后在同次状态更新中追加尚未发现的知识ID，再发fact_discovered信号。discovered_facts为新增顶层字段，按发现顺序、无重复、只含facts白名单ID；get_discovered_facts返回副本供后续洄归读取。不扫描旧日志，不在事件被拒绝时触发发现。
+
+存档version4，version1–3迁移补空数组，不补造发现。新游戏清空；加载不发发现信号。仅持久化发现列表，不持久化展示队列：切后台暂停当条计时，返回续显；冷启动/读档清空展示队列，不重播已发现知识。
+
+HUD复用一张纸条，排队逐条展示，不暂停或处理输入；不改变第1幕导演、移动、碰撞、相机、摇杆、加速和嗅参数。tuning.discovery集中控制宽560、正文20、标记16、右侧安全边界内48、顶部92、淡入0.25秒、停留4秒、淡出0.6秒。文字自动换行，位置适配安全区。
+
+AI只能引用facts.json已有条目，不得编造。每条知识必须有出处并经过人工核对后才可标记verified=true；代码不能代替人工确认，检查拒绝verified=true仍配占位出处。

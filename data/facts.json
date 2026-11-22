@@ -1,0 +1,18 @@
+{
+  "facts": [
+    {
+      "id": "fox_scent",
+      "text": "狐狸的嗅觉非常灵敏，气味是它找食物、认路和辨认同类的重要线索。",
+      "trigger_event": "smelled_berry",
+      "source": "待核对",
+      "verified": false
+    },
+    {
+      "id": "squirrel_cache",
+      "text": "松鼠会把坚果分散埋在各处。没被找回的，有些会发芽，长成新的树。",
+      "trigger_event": "smelled_acorn",
+      "source": "待核对",
+      "verified": false
+    }
+  ]
+}

@@ -2,15 +2,19 @@ extends Node
 
 signal act_changed(act: int)
 signal state_replaced
+signal fact_discovered(id: String)
 
 const Data = preload("res://scripts/core/world_data.gd")
 const Chapter = preload("res://scripts/core/act1_data.gd")
 const TIMES := ["清晨", "上午", "正午", "黄昏", "入夜"]
 const LEGACY_FIELDS := ["act", "time_of_day", "satiety", "alertness", "food_count", "player_position", "wish", "left_acorn_for_squirrel", "talked_to_hare", "hide_duration", "hid_in_time", "gave_food_to_mother", "relations", "event_log"]
-const FIELDS := LEGACY_FIELDS + ["act_progress"]
+const VERSION_3_FIELDS := LEGACY_FIELDS + ["act_progress"]
+const FIELDS := VERSION_3_FIELDS + ["discovered_facts"]
 const FLAGS := ["left_acorn_for_squirrel", "talked_to_hare", "hid_in_time", "gave_food_to_mother"]
 var _state: Dictionary
 var _event_ids: Array = []
+var _facts_by_id: Dictionary = {}
+var _facts_by_event: Dictionary = {}
 var _spawn := Vector2.ZERO
 var _bounds := Rect2()
 var _initialized := false
@@ -32,6 +36,15 @@ func initialize() -> bool:
 		push_error("M2 invalid events, map or tuning data")
 		return false
 	_event_ids = catalog.events.duplicate()
+	var facts := FactsData.load_all()
+	if not FactsData.validate(facts, _event_ids):
+		push_error("Invalid facts.json fields, ids or event references")
+		return false
+	for fact in facts.facts:
+		_facts_by_id[fact.id] = fact.duplicate(true)
+		if not _facts_by_event.has(fact.trigger_event):
+			_facts_by_event[fact.trigger_event] = []
+		_facts_by_event[fact.trigger_event].append(fact.id)
 	var chapter := Chapter.load_all()
 	if not Chapter.validate(chapter, tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
 		push_error("M3 invalid chapter data or references")
@@ -78,7 +91,7 @@ func reset() -> void:
 		"wish": "天黑之前，带一点吃的回去", "left_acorn_for_squirrel": false,
 		"talked_to_hare": false, "hide_duration": 0.0, "hid_in_time": false,
 		"gave_food_to_mother": false, "relations": {"mother": 0.0}, "event_log": [],
-		"act_progress": default_progress()
+		"act_progress": default_progress(), "discovered_facts": []
 	}
 	state_replaced.emit()
 
@@ -96,6 +109,12 @@ func get_player_position() -> Vector2:
 
 func get_event_log() -> Array:
 	return _state.event_log.duplicate(true)
+
+func get_discovered_facts() -> Array:
+	return _state.discovered_facts.duplicate()
+
+func get_fact(id: String) -> Dictionary:
+	return _facts_by_id.get(id, {}).duplicate(true)
 
 func _valid_position(value: Variant) -> bool:
 	if not exact_keys(value, ["x", "y"]):
@@ -120,6 +139,13 @@ func validate_snapshot(value: Variant) -> bool:
 		return false
 	if not value.event_log is Array:
 		return false
+	if not value.discovered_facts is Array or value.discovered_facts.size() > _facts_by_id.size():
+		return false
+	var seen_facts := {}
+	for id in value.discovered_facts:
+		if not id is String or not _facts_by_id.has(id) or seen_facts.has(id):
+			return false
+		seen_facts[id] = true
 	if not exact_keys(value.act_progress, ["1", "2"]) or not Act2Data.valid_progress(value.act_progress["2"]):
 		return false
 	var progress: Variant = value.act_progress["1"]
@@ -160,7 +186,7 @@ func _normalize(value: Dictionary) -> Dictionary:
 	return result
 
 func set_value(field: String, value: Variant) -> bool:
-	if field in ["act", "time_of_day", "event_log", "player_position"] or not field in FIELDS:
+	if field in ["act", "time_of_day", "event_log", "player_position", "discovered_facts"] or not field in FIELDS:
 		return false
 	var candidate := snapshot()
 	candidate[field] = value
@@ -191,16 +217,33 @@ func log_event(id: String, description: String) -> bool:
 		push_warning("HUI_EVENT rejected id=" + id + ": not whitelisted or empty description")
 		return false
 	_state.event_log.append({"id": id, "act": get_act(), "time_of_day": get_time_of_day(), "description": description})
+	var discoveries: Array[String] = []
+	for fact_id in _facts_by_event.get(id, []):
+		if not fact_id in _state.discovered_facts:
+			_state.discovered_facts.append(fact_id)
+			discoveries.append(fact_id)
+	# Publish only after both the event and the complete discovery batch are in
+	# the single state snapshot, including when several facts share an event.
+	for fact_id in discoveries:
+		fact_discovered.emit(fact_id)
 	return true
 
 func default_progress() -> Dictionary:
 	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}, "2": Act2Data.default_progress()}
 
 func migrate_v2(value: Variant) -> Dictionary:
-	if not exact_keys(value, FIELDS) or not exact_keys(value.act_progress, ["1"]):
+	if not exact_keys(value, VERSION_3_FIELDS) or not exact_keys(value.act_progress, ["1"]):
 		return {}
 	var upgraded: Dictionary = value.duplicate(true)
 	upgraded.act_progress["2"] = Act2Data.default_progress()
+	upgraded.discovered_facts = []
+	return upgraded if validate_snapshot(upgraded) else {}
+
+func migrate_v3(value: Variant) -> Dictionary:
+	if not exact_keys(value, VERSION_3_FIELDS):
+		return {}
+	var upgraded: Dictionary = value.duplicate(true)
+	upgraded.discovered_facts = []
 	return upgraded if validate_snapshot(upgraded) else {}
 
 func migrate_v1(value: Variant) -> Dictionary:
@@ -208,6 +251,7 @@ func migrate_v1(value: Variant) -> Dictionary:
 		return {}
 	var upgraded: Dictionary = value.duplicate(true)
 	upgraded.act_progress = default_progress()
+	upgraded.discovered_facts = []
 	return upgraded if validate_snapshot(upgraded) else {}
 
 func has_event(id: String) -> bool:

@@ -33,6 +33,7 @@ static func validate_tuning(data: Dictionary) -> bool:
 	}
 	ranges["act2"] = {"squirrel_height": [50, 120], "squirrel_trigger_radius": [60, 200], "dig_cycle_seconds": [0.3, 3], "soil_particles": [0, 24], "rustle_leaves_per_patch": [0, 12], "rustle_amplitude": [0, 8], "acorn_scent_radius": [160, 600], "entry_hint_seconds": [2, 12], "take_reaction_seconds": [1, 8], "save_retry_seconds": [0.5, 10]}
 	ranges["choice"] = {"button_width": [140, 240], "button_height": [56, 80], "button_gap": [8, 24], "offset_x": [-100, 0], "offset_y": [-80, 0]}
+	ranges["discovery"] = {"width": [420, 620], "min_height": [80, 140], "font_size": [18, 26], "badge_font_size": [14, 20], "badge_width": [48, 80], "padding": [12, 24], "margin_right": [24, 120], "top": [80, 140], "fade_in_seconds": [0.1, 2], "hold_seconds": [1, 12], "fade_out_seconds": [0.1, 2]}
 	for section in ranges:
 		if not data.get(section) is Dictionary:
 			return false
