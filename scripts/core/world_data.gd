@@ -25,6 +25,10 @@ static func validate_tuning(data: Dictionary) -> bool:
 		"camera": {"smoothing_speed": [0.5, 30], "zoom": [0.75, 2]},
 		"fox": {"height": [50, 160], "walk_frequency": [1, 20], "bob_height": [0, 8], "sway_degrees": [0, 10]},
 		"time": {"transition_seconds": [0.1, 10]},
+		"act1": {"berry_satiety_gain": [0, 100], "mother_height": [100, 180], "mother_speed": [40, 240], "mother_trigger_radius": [60, 180], "mother_fade_distance": [30, 300], "tutorial_delay": [0, 15], "continuation_seconds": [1, 10], "interaction_debounce": [0.1, 2], "debug_restart_hold": [0.5, 3]},
+		"text": {"intro_fade_seconds": [0.1, 2], "advance_guard_seconds": [0.1, 1], "intro_font_size": [24, 40], "dialogue_font_size": [20, 32], "dialogue_fade_seconds": [0.1, 2], "dialogue_hold_seconds": [1, 8]},
+		"scent": {"duration_seconds": [2, 12], "cooldown_seconds": [0, 10], "fade_seconds": [0.2, 3], "max_particles": [8, 96], "flow_speed": [30, 250], "darken_strength": [0, 0.3]},
+		"act1_ui": {"sniff_size": [64, 120], "sniff_offset_x": [-300, 0], "sniff_offset_y": [-300, -100], "interact_width": [120, 220], "interact_height": [48, 80], "interact_offset_x": [-500, -120], "interact_offset_y": [-300, -100], "hint_offset_y": [-400, -200]},
 		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}
 	}
 	for section in ranges:

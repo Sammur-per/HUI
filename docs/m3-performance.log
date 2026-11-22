@@ -1,0 +1,43 @@
+11-22 16:24:03.556 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:03.556 30822 14090 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 16:24:07.981 30822 14090 I godot   : HUI_PERF fps=59.71 p95_ms=17.51 max_ms=29.62 frames=598 seconds=10.01 distance=856.7 collisions=0 sprint_frames=264 scent_frames=264 position=(1857.2,1158.4)
+11-22 16:24:12.096 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:17.985 30822 14090 I godot   : HUI_PERF fps=59.48 p95_ms=17.91 max_ms=30.12 frames=595 seconds=10.00 distance=2051.4 collisions=0 sprint_frames=595 scent_frames=445 position=(1813.0,1164.5)
+11-22 16:24:20.638 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:27.996 30822 14090 I godot   : HUI_PERF fps=58.44 p95_ms=20.29 max_ms=32.43 frames=585 seconds=10.01 distance=2047.3 collisions=4 sprint_frames=585 scent_frames=351 position=(1700.1,1079.7)
+11-22 16:24:29.177 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:37.704 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:38.011 30822 14090 I godot   : HUI_PERF fps=59.01 p95_ms=19.35 max_ms=26.38 frames=591 seconds=10.02 distance=2051.4 collisions=0 sprint_frames=591 scent_frames=372 position=(1635.4,949.2)
+11-22 16:24:46.230 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:48.025 30822 14090 I godot   : HUI_PERF fps=59.01 p95_ms=20.47 max_ms=22.13 frames=591 seconds=10.01 distance=2048.0 collisions=0 sprint_frames=591 scent_frames=439 position=(1540.0,962.1)
+11-22 16:24:54.760 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:24:58.035 30822 14090 I godot   : HUI_PERF fps=59.64 p95_ms=17.78 max_ms=26.16 frames=597 seconds=10.01 distance=2046.9 collisions=14 sprint_frames=597 scent_frames=445 position=(1488.4,860.6)
+11-22 16:25:03.294 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:08.051 30822 14090 I godot   : HUI_PERF fps=58.91 p95_ms=18.27 max_ms=31.21 frames=590 seconds=10.02 distance=2054.7 collisions=5 sprint_frames=590 scent_frames=440 position=(1450.0,861.7)
+11-22 16:25:11.850 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:18.061 30822 14090 I godot   : HUI_PERF fps=58.64 p95_ms=19.24 max_ms=30.31 frames=587 seconds=10.01 distance=2051.4 collisions=0 sprint_frames=587 scent_frames=425 position=(1351.2,792.7)
+11-22 16:25:20.393 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:28.076 30822 14090 I godot   : HUI_PERF fps=59.51 p95_ms=17.74 max_ms=25.75 frames=596 seconds=10.02 distance=2051.4 collisions=0 sprint_frames=596 scent_frames=358 position=(1334.3,696.3)
+11-22 16:25:28.915 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:37.452 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:38.076 30822 14090 I godot   : HUI_PERF fps=58.60 p95_ms=20.35 max_ms=27.55 frames=586 seconds=10.00 distance=2044.6 collisions=0 sprint_frames=586 scent_frames=387 position=(1201.3,654.7)
+11-22 16:25:46.024 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:48.088 30822 14090 I godot   : HUI_PERF fps=59.43 p95_ms=17.80 max_ms=34.03 frames=595 seconds=10.01 distance=2051.4 collisions=0 sprint_frames=595 scent_frames=442 position=(1126.4,561.7)
+11-22 16:25:54.534 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:25:58.095 30822 14090 I godot   : HUI_PERF fps=58.96 p95_ms=18.24 max_ms=29.94 frames=590 seconds=10.01 distance=2048.0 collisions=0 sprint_frames=590 scent_frames=444 position=(1123.1,516.6)
+11-22 16:26:03.089 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:08.095 30822 14090 I godot   : HUI_PERF fps=58.30 p95_ms=18.46 max_ms=23.93 frames=583 seconds=10.00 distance=2039.0 collisions=131 sprint_frames=583 scent_frames=432 position=(1030.7,501.1)
+11-22 16:26:11.628 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:18.106 30822 14090 I godot   : HUI_PERF fps=59.44 p95_ms=18.36 max_ms=24.89 frames=595 seconds=10.01 distance=2048.1 collisions=102 sprint_frames=595 scent_frames=415 position=(981.7,387.8)
+11-22 16:26:20.154 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:28.110 30822 14090 I godot   : HUI_PERF fps=59.58 p95_ms=17.81 max_ms=25.69 frames=596 seconds=10.00 distance=2044.6 collisions=0 sprint_frames=596 scent_frames=360 position=(958.0,373.4)
+11-22 16:26:28.692 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:37.202 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:38.111 30822 14090 I godot   : HUI_PERF fps=59.39 p95_ms=18.11 max_ms=27.13 frames=594 seconds=10.00 distance=2051.4 collisions=0 sprint_frames=594 scent_frames=410 position=(797.7,249.8)
+11-22 16:26:45.740 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:48.117 30822 14090 I godot   : HUI_PERF fps=59.77 p95_ms=17.65 max_ms=30.25 frames=598 seconds=10.01 distance=2051.4 collisions=0 sprint_frames=598 scent_frames=447 position=(797.9,156.8)
+11-22 16:26:54.281 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:26:58.122 30822 14090 I godot   : HUI_PERF fps=59.67 p95_ms=18.11 max_ms=22.23 frames=597 seconds=10.00 distance=1990.8 collisions=19 sprint_frames=597 scent_frames=445 position=(775.4,156.5)
+11-22 16:27:02.820 30822 14090 I godot   : HUI_SCENT activated particles=48.0
+11-22 16:27:08.129 30822 14090 I godot   : HUI_PERF fps=59.66 p95_ms=17.95 max_ms=22.25 frames=597 seconds=10.01 distance=2051.4 collisions=0 sprint_frames=597 scent_frames=445 position=(693.7,43.1)
+11-22 16:27:11.357 30822 14090 I godot   : HUI_SCENT activated particles=48.0

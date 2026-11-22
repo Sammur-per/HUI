@@ -56,3 +56,6 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 - 独立 SceneTree 测试会提前编译类型依赖。可复用的 Player 通过运行时节点引用取得 WorldState，避免 Autoload 安装时机影响类编译。
 
 - 真机被同时使用或方向变化时，固定坐标自动化可能失效。核对应用前台与输入方向，按实际存档幕数确认切换结果；本次协调短暂独占后完成验证，并恢复原旋转设置。
+
+- Android 启动 Activity 不应猜测 GodotApp；该内部类未对外导出。使用 cmd package resolve-activity --brief 查询实际启动器，本项目返回 GodotAppLauncher。
+- 生成的四向图集不一定等高分格。母狐使用显式 AtlasTexture 区域，避免相邻姿态的脚部残影进入侧视图。

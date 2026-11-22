@@ -1,0 +1,54 @@
+{
+  "lines": [
+    {
+      "id": "intro_1",
+      "text": "深秋。林子里的叶子快落光了。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_2",
+      "text": "你是一只刚满五个月的小狐狸。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_3",
+      "text": "这是你出生以来，第一个没有雨水的清晨。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_4",
+      "text": "母亲说，冬天来之前，你得学会自己找食物。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_5",
+      "text": "她从不多说，只是每天把你带到更远一点的地方。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_6",
+      "text": "昨夜，她第一次没有等你回窝。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_7",
+      "text": "天黑之前，带一点吃的回去。",
+      "is_wish": true
+    },
+    {
+      "id": "intro_8",
+      "text": "让她看到，你已经可以了。",
+      "is_wish": true
+    },
+    {
+      "id": "intro_9",
+      "text": "风里有浆果的味道。",
+      "is_wish": false
+    },
+    {
+      "id": "intro_10",
+      "text": "去吧。",
+      "is_wish": false
+    }
+  ]
+}

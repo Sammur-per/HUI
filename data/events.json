@@ -1,3 +1,11 @@
 {
-  "events": ["met_mother", "smelled_berry", "ate_first_berry"]
+  "events": [
+    "prologue_done",
+    "met_mother",
+    "mother_left",
+    "smelled_berry",
+    "ate_first_berry",
+    "ate_berry",
+    "act1_done"
+  ]
 }
