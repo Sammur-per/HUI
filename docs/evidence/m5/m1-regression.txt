@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE loaded act=1 position=(260.0, 420.0) events=0
+HUI_READY map=(2560.0, 1440.0) spawn=(260.0, 420.0) viewport=(1280.0, 1280.0)
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SAVE saved act=1 position=(421.3, 470.0) events=2
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SAVE saved act=1 position=(450.8254, 454.5255) events=3
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1
+M1_VERIFY PASS movement/collision/camera/dual-touch/sprint
