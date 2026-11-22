@@ -26,6 +26,10 @@
     "bob_height": 2.5,
     "sway_degrees": 3.0
   },
+  "time": {
+    "transition_seconds": 1.5,
+    "tints": ["#FFF0DC", "#FFF9ED", "#FFFFFF", "#FFD1AA", "#C7DDF9"]
+  },
   "performance": {
     "target_fps": 60,
     "sample_interval_seconds": 10.0

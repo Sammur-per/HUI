@@ -24,6 +24,7 @@ static func validate_tuning(data: Dictionary) -> bool:
 		"sprint": {"sprint_button_size": [64, 160], "sprint_button_margin": [8, 150]},
 		"camera": {"smoothing_speed": [0.5, 30], "zoom": [0.75, 2]},
 		"fox": {"height": [50, 160], "walk_frequency": [1, 20], "bob_height": [0, 8], "sway_degrees": [0, 10]},
+		"time": {"transition_seconds": [0.1, 10]},
 		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}
 	}
 	for section in ranges:
@@ -33,6 +34,11 @@ static func validate_tuning(data: Dictionary) -> bool:
 			var limits: Array = ranges[section][key]
 			if not number(data[section].get(key), limits[0], limits[1]):
 				return false
+	if not data.time.get("tints") is Array or data.time.tints.size() != 5:
+		return false
+	for tint in data.time.tints:
+		if not tint is String or tint.length() != 7 or not tint.begins_with("#") or not Color.html_is_valid(tint):
+			return false
 	return data.joystick.knob_radius < data.joystick.radius
 
 static func validate_map(data: Dictionary) -> bool:

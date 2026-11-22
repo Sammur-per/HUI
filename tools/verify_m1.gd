@@ -43,6 +43,10 @@ func _move(start: Vector2, keys: Array, count := 60) -> Vector2:
 	return fox.position
 
 func _run() -> void:
+	var saves := root.get_node("SaveService")
+	saves.configure(root.get_node("WorldState"), "user://m1-verification/save.json")
+	saves.clear_save()
+	saves.new_game()
 	change_scene_to_file("res://scenes/main.tscn")
 	await scene_changed
 	await _frames(3)
@@ -131,4 +135,5 @@ func _run() -> void:
 	_touch(0, false, joystick.center)
 	_expect(not sprint.held and sprint.finger == -1, "Joystick interruption clears sprint")
 	print("M1_VERIFY ", "PASS movement/collision/camera/dual-touch/sprint" if failures.is_empty() else "FAIL " + str(failures))
+	saves.clear_save()
 	quit(0 if failures.is_empty() else 1)
