@@ -1,6 +1,10 @@
 extends Node
 
 var _button: Button
+var _held := 0.0
+var _restarted := false
+var _hold_seconds := 1.2
+var _holding := false
 
 func _ready() -> void:
 	if not OS.is_debug_build():
@@ -8,6 +12,8 @@ func _ready() -> void:
 		return
 	_button = Button.new()
 	_button.size = Vector2(164, 44)
+	_hold_seconds = WorldData.read_json("res://data/tuning.json").act1.debug_restart_hold
+	_button.tooltip_text = "长按重开新游戏"
 	_button.focus_mode = Control.FOCUS_NONE
 	_button.add_theme_color_override("font_color", Color("#314c4a"))
 	_button.add_theme_color_override("font_hover_color", Color("#314c4a"))
@@ -21,7 +27,8 @@ func _ready() -> void:
 		style.set_corner_radius_all(12)
 		_button.add_theme_stylebox_override(state, style)
 	add_child(_button)
-	_button.pressed.connect(_next_act)
+	_button.button_down.connect(_pressed)
+	_button.button_up.connect(_released)
 	WorldState.act_changed.connect(_update_text)
 	WorldState.state_replaced.connect(_refresh)
 	get_viewport().size_changed.connect(_layout)
@@ -46,6 +53,28 @@ func _update_text(act: int) -> void:
 
 func _next_act() -> void:
 	WorldState.change_act(WorldState.get_act() % 5 + 1)
+
+func _released() -> void:
+	_holding = false
+	if not _restarted:
+		_next_act()
+
+func _pressed() -> void:
+	_held = 0
+	_restarted = false
+	_holding = true
+
+func _process(delta: float) -> void:
+	if _holding and not _restarted:
+		_held += delta
+		if _held >= _hold_seconds:
+			_restarted = true
+			SaveService.new_game()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		_holding = false
+		_restarted = true
 
 func _input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo:

@@ -2,7 +2,7 @@ extends Node
 
 signal before_save
 
-const VERSION := 1
+const VERSION := 2
 const StateScript = preload("res://scripts/core/world_state.gd")
 var world: Node
 var save_path := "user://save.json"
@@ -40,11 +40,13 @@ func _read(path: String) -> Dictionary:
 	var envelope: Variant = parser.data
 	if not StateScript.exact_keys(envelope, ["version", "state"]):
 		return {"ok": false, "reason": "invalid envelope"}
-	if not StateScript.integer(envelope.version, VERSION, VERSION):
+	if not StateScript.integer(envelope.version, 1, VERSION):
 		return {"ok": false, "reason": "unsupported version"}
+	if int(envelope.version) == 1:
+		envelope.state = world.migrate_v1(envelope.state)
 	if not world.validate_snapshot(envelope.state):
 		return {"ok": false, "reason": "invalid state fields or values"}
-	return {"ok": true, "state": envelope.state}
+	return {"ok": true, "state": envelope.state, "version": int(envelope.version)}
 
 func _diagnostic(message: String) -> void:
 	push_warning("HUI_SAVE " + message)
@@ -65,6 +67,9 @@ func load_game() -> bool:
 	var result := _read(save_path)
 	if result.ok:
 		world.restore(result.state)
+		if result.version < VERSION:
+			print("HUI_SAVE migrating version 1 to 2")
+			save_game()
 		print("HUI_SAVE loaded act=", world.get_act(), " position=", world.get_player_position(), " events=", world.get_event_log().size())
 		return true
 	var quarantine := save_path + ".corrupt." + str(Time.get_unix_time_from_system()) + "." + str(Time.get_ticks_usec())

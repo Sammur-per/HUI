@@ -4,14 +4,19 @@ signal act_changed(act: int)
 signal state_replaced
 
 const Data = preload("res://scripts/core/world_data.gd")
+const Chapter = preload("res://scripts/core/act1_data.gd")
 const TIMES := ["清晨", "上午", "正午", "黄昏", "入夜"]
-const FIELDS := ["act", "time_of_day", "satiety", "alertness", "food_count", "player_position", "wish", "left_acorn_for_squirrel", "talked_to_hare", "hide_duration", "hid_in_time", "gave_food_to_mother", "relations", "event_log"]
+const LEGACY_FIELDS := ["act", "time_of_day", "satiety", "alertness", "food_count", "player_position", "wish", "left_acorn_for_squirrel", "talked_to_hare", "hide_duration", "hid_in_time", "gave_food_to_mother", "relations", "event_log"]
+const FIELDS := LEGACY_FIELDS + ["act_progress"]
 const FLAGS := ["left_acorn_for_squirrel", "talked_to_hare", "hid_in_time", "gave_food_to_mother"]
 var _state: Dictionary
 var _event_ids: Array = []
 var _spawn := Vector2.ZERO
 var _bounds := Rect2()
 var _initialized := false
+var _intro_count := 0
+var _route_length := 0.0
+var _berry_count := 0
 
 func _ready() -> void:
 	if not initialize():
@@ -27,6 +32,13 @@ func initialize() -> bool:
 		push_error("M2 invalid events, map or tuning data")
 		return false
 	_event_ids = catalog.events.duplicate()
+	var chapter := Chapter.load_all()
+	if not Chapter.validate(chapter, tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
+		push_error("M3 invalid chapter data or references")
+		return false
+	_intro_count = chapter.intro.lines.size()
+	_route_length = Chapter.path_length(chapter.act.mother_path)
+	_berry_count = int(chapter.interactables.objects[0].quantity)
 	_spawn = Vector2(map_data.spawn[0], map_data.spawn[1])
 	var border: float = 24 + tuning.player.collision_radius
 	_bounds = Rect2(Vector2.ONE * border, Vector2(map_data.size[0], map_data.size[1]) - Vector2.ONE * border * 2)
@@ -62,7 +74,8 @@ func reset() -> void:
 		"food_count": 0, "player_position": {"x": _spawn.x, "y": _spawn.y},
 		"wish": "天黑之前，带一点吃的回去", "left_acorn_for_squirrel": false,
 		"talked_to_hare": false, "hide_duration": 0.0, "hid_in_time": false,
-		"gave_food_to_mother": false, "relations": {"mother": 0.0}, "event_log": []
+		"gave_food_to_mother": false, "relations": {"mother": 0.0}, "event_log": [],
+		"act_progress": default_progress()
 	}
 	state_replaced.emit()
 
@@ -104,6 +117,13 @@ func validate_snapshot(value: Variant) -> bool:
 		return false
 	if not value.event_log is Array:
 		return false
+	if not exact_keys(value.act_progress, ["1"]):
+		return false
+	var progress: Variant = value.act_progress["1"]
+	if not exact_keys(progress, ["intro_index", "mother_route_distance", "berries_remaining"]):
+		return false
+	if not integer(progress.intro_index, 0, _intro_count) or not integer(progress.berries_remaining, 0, _berry_count) or not Data.number(progress.mother_route_distance, 0, _route_length):
+		return false
 	for event in value.event_log:
 		if not exact_keys(event, ["id", "act", "time_of_day", "description"]):
 			return false
@@ -129,6 +149,9 @@ func _normalize(value: Dictionary) -> Dictionary:
 	result.relations.mother = float(result.relations.mother)
 	result.player_position.x = float(result.player_position.x)
 	result.player_position.y = float(result.player_position.y)
+	result.act_progress["1"].intro_index = int(result.act_progress["1"].intro_index)
+	result.act_progress["1"].berries_remaining = int(result.act_progress["1"].berries_remaining)
+	result.act_progress["1"].mother_route_distance = float(result.act_progress["1"].mother_route_distance)
 	for event in result.event_log:
 		event.act = int(event.act)
 	return result
@@ -166,3 +189,32 @@ func log_event(id: String, description: String) -> bool:
 		return false
 	_state.event_log.append({"id": id, "act": get_act(), "time_of_day": get_time_of_day(), "description": description})
 	return true
+
+func default_progress() -> Dictionary:
+	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}}
+
+func migrate_v1(value: Variant) -> Dictionary:
+	if not exact_keys(value, LEGACY_FIELDS):
+		return {}
+	var upgraded: Dictionary = value.duplicate(true)
+	upgraded.act_progress = default_progress()
+	return upgraded if validate_snapshot(upgraded) else {}
+
+func has_event(id: String) -> bool:
+	for event in _state.event_log:
+		if event.id == id:
+			return true
+	return false
+
+func get_progress() -> Dictionary:
+	return _state.act_progress["1"].duplicate(true)
+
+func update_progress(field: String, value: Variant) -> bool:
+	var valid := false
+	match field:
+		"intro_index": valid = integer(value, 0, _intro_count)
+		"berries_remaining": valid = integer(value, 0, _berry_count)
+		"mother_route_distance": valid = Data.number(value, 0, _route_length)
+	if valid:
+		_state.act_progress["1"][field] = float(value) if field == "mother_route_distance" else int(value)
+	return valid

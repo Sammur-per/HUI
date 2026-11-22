@@ -1,0 +1,47 @@
+{
+  "mother_position": [
+    430,
+    430
+  ],
+  "mother_path": [
+    [
+      430,
+      430
+    ],
+    [
+      620,
+      390
+    ],
+    [
+      840,
+      340
+    ],
+    [
+      1090,
+      330
+    ],
+    [
+      1280,
+      240
+    ]
+  ],
+  "dialogue_id": "mother_first",
+  "berry_id": "nest_berries",
+  "next_act": 2,
+  "text": {
+    "continue": "轻点继续",
+    "continuation": "（第二幕待续）",
+    "events": {
+      "prologue_done": "带着心愿，迎来清晨。",
+      "mother_left": "母狐说完话，向林深处走去。",
+      "ate_berry": "又吃下了一颗浆果。",
+      "met_mother": "在窝边遇见母狐。",
+      "ate_first_berry": "吃下了第一颗浆果。",
+      "act1_done": "学会循着气味找到食物。",
+      "smelled_berry": "嗅到了浆果的气味。"
+    },
+    "hint": "试试用鼻子找找看",
+    "skip": "跳过",
+    "ate_feedback": "吃下了一颗浆果"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "nest_berries",
+      "type": "berry",
+      "position": [
+        1900,
+        1150
+      ],
+      "trigger_radius": 96,
+      "prompt": "吃一颗浆果",
+      "result_event_id": "ate_berry",
+      "first_result_event_id": "ate_first_berry",
+      "quantity": 3
+    }
+  ]
+}
