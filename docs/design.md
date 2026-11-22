@@ -21,7 +21,7 @@
 | M0 | 初始化文档和工程，导出并安装空白 Android debug APK |
 | M1 | 森林、幼狐摇杆、相机跟随、碰撞和手机运行 |
 | M2 | WorldState、昼夜色调、存读档和事件日志 |
-| M3 | 四种互动、饱腹与警觉规则、气味视图 |
+| M3 | 序章与第1幕清晨窝边：母狐、浆果互动、气味教学；其余互动留待后续 |
 | M4 | 数据驱动的 NPC 状态机、母狐引导、猫头鹰危险事件 |
 | M5 | AIService mock、代理、兜底、NPC 反应和 EventDirector |
 | M6 | 生态知识、结束条件、手记与翻页 |
@@ -76,4 +76,18 @@ Debug 包每 10 秒输出 `HUI_PERF`，包含平均帧率、P95/最大帧间隔�
 
 ## 待决定
 
-- M3 决定加速是否增加警觉值或消耗饱腹，M1.1 仅提供移动加速。
+- 后续是否让加速增加警觉值或消耗饱腹，待后续互动规则讨论；本次 M3 第1幕仍不消耗资源。
+
+## M3 清晨窝边
+
+本轮制作序章与第1幕样板。流程为序章、靠近母狐、对白、母狐开始离开、嗅到浆果、跟随气味、吃第一颗、进入第2幕占位。序章采用已确认十句原文，点击推进；两条心愿原文换行连接写入 wish。中断后从当前句继续，完成或跳过后不重播。母狐独立四向绘本素材已获确认。
+
+存档升级为 version 2，新增已批准字段 act_progress，结构为 {"1":{"intro_index":0,"mother_route_distance":0.0,"berries_remaining":3}}。intro_index 为 0–10 的已确认句数，mother_route_distance 为离场路线累计逻辑距离，berries_remaining 为 0–初始数量。version 1 保留原14字段并补充默认进度，不补造剧情事件。序章推进和关键事件保存，母狐路径与浆果数量可读档接续。
+
+data/intro.json 存 id/text/is_wish；interactables.json 存 id/type/position/trigger_radius/prompt/result_event_id/first_result_event_id/quantity；dialogue.json 以对话ID映射 speaker/text；scents.json 存来源、颜色、宽度和路线点；acts/act1.json 存母狐位置、离场路线、对话引用、浆果引用、下一幕。执行结果只接受已知类型与白名单事件。
+
+出生点与窝位于 (260,420)，母狐 (430,430)，浆果 (1900,1150)。地图几何保留。暖色气味沿2053单位林间路线（按玩家半径额外留8单位间距验证碰撞）向玩家流动，正常跟随约15–20秒，允许抄近路与冲刺。母狐沿另一条路线走向林深处，灰冷余味沿实际行走段淡去。
+
+浆果3颗，每颗饱腹+8，上限100，食物携带数不增加。第一颗写 ate_first_berry，其后真实消费写 ate_berry。序章、遇见母狐、开始离开、首次嗅到浆果和第1幕完成分别记录 prologue_done/met_mother/mother_left/smelled_berry/act1_done，均通过 log_event。嗅入口在母狐对话后开放，嗅到浆果后可吃。吃第一颗后 change_act(2)，显示「（第二幕待续）」并继续自由活动。
+
+嗅持续6秒，末段淡出，结束后冷却2秒；复用固定上限的轨迹数组。嗅按钮位于加速键左上方，交互按钮紧邻其左侧，布局与时长放 tuning.json。电脑 Space 嗅、E 交互。序章接管输入，完成后恢复既有控制。Debug 顶部按钮长按重开新游戏，短按切幕。
