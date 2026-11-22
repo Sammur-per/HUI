@@ -31,7 +31,7 @@ Demo 验收覆盖约 7–8 分钟固定五幕流程、断网通关、游玩选�
 
 ## M2 状态与存档结构
 
-WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 1）与 `state`。state 严格包含以下字段，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
+WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 2，兼容迁移 1）与 `state`。state 严格包含下列14个基础字段和 M3 约定的 act_progress，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
 
 | 字段 | 类型、初始值与范围 |
 | --- | --- |
@@ -88,6 +88,6 @@ data/intro.json 存 id/text/is_wish；interactables.json 存 id/type/position/tr
 
 出生点与窝位于 (260,420)，母狐 (430,430)，浆果 (1900,1150)。地图几何保留。暖色气味沿2053单位林间路线（按玩家半径额外留8单位间距验证碰撞）向玩家流动，正常跟随约15–20秒，允许抄近路与冲刺。母狐沿另一条路线走向林深处，灰冷余味沿实际行走段淡去。
 
-浆果3颗，每颗饱腹+8，上限100，食物携带数不增加。第一颗写 ate_first_berry，其后真实消费写 ate_berry。序章、遇见母狐、开始离开、首次嗅到浆果和第1幕完成分别记录 prologue_done/met_mother/mother_left/smelled_berry/act1_done，均通过 log_event。嗅入口在母狐对话后开放，嗅到浆果后可吃。吃第一颗后 change_act(2)，显示「（第二幕待续）」并继续自由活动。
+浆果3颗，每颗饱腹+8，上限100，食物携带数不增加。第一颗写 ate_first_berry，其后真实消费写 ate_berry。序章、遇见母狐、开始离开、首次嗅到浆果和第1幕完成分别记录 prologue_done/met_mother/mother_left/smelled_berry/act1_done，均通过 log_event。嗅入口在母狐开始离开后开放，嗅到浆果后可吃。吃第一颗后 change_act(2)，显示「（第二幕待续）」并继续自由活动。
 
 嗅持续6秒，末段淡出，结束后冷却2秒；复用固定上限的轨迹数组。嗅按钮位于加速键左上方，交互按钮紧邻其左侧，布局与时长放 tuning.json。电脑 Space 嗅、E 交互。序章接管输入，完成后恢复既有控制。Debug 顶部按钮长按重开新游戏，短按切幕。

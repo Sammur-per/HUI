@@ -51,8 +51,9 @@ func _run() -> void:
 	await scene_changed
 	await _frames(3)
 	world = current_scene
+	world.chapter.sequence._finish()
 	fox = world.player
-	var start := fox.position
+	var start := Vector2(1240, 710)
 	var straight := await _move(start, [KEY_D])
 	var diagonal := await _move(start, [KEY_D, KEY_W])
 	_expect(absf(straight.distance_to(start) - world.tuning.player.move_speed) < 5, "WASD speed")

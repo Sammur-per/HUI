@@ -42,11 +42,16 @@ try {
     if ($sceneResult -notmatch 'M2_SCENE PASS assertions=') { throw 'M2 场景测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS e) events.json 格式与存档读写一致性（含坏档、非法事件、写入失败）'
     $passed++
-    Write-Host 'PASS 汇总：5/5 检查通过'
+    $step = 'f) M3 数据格式与第一幕流程'
+    $chapterResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m3.gd'),'--quit-after','3000') 'M3 无头流程验证' 60 -GodotOutput
+    if ($chapterResult -notmatch 'M3_TEST PASS assertions=') { throw 'M3 测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS f) M3 数据格式与第一幕流程（序章、迁移、事件、浆果、气味、触控）'
+    $passed++
+    Write-Host 'PASS 汇总：6/6 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/5 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/6 已通过，后续检查已停止"
     exit 1
 }
 
