@@ -11,3 +11,17 @@
 | 金黄焦点 | `#D5A44C` |
 
 M0 使用纯米黄底作为空白场景。纸纹、图形美术、控件主题与过渡随对应里程碑制作。
+
+## M1 森林与幼狐
+
+地面为米黄纸色，疏落的纸纤维、落叶与苔草保持低对比。树冠采用不规则的柔和苔绿轮廓，暖棕树干与墨绿细线统一，石头用暖灰绿，溪水用灰青水纹。障碍脚下使用轻柔接地阴影。地图边缘以草丛、树群和细线表达。
+
+幼狐使用原创绘本水彩占位图，圆润身体、蓬松弧形尾巴、浅色耳尖与尾尖、细线轮廓，四向保持一致体型。运动用轻微摆动与纵向起伏，停下保留朝向。显示高度约 100 个逻辑单位，脚下小碰撞体与接地阴影对应。
+
+固定摇杆使用半透明纸底、墨绿细环与暖棕指示，避开屏幕安全区，不添加装饰性标签。超宽屏使用 canvas_items + expand，显示更多横向森林，角色保持比例。
+
+### 狐狸素材记录
+
+文件为 assets/fox/fox_sheet.png，使用内置 ImageGen 生成，透明底四向 2×2 图集。运行时按单元格显示，不调用在线服务。生成提示词如下。
+
+> Use case illustration-story. Production game sprite sheet for an original baby fox in a cozy autumn picture-book top-down 2D game. Four separate full-body poses of the SAME cute chubby baby fox, arranged in a precise equal 2x2 grid on transparent background, each fox fully inside its own quadrant with generous transparent margins. Top left facing DOWN toward viewer, top right facing UP away from viewer, bottom left facing LEFT, bottom right facing RIGHT. Slight elevated 3/4 overhead perspective consistent in all poses, visible small paws standing, rounded plump body, oversized soft rounded head, short muzzle, gentle black bead eyes, fluffy curved bushy tail. Muted warm rusty brown #B77D55, cream cheeks, pale cream EAR TIPS and pale cream TAIL TIP, subtle dark teal #314C4A fine hand-drawn contour. Watercolor/gouache washes with colored-pencil fur detail, hand-painted storybook illustration, organic flowing silhouette, soft and lovable. Each fox is same size, grounded at identical relative point in quadrant, tail fully visible. No scenery, no shadows, no text, no labels, no panel lines, no ground, real alpha transparency. Do not use geometric pieces, polygons, pixel art, 3D, glossy style, clothing, or accessories.
