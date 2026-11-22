@@ -13,3 +13,6 @@ hui-cloudbase-preview.zip
 *.aab
 *.keystore
 *.jks
+
+/build/
+/tools/config.local.ps1
