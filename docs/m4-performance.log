@@ -1,0 +1,28 @@
+11-22 18:48:53.475 24998 17522 I godot   : HUI_SPRINT active=true joystick_finger=0 sprint_finger=1
+11-22 18:48:53.498 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:48:56.306 24998 17522 I godot   : HUI_PERF fps=58.52 p95_ms=19.60 max_ms=33.37 frames=586 seconds=10.01 distance=655.8 collisions=0 sprint_frames=162 scent_frames=161 visible_scent_frames=161 choice_frames=0 position=(465.3,381.8)
+11-22 18:49:02.008 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:06.321 24998 17522 I godot   : HUI_PERF fps=58.31 p95_ms=19.53 max_ms=30.98 frames=584 seconds=10.02 distance=2051.4 collisions=0 sprint_frames=584 scent_frames=439 visible_scent_frames=439 choice_frames=0 position=(373.2,380.1)
+11-22 18:49:10.549 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:16.334 24998 17522 I godot   : HUI_PERF fps=57.63 p95_ms=19.76 max_ms=34.45 frames=577 seconds=10.01 distance=2048.0 collisions=0 sprint_frames=577 scent_frames=431 visible_scent_frames=431 choice_frames=0 position=(229.8,378.5)
+11-22 18:49:19.102 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:26.337 24998 17522 I godot   : HUI_PERF fps=58.49 p95_ms=19.16 max_ms=26.07 frames=585 seconds=10.00 distance=2044.6 collisions=0 sprint_frames=585 scent_frames=362 visible_scent_frames=66 choice_frames=0 position=(144.5,376.9)
+11-22 18:49:27.636 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:36.171 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:36.338 24998 17522 I godot   : HUI_PERF fps=58.29 p95_ms=18.93 max_ms=30.13 frames=583 seconds=10.00 distance=1971.3 collisions=23 sprint_frames=583 scent_frames=358 visible_scent_frames=0 choice_frames=0 position=(37.0,375.3)
+11-22 18:49:44.718 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:46.344 24998 17522 I godot   : HUI_PERF fps=58.36 p95_ms=18.92 max_ms=24.02 frames=584 seconds=10.01 distance=1847.2 collisions=57 sprint_frames=584 scent_frames=434 visible_scent_frames=0 choice_frames=0 position=(47.3,373.8)
+11-22 18:49:53.243 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:49:56.354 24998 17522 I godot   : HUI_PERF fps=58.94 p95_ms=18.64 max_ms=29.16 frames=590 seconds=10.01 distance=1945.7 collisions=29 sprint_frames=590 scent_frames=443 visible_scent_frames=0 choice_frames=0 position=(61.0,372.3)
+11-22 18:50:01.784 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:06.360 24998 17522 I godot   : HUI_PERF fps=59.07 p95_ms=18.34 max_ms=35.67 frames=591 seconds=10.01 distance=1942.5 collisions=32 sprint_frames=591 scent_frames=439 visible_scent_frames=0 choice_frames=0 position=(84.9,370.7)
+11-22 18:50:10.323 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:16.365 24998 17522 I godot   : HUI_PERF fps=59.07 p95_ms=18.57 max_ms=34.56 frames=591 seconds=10.01 distance=1938.9 collisions=31 sprint_frames=591 scent_frames=437 visible_scent_frames=0 choice_frames=0 position=(71.2,369.2)
+11-22 18:50:18.879 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:26.372 24998 17522 I godot   : HUI_PERF fps=59.66 p95_ms=17.98 max_ms=34.09 frames=597 seconds=10.01 distance=1925.6 collisions=36 sprint_frames=597 scent_frames=359 visible_scent_frames=0 choice_frames=0 position=(50.7,367.6)
+11-22 18:50:27.402 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:35.936 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:36.381 24998 17522 I godot   : HUI_PERF fps=59.14 p95_ms=18.40 max_ms=29.70 frames=592 seconds=10.01 distance=1844.0 collisions=59 sprint_frames=592 scent_frames=379 visible_scent_frames=0 choice_frames=0 position=(37.0,366.2)
+11-22 18:50:44.467 24998 17522 I godot   : HUI_SCENT activated particles=48.0
+11-22 18:50:46.385 24998 17522 I godot   : HUI_PERF fps=59.08 p95_ms=18.34 max_ms=31.73 frames=591 seconds=10.00 distance=1922.1 collisions=37 sprint_frames=591 scent_frames=444 visible_scent_frames=0 choice_frames=0 position=(81.4,364.6)
+11-22 18:50:52.971 24998 17522 I godot   : HUI_SPRINT active=false joystick_finger=0 sprint_finger=-1

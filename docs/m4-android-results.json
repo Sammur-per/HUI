@@ -1,0 +1,928 @@
+{
+  "m4-take-selected": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "take",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "从新土里拿走了一颗松果。",
+          "id": "took_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 1,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 503.06390380859375,
+        "y": 382.4117126464844
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-take-done": {
+    "state": {
+      "act": 3,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "take",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "从新土里拿走了一颗松果。",
+          "id": "took_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "离开松鼠忙碌的那片林间。",
+          "id": "act2_done",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 1,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 503.06390380859375,
+        "y": 382.4117126464844
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "正午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-take-cold": {
+    "state": {
+      "act": 3,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "take",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "从新土里拿走了一颗松果。",
+          "id": "took_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "离开松鼠忙碌的那片林间。",
+          "id": "act2_done",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 1,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 503.06390380859375,
+        "y": 382.4117126464844
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "正午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-held-background-before": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": true,
+          "choice": "",
+          "choice_done": false,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-held-background-after": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": true,
+          "choice": "",
+          "choice_done": false,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-unconfirmed-background": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": true,
+          "choice": "",
+          "choice_done": false,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": false,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-leave-selected": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "leave",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "把松果留给了松鼠。",
+          "id": "left_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": true,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-leave-presentation-resumed": {
+    "state": {
+      "act": 2,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "leave",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "把松果留给了松鼠。",
+          "id": "left_acorn",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": true,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "上午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-leave-done": {
+    "state": {
+      "act": 3,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "leave",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "把松果留给了松鼠。",
+          "id": "left_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "离开松鼠忙碌的那片林间。",
+          "id": "act2_done",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": true,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "正午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  },
+  "m4-leave-cold": {
+    "state": {
+      "act": 3,
+      "act_progress": {
+        "1": {
+          "berries_remaining": 2,
+          "intro_index": 10,
+          "mother_route_distance": 880.2130432128906
+        },
+        "2": {
+          "acorn_present": false,
+          "choice": "leave",
+          "choice_done": true,
+          "dialogue_done": true
+        }
+      },
+      "alertness": 10.0,
+      "event_log": [
+        {
+          "act": 1,
+          "description": "带着心愿，迎来清晨。",
+          "id": "prologue_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "在窝边遇见母狐。",
+          "id": "met_mother",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "母狐说完话，向林深处走去。",
+          "id": "mother_left",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "嗅到了浆果的气味。",
+          "id": "smelled_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "吃下了第一颗浆果。",
+          "id": "ate_first_berry",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 1,
+          "description": "学会循着气味找到食物。",
+          "id": "act1_done",
+          "time_of_day": "清晨"
+        },
+        {
+          "act": 2,
+          "description": "遇见了一只正在埋松果的松鼠。",
+          "id": "met_squirrel",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "嗅到了新土里松果的气味。",
+          "id": "smelled_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "把松果留给了松鼠。",
+          "id": "left_acorn",
+          "time_of_day": "上午"
+        },
+        {
+          "act": 2,
+          "description": "离开松鼠忙碌的那片林间。",
+          "id": "act2_done",
+          "time_of_day": "上午"
+        }
+      ],
+      "food_count": 0,
+      "gave_food_to_mother": false,
+      "hid_in_time": false,
+      "hide_duration": 0.0,
+      "left_acorn_for_squirrel": true,
+      "player_position": {
+        "x": 538.6915283203125,
+        "y": 394.5742492675781
+      },
+      "relations": {
+        "mother": 0.0
+      },
+      "satiety": 78.0,
+      "talked_to_hare": false,
+      "time_of_day": "正午",
+      "wish": "天黑之前，带一点吃的回去。\n让她看到，你已经可以了。"
+    },
+    "version": 3
+  }
+}
