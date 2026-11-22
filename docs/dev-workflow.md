@@ -1,4 +1,4 @@
-﻿# 日常开发流程
+# 日常开发流程
 
 首次使用时打开项目文件夹，在空白处右键打开终端。以下命令在项目根目录执行。不需要安装额外 PowerShell 模块。
 
@@ -16,7 +16,7 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/check.ps1
 ```
 
-看到最后一行 PASS 汇总：4/4 检查通过才算通过。FAIL 后先阅读具体文件和错误，再修正重跑。退出码 0 表示通过，1 表示失败。详细进程日志保存在 build/。JSON 为空时跳过。脚本先导入工程，再逐个解析 GDScript，最后以固定帧率模拟主场景 3 秒。它检查运行时错误，无法自动判断操作手感和内容是否好看。
+看到最后一行 PASS 汇总：5/5 检查通过才算通过。FAIL 后先阅读具体文件和错误，再修正重跑。退出码 0 表示通过，1 表示失败。详细进程日志保存在 build/。JSON 为空时跳过。脚本先导入工程，再逐个解析 GDScript，最后以固定帧率模拟主场景 3 秒。它检查运行时错误，无法自动判断操作手感和内容是否好看。
 
 ## Windows 画面自检
 
@@ -64,3 +64,23 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/deploy-android.ps1
 调参只修改 data/tuning.json。move_speed 是每秒移动距离，radius 是摇杆半径，deadzone 是 0–1 的摇杆死区，smoothing_speed 越大相机追得越快，fox.height 是狐狸显示高度。每次改完运行 check.ps1、行为回归并重新部署。地图配置及参数单位见 docs/design.md。新增运行时脚本和图片时检查 export_presets.cfg 的资源清单，确保真机能加载。
 
 Debug 包每 10 秒输出 HUI_PERF，通过 adb logcat 的 godot 标签查看。采样采用真实时钟帧间隔，报告平均 FPS、P95/最大帧间隔、移动距离和碰撞帧数。连续用摇杆探索至少 5 分钟，覆盖树群、水岸、地图边缘，静止采样与移动采样应分别说明。Godot 无头固定帧运行的输出不能用作手机性能结果。
+
+## M2 状态、时间与存档验证
+
+check.ps1 增加 events.json 格式、状态存读档、坏档回退、非法事件拒绝、写入失败保护与场景接线测试。现在应看到 5/5 PASS。GDScript 在加载 Autoload 的工程上下文内逐个解析。检查过程使用 build 下的独立用户配置，M2 测试另有独立存档目录，不读取或覆盖玩家存档。
+
+单独运行测试可以用以下命令。
+
+```powershell
+. ./tools/config.local.ps1
+& $GodotPath --headless --path . --script tools/verify_m2.gd
+& $GodotPath --headless --path . --fixed-fps 60 --script tools/verify_m2_scene.gd --quit-after 1000
+```
+
+预期最后分别输出 M2_TEST PASS assertions=104 与 M2_SCENE PASS assertions=10。测试会故意制造坏档和非法事件，因此对应的 HUI_SAVE / HUI_EVENT WARNING 属于预期结果；ERROR 或 FAIL 都需要处理。
+
+Debug 包顶部小按钮循环切换五幕，电脑也能使用 F1–F5。切幕后自动保存。五组色调按清晨、上午、正午、黄昏、入夜排列在 tuning.json 的 time.tints，time.transition_seconds 控制过渡时长。修改后重新检查并部署。Release 包不创建调试按钮，不响应调试快捷键。
+
+正式存档为 user://save.json，.bak 是上一份有效备份，.tmp 是写入中的临时文件，.corrupt.* 为坏档诊断副本。SaveService.new_game 重置并保存，load_game 成功载入旧档返回 true，无档或坏档创建新游戏返回 false；save_game 返回是否成功写入；clear_save 清除主档、备份、临时档并暂停自动保存，直到再次调用 new_game、load_game 或显式 save_game。诊断副本保留，加载流程不会把它作为进度恢复。
+
+M2 固定五幕、约 7–8 分钟，由剧情换幕推进时间。调试切幕保留其他状态与日志，不插入剧情事件。实际互动与剧情推进在后续里程碑接入。

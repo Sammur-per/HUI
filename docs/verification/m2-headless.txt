@@ -1,0 +1,7 @@
+M2_TEST PASS events.json schema cases
+M2_TEST PASS round-trip, ordered events, snapshots and act auto-save
+M2_TEST PASS field, range, version and consistency validation
+M2_TEST PASS corrupted JSON, unknown version and bad fields fall back safely
+M2_TEST PASS failed writes preserve old save, retry, backup recovery and clear
+M2_TEST PASS assertions=104
+M2_SCENE PASS assertions=10 transition/background/player restore

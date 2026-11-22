@@ -1,0 +1,8 @@
+M2_PHONE PASS act=1 time=清晨 events=0
+M2_PHONE PASS act=2 time=上午 events=0
+M2_PHONE PASS act=3 time=正午 events=0
+M2_PHONE PASS act=4 time=黄昏 events=0
+M2_PHONE PASS act=5 time=入夜 events=0
+M2_PHONE PASS background/resume JSON unchanged
+M2_PHONE PASS process restart JSON unchanged
+HUI_SAVE loaded act=5 position=(1376.53125,709.890625) events=0
