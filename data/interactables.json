@@ -17,8 +17,8 @@
       "id": "squirrel_acorn",
       "type": "acorn",
       "position": [
-        440,
-        225
+        460,
+        375
       ],
       "trigger_radius": 96,
       "prompt": "看看松果",

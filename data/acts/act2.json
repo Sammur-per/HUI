@@ -1,7 +1,7 @@
 {
   "squirrel_position": [
-    410,
-    190
+    430,
+    340
   ],
   "acorn_id": "squirrel_acorn",
   "scent_id": "acorn_scent",
@@ -49,8 +49,8 @@
       430
     ],
     [
-      410,
-      190
+      430,
+      340
     ]
   ],
   "rustle_points": [
