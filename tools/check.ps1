@@ -63,7 +63,7 @@ try {
     if ($act3Result -notmatch 'M5_TEST PASS assertions=') { throw 'M5 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS i) M5 数据格式与第三幕（捕猎时序、重试、四分支、存档迁移与路线）'
     $passed++
-    Write-Host 'PASS 汇总：9/9 检查通过' 
+    Write-Host 'PASS 汇总：9/9 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
