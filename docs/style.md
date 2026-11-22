@@ -49,3 +49,10 @@ Debug 切幕按钮使用小型米黄纸底、苔绿细边和深青文字，仅�
 文件为 assets/fox/fox_sheet.png，使用内置 ImageGen 生成，透明底四向 2×2 图集。运行时按单元格显示，不调用在线服务。生成提示词如下。
 
 > Use case illustration-story. Production game sprite sheet for an original baby fox in a cozy autumn picture-book top-down 2D game. Four separate full-body poses of the SAME cute chubby baby fox, arranged in a precise equal 2x2 grid on transparent background, each fox fully inside its own quadrant with generous transparent margins. Top left facing DOWN toward viewer, top right facing UP away from viewer, bottom left facing LEFT, bottom right facing RIGHT. Slight elevated 3/4 overhead perspective consistent in all poses, visible small paws standing, rounded plump body, oversized soft rounded head, short muzzle, gentle black bead eyes, fluffy curved bushy tail. Muted warm rusty brown #B77D55, cream cheeks, pale cream EAR TIPS and pale cream TAIL TIP, subtle dark teal #314C4A fine hand-drawn contour. Watercolor/gouache washes with colored-pencil fur detail, hand-painted storybook illustration, organic flowing silhouette, soft and lovable. Each fox is same size, grounded at identical relative point in quadrant, tail fully visible. No scenery, no shadows, no text, no labels, no panel lines, no ground, real alpha transparency. Do not use geometric pieces, polygons, pixel art, 3D, glossy style, clothing, or accessories.
+
+
+## M4 松鼠、松果与选择
+
+已确认松鼠使用水彩与铅笔纹理，蓬大的棕色尾巴、小体型、略忙碌慌张，四个同向动作关键姿态。初始显示高度72，暖棕、灰棕与奶油胸腹；尾尖不用狐狸的白色标识。松果用金棕细线鳞片，新土用低饱和深棕斑块。挖土粒子与抖叶保持细小、有限、轻柔，不新增音效。
+
+松果气味金棕#B99351，延续原细流和环境轻暗。选项沿用米黄纸底、苔绿边与深青文字，等大、等强调，不暗示道德正确答案。选中后锁定并收起；拿走分支仅动作，留下分支用原文纸质气泡，自适应换行。

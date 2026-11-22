@@ -59,3 +59,8 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 
 - Android 启动 Activity 不应猜测 GodotApp；该内部类未对外导出。使用 cmd package resolve-activity --brief 查询实际启动器，本项目返回 GodotAppLauncher。
 - 生成的四向图集不一定等高分格。母狐使用显式 AtlasTexture 区域，避免相邻姿态的脚部残影进入侧视图。
+
+- JSON幕数数组读回为浮点数，不能用整数常量数组的严格相等比较代替数值校验。先验证数值与整数性，再在渲染端归一化为int。
+- NPC点位除物理间距外必须检查实际树冠遮挡和气泡可见性；Windows截图不能代替真机连玩与性能证据。
+
+- PowerShell的单路点数组会被展开成两个标量。临时触屏测试使用一元逗号保留二维结构，并在每次分支后直接断言实际存档，不能把截图命令成功当作流程成功。

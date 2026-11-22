@@ -22,7 +22,7 @@
 | M1 | 森林、幼狐摇杆、相机跟随、碰撞和手机运行 |
 | M2 | WorldState、昼夜色调、存读档和事件日志 |
 | M3 | 序章与第1幕清晨窝边：母狐、浆果互动、气味教学；其余互动留待后续 |
-| M4 | 数据驱动的 NPC 状态机、母狐引导、猫头鹰危险事件 |
+| M4 | 第2幕上午林间：松鼠、一次性松果选择与结果存档 |
 | M5 | AIService mock、代理、兜底、NPC 反应和 EventDirector |
 | M6 | 生态知识、结束条件、手记与翻页 |
 | M7 | 统一 UI 与过渡、音效占位、性能检查、测试清单和 release APK |
@@ -31,7 +31,7 @@ Demo 验收覆盖约 7–8 分钟固定五幕流程、断网通关、游玩选�
 
 ## M2 状态与存档结构
 
-WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 2，兼容迁移 1）与 `state`。state 严格包含下列14个基础字段和 M3 约定的 act_progress，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
+WorldState 为 Autoload 单一数据源。存档外层固定为 `version`（当前为 3，兼容迁移 1、2）与 `state`。state 严格包含下列14个基础字段和 M3 约定的 act_progress，读档拒绝缺失、未知字段、错误类型、非有限数和越界数值。
 
 | 字段 | 类型、初始值与范围 |
 | --- | --- |
@@ -91,3 +91,18 @@ data/intro.json 存 id/text/is_wish；interactables.json 存 id/type/position/tr
 浆果3颗，每颗饱腹+8，上限100，食物携带数不增加。第一颗写 ate_first_berry，其后真实消费写 ate_berry。序章、遇见母狐、开始离开、首次嗅到浆果和第1幕完成分别记录 prologue_done/met_mother/mother_left/smelled_berry/act1_done，均通过 log_event。嗅入口在母狐开始离开后开放，嗅到浆果后可吃。吃第一颗后 change_act(2)，显示「（第二幕待续）」并继续自由活动。
 
 嗅持续6秒，末段淡出，结束后冷却2秒；复用固定上限的轨迹数组。嗅按钮位于加速键左上方，交互按钮紧邻其左侧，布局与时长放 tuning.json。电脑 Space 嗅、E 交互。序章接管输入，完成后恢复既有控制。Debug 顶部按钮长按重开新游戏，短按切幕。
+
+
+## M4 上午林间（已确认）
+
+本轮仅第2幕。第1幕吃浆果后切上午，显示「林子里有沙沙的声音」；松鼠挖土、靠近自语、嗅出松果、打开两项选择、立即保存分支结果、播放动作/对白，最后记录act2_done切正午，显示「（第三幕待续）」。不增加AI、音效或其他幕。
+
+松鼠(430,340)，松果(460,375)。沿现有障碍空隙的建议路线1973单位，普通速度约15.4秒，允许抄近路/加速。配置三簇轻抖落叶辅助发现，不移动地图障碍。松果感知半径默认320，只有第2幕气味视图开启且实际进入范围才记录smelled_acorn；首次会面先记met_squirrel。
+
+act2.json配置位置、路线、落叶位置、对白ID、交互ID、选项文案与结果、下一幕和文本；interactables新增squirrel_acorn(type=acorn,quantity=1)，scents新增acorn_scent，dialogue新增两条原文。结果仅允许take/leave、固定增量/标记/白名单事件和已知表现，禁止执行数据中的任意代码。
+
+存档version3，无新顶层字段。act_progress新增"2":{"dialogue_done":false,"choice_done":false,"choice":"","acorn_present":true}。choice只接受空串/take/leave，已确认必须移除松果。v2严格校验后补默认项；v1经兼容链升级，保留原字段、幕数和日志，不造事件。get_progress/update_progress可指定幕，默认1保持旧调用兼容。
+
+拿走：food_count恰好+1，left_acorn_for_squirrel=false，记录took_acorn，松鼠低头抚土3秒且无对白。留下：food_count不变，标记true，记录left_acorn，播放「谢了，小家伙。溪边那个洞，上个月我看见过田鼠。」约8秒，可点收起。选定当次锁定并整组保存；存档失败不重复结算、不推进幕。读档choice_done且仍在第2幕时恢复该分支表现，结束后act2_done与change_act(3)，不重复加物品。未确认的选项不记选择，读档可重新打开。
+
+通用ChoicePanel只返回choice_id，两个182×64纸质按钮竖排，间距10，位于交互按钮处及其上方、嗅按钮左侧。只暂停玩家移动并清空持有输入，其他世界表现继续。无倒计时、默认项或点外关闭，失焦取消按压。数值集中tuning.act2/choice。保留摇杆、加速和嗅时长/冷却，复用现有文字、气泡、气味与交互组件；共享HUD由主场景引用，幕导演仅编排本幕。

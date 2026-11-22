@@ -76,5 +76,24 @@
     "interact_offset_x": -176,
     "interact_offset_y": -154,
     "hint_offset_y": -222
+  },
+  "act2": {
+    "squirrel_height": 72,
+    "squirrel_trigger_radius": 120,
+    "dig_cycle_seconds": 1.1,
+    "soil_particles": 12,
+    "rustle_leaves_per_patch": 5,
+    "rustle_amplitude": 2.5,
+    "acorn_scent_radius": 320,
+    "entry_hint_seconds": 6,
+    "take_reaction_seconds": 3,
+    "save_retry_seconds": 2
+  },
+  "choice": {
+    "button_width": 182,
+    "button_height": 64,
+    "button_gap": 10,
+    "offset_x": 0,
+    "offset_y": 0
   }
 }

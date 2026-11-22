@@ -173,5 +173,5 @@ func _test_migration() -> void:
 	file.close()
 	_expect(saves.load_game(), "version 1 loads")
 	var migrated: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(saves.save_path))
-	_expect(migrated.version == 2 and migrated.state.act_progress["1"].berries_remaining == 3, "migration writes version 2 defaults")
+	_expect(migrated.version == 3 and migrated.state.act_progress["1"].berries_remaining == 3, "migration writes current version defaults")
 	_expect(state.snapshot().wish == legacy.wish and state.get_event_log() == legacy.event_log, "migration preserves old fields without fake events")

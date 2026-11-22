@@ -43,7 +43,7 @@ static func validate(data: Dictionary, tuning: Dictionary, bounds: Vector2, even
 			return false
 		ids[line.id] = true
 		wishes += int(line.is_wish)
-	if wishes != 2 or not data.interactables.get("objects") is Array or data.interactables.objects.size() != 1:
+	if wishes != 2 or not data.interactables.get("objects") is Array or data.interactables.objects.size() != 2:
 		return false
 	var item: Variant = data.interactables.objects[0]
 	if not item is Dictionary or item.get("type") != "berry" or not item.get("id") is String:
@@ -72,11 +72,11 @@ static func validate(data: Dictionary, tuning: Dictionary, bounds: Vector2, even
 	for dialogue in data.dialogue.values():
 		if not dialogue is Dictionary or not dialogue.get("speaker") is String or not dialogue.get("text") is String or dialogue.text.is_empty():
 			return false
-	if not data.scents.get("sources") is Array or data.scents.sources.size() != 2:
+	if not data.scents.get("sources") is Array or data.scents.sources.size() != 3:
 		return false
 	ids.clear()
 	for scent in data.scents.sources:
-		if not scent is Dictionary or not scent.get("id") is String or ids.has(scent.id) or not scent.get("source_id") in [item.id, "mother"]:
+		if not scent is Dictionary or not scent.get("id") is String or ids.has(scent.id) or not scent.get("source_id") in [item.id, "mother", "squirrel_acorn"]:
 			return false
 		if not scent.get("color") is String or not Color.html_is_valid(scent.color) or not Data.number(scent.get("width"), 1, 6) or not valid_path(scent.get("path"), bounds):
 			return false
