@@ -154,6 +154,8 @@ func _dialogue_finished() -> void:
 		_departing = true
 
 func sniff() -> bool:
+	if _state.get_act() >= 3 and is_instance_valid(world.act3):
+		return world.act3.sniff()
 	if _state.get_act() == 2 and is_instance_valid(world.act2):
 		return world.act2.sniff()
 	if sequence.active or not _state.has_event("mother_left") or not scent.activate():
@@ -165,6 +167,8 @@ func sniff() -> bool:
 	return true
 
 func interact() -> bool:
+	if _state.get_act() >= 3 and is_instance_valid(world.act3):
+		return world.act3.interact()
 	if sequence.active or _debounce > 0:
 		return false
 	var object := _interaction.nearest(world.player.position)

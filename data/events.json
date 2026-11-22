@@ -11,6 +11,11 @@
     "smelled_acorn",
     "took_acorn",
     "left_acorn",
-    "act2_done"
+    "act2_done",
+    "met_hare",
+    "smelled_vole",
+    "caught_vole",
+    "talked_to_hare",
+    "act3_done"
   ]
 }

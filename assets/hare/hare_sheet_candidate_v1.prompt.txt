@@ -2,4 +2,4 @@ Use case illustration-story. Original production sprite sheet for HUI, a gentle 
 
 Tool: built-in image_gen, transparent_background=true.
 Reference: assets/fox/fox_sheet.png (style only).
-Status: candidate v1; standalone preview only, pending user approval.
+Status: candidate v1 approved by user; reused for act 3 runtime poses.

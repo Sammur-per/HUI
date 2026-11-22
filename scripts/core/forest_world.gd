@@ -19,6 +19,7 @@ var visible_scent_frames := 0
 var choice_frames := 0
 var chapter: Node
 var act2: Node
+var act3: Node
 # Shared presentation remains one instance across acts; chapter aliases preserve
 # the first-act callers while the scene owns the references.
 var scent_view: ScentView
@@ -76,6 +77,10 @@ func _ready() -> void:
 	act2.name = "Act2Director"
 	add_child(act2)
 	act2.configure(self, tuning)
+	act3 = preload("res://scripts/core/act3_director.gd").new()
+	act3.name = "Act3Director"
+	add_child(act3)
+	act3.configure(self, tuning)
 	discovery_note = DiscoveryNote.new()
 	discovery_note.name = "DiscoveryNote"
 	$HUD.add_child(discovery_note)
@@ -166,7 +171,7 @@ func _process(_delta: float) -> void:
 		scent_frames += 1
 		if chapter.scent.has_visible_source():
 			visible_scent_frames += 1
-	if is_instance_valid(act2) and act2.choice_panel.active:
+	if (is_instance_valid(act2) and act2.choice_panel.active) or (is_instance_valid(act3) and act3.choice_panel.active):
 		choice_frames += 1
 	if sample_elapsed >= tuning.performance.sample_interval_seconds:
 		sample_frames.sort()

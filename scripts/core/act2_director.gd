@@ -185,7 +185,7 @@ func _finish_act() -> void:
 	print("HUI_ACT2 complete choice=", _state.get_progress(2).choice)
 
 func _update_ui() -> void:
-	if _state.get_act() < 2:
+	if _state.get_act() < 2 or (_state.get_act() >= 3 and is_instance_valid(world.act3)):
 		return
 	ui.sniff_button.show()
 	ui.sniff_button.available = not ui.scent.active and ui.scent.cooldown <= 0

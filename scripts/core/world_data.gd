@@ -32,6 +32,7 @@ static func validate_tuning(data: Dictionary) -> bool:
 		"performance": {"target_fps": [30, 120], "sample_interval_seconds": [1, 60]}
 	}
 	ranges["act2"] = {"squirrel_height": [50, 120], "squirrel_trigger_radius": [60, 200], "dig_cycle_seconds": [0.3, 3], "soil_particles": [0, 24], "rustle_leaves_per_patch": [0, 12], "rustle_amplitude": [0, 8], "acorn_scent_radius": [160, 600], "entry_hint_seconds": [2, 12], "take_reaction_seconds": [1, 8], "save_retry_seconds": [0.5, 10]}
+	ranges["act3"] = {"hare_height": [60, 140], "hare_trigger_radius": [60, 160], "hare_alert_interval": [4, 30], "hare_alert_seconds": [1, 6], "ear_cycle_seconds": [0.3, 3], "wait_seconds": [0.5, 10], "pounce_window_seconds": [0.3, 3], "vole_satiety_gain": [0, 100], "guided_scent_radius": [100, 700], "unguided_scent_radius": [100, 700], "guided_scent_strength": [0.2, 1], "unguided_scent_strength": [0.2, 1], "exit_radius": [300, 800], "exit_hold_seconds": [0.5, 5], "entry_hint_seconds": [2, 12], "continuation_seconds": [1, 10], "save_retry_seconds": [0.5, 10], "crouch_scale_y": [0.5, 1], "pounce_seconds": [0.1, 0.8], "pounce_height": [0, 30], "dialogue_offset_x": [-400, 0], "dialogue_offset_y": [0, 160]}
 	ranges["choice"] = {"button_width": [140, 240], "button_height": [56, 80], "button_gap": [8, 24], "offset_x": [-100, 0], "offset_y": [-80, 0]}
 	ranges["discovery"] = {"width": [420, 620], "min_height": [80, 140], "font_size": [18, 26], "badge_font_size": [14, 20], "badge_width": [48, 80], "padding": [12, 24], "margin_right": [24, 120], "top": [80, 140], "fade_in_seconds": [0.1, 2], "hold_seconds": [1, 12], "fade_out_seconds": [0.1, 2]}
 	for section in ranges:
@@ -45,6 +46,10 @@ static func validate_tuning(data: Dictionary) -> bool:
 		return false
 	for tint in data.time.tints:
 		if not tint is String or tint.length() != 7 or not tint.begins_with("#") or not Color.html_is_valid(tint):
+			return false
+	for key in ["guided_offset", "unguided_offset"]:
+		var offset: Variant = data.act3.get(key)
+		if not offset is Array or offset.size() != 2 or not number(offset[0], -600, 600) or not number(offset[1], -600, 600):
 			return false
 	return data.joystick.knob_radius < data.joystick.radius
 

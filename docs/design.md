@@ -120,7 +120,7 @@ HUD复用一张纸条，排队逐条展示，不暂停或处理输入；不改�
 
 AI只能引用facts.json已有条目，不得编造。每条知识必须有出处并经过人工核对后才可标记verified=true；代码不能代替人工确认，检查拒绝verified=true仍配占位出处。
 
-## M5 第3幕「正午·溪边」（方案已确认，尚未实现）
+## M5 第3幕「正午·溪边」
 
 复用现有对话、交互、气味、选择、发现及存档组件；不改第1、2幕手感。本次不接AI，不做猫头鹰、躲藏或主页。入口提示「溪水的声音近了」，完成后进入第4幕占位。
 
@@ -128,6 +128,12 @@ AI只能引用facts.json已有条目，不得编造。每条知识必须有出�
 
 捕猎为本幕局部流程：空闲→伏下等待3秒→扑击窗口1.2秒→捕获；方向输入取消伏下，错过可无限重试，无资源惩罚。捕获恰好food_count+1、饱腹+16（上限100），立即保存。扑击仅视觉表现，不向水中位移。切后台或未完成读档回到空闲，不保存短时窗口。捕获且已做野兔选择，或捕获后主动离开溪边区域（中心1750,800、半径560、持续1.5秒），才结束本幕；听取分支先显示完台词。全部调参集中tuning.json，act3.json引用参数。
 
-存档计划version5，无新顶层字段。act_progress新增"3":{"vole_caught":false,"hare_choice_done":false,"hare_choice":"","hare_dialogue_done":false}；hare_choice仅空串/listen/skip。版本1–4补齐默认值，保留已有状态和发现，不补造事件。新增白名单met_hare、smelled_vole、caught_vole、talked_to_hare、act3_done；事件仅在真实触发后记录。
+存档version5，无新顶层字段。act_progress新增"3":{"vole_caught":false,"hare_choice_done":false,"hare_choice":"","hare_dialogue_done":false}；hare_choice仅空串/listen/skip。版本1–4补齐默认值，保留已有状态和发现，不补造事件。新增白名单met_hare、smelled_vole、caught_vole、talked_to_hare、act3_done；事件仅在真实触发后记录。
 
-facts.json计划原样增加hare_eyes与fox_hearing，分别由met_hare/caught_vole触发，source均「待核对」、verified均false。继续通过已验收的发现队列展示。新增act3数据校验、捕猎时序与重试、两选择、两洞位、读档去重及迁移测试；真机覆盖四种组合。当前仅进行野兔素材检查点，尚未修改运行时数据或玩法代码。
+facts.json原样增加hare_eyes与fox_hearing，分别由met_hare/caught_vole触发，source均「待核对」、verified均false。继续通过已验收的发现队列展示。新增act3数据校验、捕猎时序与重试、两选择、两洞位、读档去重及迁移测试；真机验收要求覆盖四种组合。
+
+节点与职责：ForestWorld持有Act3Director，Actors下仅新增HareVisual与VoleHole；VoleHunt为四阶段本地计时对象，不创建反复销毁的节点。主场景仍持有唯一ScentView、DialogueBubble、TextSequence与DiscoveryNote；第3幕另一个既有ChoicePanel实例返回listen/skip，InteractionController的本幕对象列表仅含田鼠洞，防止旧浆果抢占按钮。Act1Director仅增加幕数分派，Act2Director在第三幕让出HUD。
+
+act3.json字段：hare_id/hare_position、hole_id/hole_base_position、hole_variants（guided/unguided，各引用offset_key/range_key/strength_key）、scent_id/dialogue_id、next_act、region_center、hunt（wait_key/window_key/satiety_key）、approach_path、hole_paths、choices、text。位置偏移调参后，气味首点自动跟随实际洞位；路径其余点保持地图配置。interactables增加vole_hole/hare，复用id/type/position/trigger_radius/prompt/quantity/result_event_id。捕猎交互文字随本幕状态切换，嗅时长与冷却完全复用原值。
+
+选择、捕获、首次事件后保存；失败保存保留内存结果并重试，不能再次加食物或越过失败推进下一幕。未完成听取对白读档续播，完成后不重播；未确认的选项不持久化。野兔在本幕结束后仍留在原地警惕。开发版切幕仅是调试入口，不伪造前序事件；完整体验须长按Debug新游戏开始。

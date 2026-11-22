@@ -108,5 +108,37 @@
     "fade_in_seconds": 0.25,
     "hold_seconds": 4,
     "fade_out_seconds": 0.6
+  },
+  "act3": {
+    "hare_height": 90,
+    "hare_trigger_radius": 96,
+    "hare_alert_interval": 12,
+    "hare_alert_seconds": 3,
+    "ear_cycle_seconds": 1.1,
+    "wait_seconds": 3,
+    "pounce_window_seconds": 1.2,
+    "vole_satiety_gain": 16,
+    "guided_offset": [
+      0,
+      0
+    ],
+    "unguided_offset": [
+      320,
+      460
+    ],
+    "guided_scent_radius": 420,
+    "unguided_scent_radius": 220,
+    "guided_scent_strength": 1.0,
+    "unguided_scent_strength": 0.65,
+    "exit_radius": 560,
+    "exit_hold_seconds": 1.5,
+    "entry_hint_seconds": 6,
+    "continuation_seconds": 4,
+    "save_retry_seconds": 2,
+    "crouch_scale_y": 0.72,
+    "pounce_seconds": 0.28,
+    "pounce_height": 12,
+    "dialogue_offset_x": -220,
+    "dialogue_offset_y": 40
   }
 }

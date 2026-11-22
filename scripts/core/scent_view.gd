@@ -8,6 +8,7 @@ var act := 1
 var source_enabled: Dictionary = {}
 var trace_distances: Dictionary = {}
 var source_ranges: Dictionary = {}
+var source_strengths: Dictionary = {}
 var _settings: Dictionary
 var _sources: Array
 var _remaining := 0.0
@@ -99,7 +100,8 @@ func _draw() -> void:
 		for point in path:
 			vertices.append(Vector2(point[0], point[1]))
 		var color := Color(source.color)
-		draw_polyline(vertices, Color(color, 0.14 * fade), source.width, true)
+		var strength: float = source_strengths.get(source.source_id, 1.0)
+		draw_polyline(vertices, Color(color, 0.14 * fade * strength), source.width, true)
 		var count := mini(int(_particles.size() / 2), _particles.size() - allocated)
 		if count == 0:
 			break
@@ -110,7 +112,7 @@ func _draw() -> void:
 			var side := (point - behind).normalized().orthogonal() * sin(_elapsed * 1.5 + index) * 5
 			_particles[allocated] = point + side
 			allocated += 1
-			var alpha := 0.55 * fade * sin(PI * distance / length)
+			var alpha := 0.55 * fade * strength * sin(PI * distance / length)
 			draw_line(behind + side, point + side, Color(color, alpha), source.width, true)
 			draw_circle(point + side, source.width * 0.65, Color(color, alpha * 0.8))
 
