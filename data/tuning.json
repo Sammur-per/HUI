@@ -10,11 +10,11 @@
     "radius": 76.0,
     "knob_radius": 29.0,
     "deadzone": 0.14,
-    "margin": 36.0
+    "margin": 88.0
   },
   "sprint": {
-    "sprint_button_size": 96.0,
-    "sprint_button_margin": 64.0
+    "sprint_button_size": 120.0,
+    "sprint_button_margin": 88.0
   },
   "camera": {
     "smoothing_speed": 5.0,

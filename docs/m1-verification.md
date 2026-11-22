@@ -53,3 +53,11 @@ verify_m1.gd 返回 M1_VERIFY PASS movement/collision/camera/dual-touch/sprint�
 M1 与 M1.1 保持探索和移动范围，后续互动对象、NPC、气味视图挂载点为空。AI、互动和切场尚未验证。加速是否影响警觉/饱腹已记入 design.md 待决定节。
 
 本机部署仍有 Zygote、ashmem、ContentCatcherManager、FramePredict、AudioTrack 等系统组件 Error 日志，脚本完整输出并标 WARN。成功版本未发现 Godot 或 AndroidRuntime 错误、Fatal。M0 的首次启动着色器问题仍保留历史风险记录。性能结果仅覆盖本机这一台 Redmi 的 debug 包，人工长时间手感试玩仍需队员复核。
+
+## M1.1 布局微调
+
+2026-11-22 仅调整布局和参数。加速按钮直径 96→120（+25%），对应圆形触控直径也是 120，超过 56 逻辑像素。joystick.margin 从 36 调至 88，sprint.sprint_button_margin 从 64 调至 88。先以较大旧边距 64 对齐，再统一内移 24。两侧使用同一个较大安全区避让量，按外缘镜像，底部外缘齐平，尺寸不同使中心高度相差 16 逻辑像素。
+
+check.ps1 4/4 PASS，verify_m1 的动态坐标双指与加速回归 PASS。已通过 deploy-android.ps1 实际安装并截图。中央狐狸、主要通行空间和右侧水岸保持可见，半透明控件覆盖少量角落树冠，需由队员继续复核拇指舒适度。系统组件 Error 继续作为 WARN 展示，未发现引擎或致命异常。本次未重跑五分钟性能采样。
+
+所有调参在 data/tuning.json，布局代码仅将左右安全区避让统一为较大值。[Redmi 调整后截图](screenshots/android-20261122-133143.png)

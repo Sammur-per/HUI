@@ -43,9 +43,9 @@ Debug 包每 10 秒输出 `HUI_PERF`，包含平均帧率、P95/最大帧间隔�
 
 ## M1.1 加速
 
-右下角为 96 逻辑像素的圆形风纹按钮，与左侧摇杆的中心高度一致，左右分别避开安全区。按住右侧按钮或 Shift 时加速，松手渐变回正常速度，行走摆动随实际速度加快。按钮按下时缩小并改变纸色。每个触控控件独立捕获手指，右手松开保留左手移动；左手结束、触摸取消、失焦或进入后台时清空加速状态，需要重新按下。当前不消耗资源。
+右下角为 120 逻辑像素的圆形风纹按钮，与左侧摇杆的底部外缘齐平。两侧使用较大的横向安全区避让量，外缘到安全区的侧边和底部边距均为 88 逻辑像素。按住右侧按钮或 Shift 时加速，松手渐变回正常速度，行走摆动随实际速度加快。按钮按下时缩小并改变纸色。每个触控控件独立捕获手指，右手松开保留左手移动；左手结束、触摸取消、失焦或进入后台时清空加速状态，需要重新按下。当前不消耗资源。
 
-参数均位于 tuning.json。player.sprint_speed_multiplier 默认为 1.6，sprint_accel_time 与 sprint_decel_time 均为 0.12 秒；sprint.sprint_button_size 为 96，sprint_button_margin 为 64。边距指安全区域内按钮外缘到右边和下边的距离。参数以启动时读取为准，修改后重新运行和部署。
+参数均位于 tuning.json。player.sprint_speed_multiplier 默认为 1.6，sprint_accel_time 与 sprint_decel_time 均为 0.12 秒；sprint.sprint_button_size 为 120，sprint_button_margin 与 joystick.margin 均为 88。边距指安全区域内控件外缘到侧边和下边的距离。参数以启动时读取为准，修改后重新运行和部署。
 
 ## 待决定
 

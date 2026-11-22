@@ -28,7 +28,7 @@ func _layout() -> void:
 	var inset_left := 0.0
 	var inset_bottom := 0.0
 	if OS.has_feature("android") and screen.x > 0 and screen.y > 0:
-		inset_left = maxf(0, safe.position.x) * viewport_size.x / screen.x
+		inset_left = maxf(maxf(0, safe.position.x), maxf(0, screen.x - safe.end.x)) * viewport_size.x / screen.x
 		inset_bottom = maxf(0, screen.y - safe.end.y) * viewport_size.y / screen.y
 	center = Vector2(inset_left + margin + radius, viewport_size.y - inset_bottom - margin - radius)
 	_reset()
