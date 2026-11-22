@@ -81,6 +81,8 @@ func _configure_hole() -> void:
 			source.path = Act3Data.scent_path(_data.act, _tuning, guided)
 
 func _act_changed(act: int) -> void:
+	if act < 3:
+		ui._hint.position.y = world.get_node("HUD/SprintButton").center.y + world.tuning.act1_ui.hint_offset_y
 	if act == 3:
 		_configure_hole()
 	choice_panel.close_silent()
@@ -186,6 +188,7 @@ func _dialogue_finished() -> void:
 func _update_ui() -> void:
 	if _state.get_act() < 3:
 		return
+	ui._hint.position.y = world.get_node("HUD/SprintButton").center.y + _tuning.hint_offset_y
 	ui.sniff_button.show()
 	ui.sniff_button.available = not ui.scent.active and ui.scent.cooldown <= 0
 	ui.sniff_button.cooldown_fraction = ui.scent.cooldown / maxf(0.001, world.tuning.scent.cooldown_seconds)

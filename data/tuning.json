@@ -139,6 +139,7 @@
     "pounce_seconds": 0.28,
     "pounce_height": 12,
     "dialogue_offset_x": -220,
-    "dialogue_offset_y": 40
+    "dialogue_offset_y": 40,
+    "hint_offset_y": -115
   }
 }

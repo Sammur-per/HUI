@@ -82,6 +82,7 @@ func _run() -> void:
 			_expect(ui.interact(), "existing interaction begins waiting")
 			third._process(3.01)
 			_expect(third.hunt.phase == VoleHunt.Phase.WINDOW and third.hole.head_visible and ui.interact_button.caption == "扑", "wait reveals head and pounce caption")
+			_expect(third.hole._head.z_index > 0, "vole head stays above fox at the opening")
 			third._process(1.21)
 			_expect(third.hunt.phase == VoleHunt.Phase.IDLE and not third.hole.head_visible, "missed attempt resets without penalty")
 			_expect(state.snapshot().food_count == 5 and state.snapshot().satiety == 80, "miss costs no food or satiety")
