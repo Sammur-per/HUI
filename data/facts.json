@@ -23,7 +23,7 @@
     },
     {
       "id": "fox_hearing",
-      "text": "狐狸的听力很好，能听出草丛或雪下小动物的动静，再跃起扑过去。",
+      "text": "狐狸的听力极好，连落叶或雪下小动物的细微动静都能听见，这帮助它捕猎。",
       "trigger_event": "caught_vole",
       "source": "待核对",
       "verified": false
