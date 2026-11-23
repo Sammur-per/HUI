@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "studio": "HUI Asset Studio",
+  "updated": "2026-11-24",
+  "conventions": {
+    "id_format": "HUI-<WORLD|SHARED|PROC>-<CATEGORY>-<NNNN>",
+    "states": ["incoming", "review", "approved", "rejected"],
+    "source_types": ["AI_GENERATED", "LICENSED", "COMMISSIONED", "MODIFIED", "PROCEDURAL", "UNKNOWN"],
+    "commercial_use": ["allowed", "not_allowed", "unconfirmed"],
+    "categories": ["图书馆", "角色", "生物", "植物", "环境", "对象", "纹理", "效果", "UI", "音频", "字体", "世界", "狐狸", "常见"],
+    "runtime_root": "assets/资产",
+    "workbench_root": "asset_studio",
+    "guidelines": "docs/ASSET_GUIDELINES.md",
+    "pipeline": "docs/ASSET_PIPELINE.md",
+    "license_policy": "docs/ASSET_LICENSE_POLICY.md"
+  },
+  "worlds": [
+    {
+      "id": "autumn_forest",
+      "name": "幼狐",
+      "status": "playable",
+      "entry_scene": "res://scenes/main.tscn",
+      "style_profile": {
+        "medium": "水彩 + 彩铅绘本",
+        "brush": "有机柔和，保留纸张颗粒与水痕，不追求均匀填充",
+        "outline": "细墨线 2-3px，#314C4A 系，不用纯黑",
+        "lighting": "平面化，仅柔和接地阴影（代码绘制），无方向光与高光",
+        "palette_shift": "无偏移，直接使用品牌五色",
+        "materials": ["纸", "颜料", "铅笔"],
+        "reference_categories": ["道具", "植被", "小动物"],
+        "notes": "基准世界。现有四张角色图集与程序绘制的森林共同构成该世界画风。"
+      }
+    },
+    {
+      "id": "marker",
+      "name": "马克笔",
+      "status": "planned",
+      "entry_scene": null,
+      "style_profile": {
+        "medium": "宽头马克笔平涂",
+        "brush": "干净块面，可见笔锋收尾与叠色边缘",
+        "outline": "少量粗线，允许块面直边",
+        "lighting": "无明暗渐变，靠叠色表达层次",
+        "palette_shift": "允许提高 10-15% 饱和度，仍保持低对比",
+        "materials": ["马克笔", "纸"],
+        "reference_categories": ["道具", "几何"],
+        "notes": "与幼狐世界刻意区分；仅共享品牌五色、纸底与 UI 语法。"
+      }
+    },
+    {
+      "id": "tree",
+      "name": "一棵树",
+      "status": "planned",
+      "entry_scene": null,
+      "style_profile": {
+        "medium": "极简单色线稿",
+        "brush": "等宽细线，无填充无纹理",
+        "outline": "墨绿细线，笔画连续",
+        "lighting": "无",
+        "palette_shift": "仅用纸底与墨色两色",
+        "materials": ["纸", "墨线"],
+        "reference_categories": ["植被"],
+        "notes": "最克制的世界；任何水彩或马克笔质感都属越界。"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "HUI-FOX-CHAR-0001",
+      "name": "幼狐四向绘本图集",
+      "category": "角色/狐狸",
+      "tags": ["fox", "player", "sprite-sheet", "2x2", "watercolor", "transparent"],
+      "source_type": "AI_GENERATED",
+      "path": "assets/fox/fox_sheet.png",
+      "format": "png",
+      "dimensions": "1269x1240",
+      "tool": "内置 ImageGen（见 docs/style.md 狐狸素材记录）",
+      "source_url": "",
+      "prompt_file": "docs/style.md",
+      "license": "unknown",
+      "license_scope": "未取得工具商用条款快照与生成日期记录",
+      "commercial_use": "unconfirmed",
+      "revisions": [
+        { "version": "1.0.0", "date": "2026-11-22", "change": "首次入库，随 M1 森林与摇杆移动接入" }
+      ],
+      "version": "1.0.0",
+      "status": "review",
+      "legacy_in_use": true,
+      "used_by": [
+        "res://scripts/core/fox_visual.gd",
+        "res://scripts/ui/app_shell.gd",
+        "res://scenes/main.tscn",
+        "res://scenes/agent_smoke.tscn",
+        "res://export_presets.cfg"
+      ],
+      "notes": "2x2 等分四向；运行时按 tuning.fox.height=102 显示；接地阴影由代码绘制，未烘焙。指引：docs/style.md。"
+    },
+    {
+      "id": "HUI-FOX-CHAR-0002",
+      "name": "母狐四向图集",
+      "category": "角色/狐狸",
+      "tags": ["fox", "mother", "npc", "sprite-sheet", "2x2", "watercolor", "transparent"],
+      "source_type": "AI_GENERATED",
+      "path": "assets/fox/mother_sheet.png",
+      "format": "png",
+      "dimensions": "1269x1240",
+      "tool": "内置 ImageGen（提示词见 prompt_file，缺工具行与日期）",
+      "source_url": "",
+      "prompt_file": "assets/fox/mother_candidate_v1.prompt.txt",
+      "license": "unknown",
+      "license_scope": "提示词完整，但缺生成工具版本、日期与商用条款记录",
+      "commercial_use": "unconfirmed",
+      "revisions": [
+        { "version": "1.0.0", "date": "2026-11-22", "change": "候选 v1 生成并经用户确认，随 M3 接入第 1 幕" }
+      ],
+      "version": "1.0.0",
+      "status": "review",
+      "legacy_in_use": true,
+      "used_by": [
+        "res://scripts/core/scripted_mother.gd",
+        "res://scenes/main.tscn",
+        "res://export_presets.cfg"
+      ],
+      "notes": "四格高度不等，使用显式 AtlasTexture 区域（避免相邻姿态脚部残影）；运行时高度 130。"
+    },
+    {
+      "id": "HUI-SHARED-BIO-0001",
+      "name": "松鼠四姿态图集",
+      "category": "生物/松鼠",
+      "tags": ["squirrel", "npc", "sprite-sheet", "2x2", "watercolor", "transparent"],
+      "source_type": "AI_GENERATED",
+      "path": "assets/squirrel/squirrel_sheet.png",
+      "format": "png",
+      "dimensions": "1269x1240",
+      "tool": "内置 ImageGen（提示词见 prompt_file，缺工具行与日期）",
+      "source_url": "",
+      "prompt_file": "assets/squirrel/squirrel_sheet.prompt.txt",
+      "license": "unknown",
+      "license_scope": "提示词完整，但缺生成工具版本、日期与商用条款记录",
+      "commercial_use": "unconfirmed",
+      "revisions": [
+        { "version": "1.0.0", "date": "2026-11-22", "change": "候选 v1 确认，随 M4 接入第 2 幕" }
+      ],
+      "version": "1.0.0",
+      "status": "review",
+      "legacy_in_use": true,
+      "used_by": [
+        "res://scripts/core/squirrel_visual.gd",
+        "res://scenes/main.tscn",
+        "res://export_presets.cfg"
+      ],
+      "notes": "四向同向动作关键姿态；运行时高度 72；尾尖无狐狸式白色标识。"
+    },
+    {
+      "id": "HUI-SHARED-BIO-0002",
+      "name": "野兔四姿态图集",
+      "category": "生物/野兔",
+      "tags": ["hare", "npc", "sprite-sheet", "2x2", "watercolor", "transparent", "listening"],
+      "source_type": "AI_GENERATED",
+      "path": "assets/hare/hare_sheet_candidate_v1.png",
+      "format": "png",
+      "dimensions": "1269x1240",
+      "tool": "built-in image_gen, transparent_background=true（记录于提示词文件末行）",
+      "source_url": "",
+      "prompt_file": "assets/hare/hare_sheet_candidate_v1.prompt.txt",
+      "license": "unknown",
+      "license_scope": "有工具行与完整提示词，缺生成日期与商用条款快照",
+      "commercial_use": "unconfirmed",
+      "revisions": [
+        { "version": "1.0.0", "date": "2026-11-22", "change": "候选 v1 确认，随 M5 接入第 3 幕" }
+      ],
+      "version": "1.0.0",
+      "status": "review",
+      "legacy_in_use": true,
+      "used_by": [
+        "res://scripts/core/hare_visual.gd",
+        "res://scenes/main.tscn",
+        "res://export_presets.cfg"
+      ],
+      "notes": "文件名保留 candidate 字样但已是在用版本；改名会破坏代码与导出清单引用，本期不改名。运行时高度 90。"
+    },
+    {
+      "id": "HUI-SHARED-UI-0001",
+      "name": "应用图标（纸色水纹）",
+      "category": "UI/图标",
+      "tags": ["icon", "app-icon", "water-ripple", "paper"],
+      "source_type": "UNKNOWN",
+      "path": "assets/icon.png",
+      "format": "png",
+      "dimensions": "128x128",
+      "tool": "未记录（docs/DECISIONS.md 记为「纸色水纹临时图标」）",
+      "source_url": "",
+      "prompt_file": "",
+      "license": "unknown",
+      "license_scope": "无生成方式与授权记录",
+      "commercial_use": "unconfirmed",
+      "revisions": [
+        { "version": "1.0.0", "date": "2026-11-22", "change": "M0 工程初始化时加入，作为临时图标" }
+      ],
+      "version": "1.0.0",
+      "status": "review",
+      "legacy_in_use": true,
+      "used_by": [
+        "res://project.godot"
+      ],
+      "notes": "128x128，低于 512 规格；且不在 export_presets.cfg 的 export_files 清单中，导出打包需人工核实。后续重制时按 512x512 出品并补授权记录。"
+    }
+  ],
+  "procedural": [
+    {
+      "id": "HUI-PROC-VISUAL-0001",
+      "name": "森林与纸纹程序绘制",
+      "path": "scripts/core/forest_visual.gd",
+      "source_type": "PROCEDURAL",
+      "status": "approved",
+      "commercial_use": "allowed",
+      "notes": "树冠、树干、石头、水面、纸纤维、落叶全部由代码绘制，无外部文件。"
+    },
+    {
+      "id": "HUI-PROC-UI-0001",
+      "name": "纸笔画图标集",
+      "path": "scripts/ui/paper_glyph.gd",
+      "source_type": "PROCEDURAL",
+      "status": "approved",
+      "commercial_use": "allowed",
+      "notes": "paw/leaf/ripple/acorn/moon/star/scent/eyes/hearing/marker/tree/settings 共 12 个矢量风格图标，全部代码绘制。"
+    }
+  ],
+  "requests": [
+    { "id": "REQ-FOX-0001", "title": "中文字体（衬线，可商用）", "world": "shared", "category": "字体", "priority": 1, "source_type": "LICENSED", "status": "open", "notes": "品牌层最大缺口：运行时仍为引擎默认无衬线。需 OFL 等可商用授权并提供条款快照。" },
+    { "id": "REQ-FOX-0002", "title": "田鼠完整四向素材", "world": "autumn_forest", "category": "生物", "priority": 2, "source_type": "AI_GENERATED", "status": "open", "notes": "当前只有程序绘制的小头占位与洞口（docs/style.md）。" },
+    { "id": "REQ-FOX-0003", "title": "纸张与水纹无缝纹理", "world": "shared", "category": "纹理", "priority": 3, "source_type": "AI_GENERATED", "status": "open", "notes": "目前纸纹与水纹均为代码短线模拟。" },
+    { "id": "REQ-FOX-0004", "title": "第 4 幕黄昏林深处场景素材", "world": "autumn_forest", "category": "环境", "priority": 4, "source_type": "AI_GENERATED", "status": "open", "notes": "第 4 幕尚未实现；环境目前全部程序绘制。" },
+    { "id": "REQ-FOX-0005", "title": "第 5 幕入夜深林与回窝场景素材", "world": "autumn_forest", "category": "环境", "priority": 5, "source_type": "AI_GENERATED", "status": "open", "notes": "第 5 幕尚未实现。" }
+  ]
+}

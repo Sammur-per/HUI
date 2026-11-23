@@ -37,3 +37,4 @@
 2026-11-24 PR #10 审核修复：旅程损坏与不存在分开显示；备份可恢复时优先恢复且保留坏主档。未来版本先于当前 schema 校验进入只读保护，所有写入及清除入口统一检查。清除全部数据保留旅程隔离副本和备份代际。正式 Android 部署参数 -Release 强制运行知识门禁。横屏键经 Godot 4.7.2 运行时核对已正确，保留键名并新增测试。
 
 2026-11-24 PR #10 清除事务：清除全部数据改为两层暂存式事务。StorageTx 先重命名再提交，任一暂存失败整体回滚，提交后按既有约定保留旅程隔离副本与备份代际。事务以 .hui_clear_pending 标记区分「提交前中断需恢复」与「提交后残留可丢弃」。更高版本的主档、备份或临时档存在时拒绝清除。clear_all 返回结果字典，主页按状态给出准确提示；清除后默认档案重建失败不视为数据丢失。新增 check.ps1 第 k 项与 tools/verify_clear.gd，失败注入使用真实操作系统占用而非 mock。
+2026-11-24 素材工坊：品牌层统一（五色、纸页、留白、细线、UI 语法），世界层允许独立画风并要求 style profile 登记；素材双轨来源（AI 原创 + 合法现成），四态 incoming/review/approved/rejected，只有 approved 可进正式场景。未确认授权的素材不得标记 approved；既有 5 项在用素材以 review + legacy_in_use 记录并列为合规待办，该标记不授予新素材例外。既有 assets/fox|squirrel|hare 与 assets/icon.png 为运行时历史路径只读，新素材进 assets/资产，迁移另开一期。asset_studio 为工作台并用 .gdignore 隔离，不参与导入导出。检索与校验由 tools/asset_lookup.ps1 承担，不引入数据库或第三方依赖。

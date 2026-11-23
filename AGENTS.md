@@ -82,3 +82,24 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 工具入口为 tools/hui-agent.ps1，支持 Check、Run、Verify、Capture。Capture 输出 build/agent-smoke.png，必须用图像工具检查实际画面。
 独立验收场景为 scenes/agent_smoke.tscn。修改场景时同时检查节点、owner、资源路径、碰撞层和信号连接，保存后回读并由引擎导入。
 功能开发必须使用独立分支。推送和 PR 按用户任务授权执行，main 合并须用户明确确认。模型凭据仅在 DSH 官方本机设置中填写。
+
+## 素材工作流（Asset Studio）
+
+素材统一经 HUI Asset Studio 管理，规范见 docs/ASSET_GUIDELINES.md（视觉）、docs/ASSET_PIPELINE.md（流程）、docs/ASSET_LICENSE_POLICY.md（授权），目录索引为 docs/ASSET_CATALOG.json。
+
+开发涉及素材时按顺序执行：
+1. 先检索。	ools/asset_lookup.ps1 -Query <关键词>，可按编号、名称、标签、类目、状态过滤目录。
+2. 不重复生成。命中可复用素材就直接引用，不为同一用途重复出图。
+3. 缺失即提需求。在 docs/ASSET_CATALOG.json 的 requests 增加条目（世界、类目、用途、规格、优先级），不要先斩后奏。
+4. 按规范生产。AI 生成或合法获取，提示词与来源必须留档；同一世界内不得混用互相冲突的媒介。
+5. 双审。视觉审核对照世界 style profile 与既有画面；版权审核对照证据矩阵。无法确认授权的素材不得标记 approved。
+6. 建档。登记编号、名称、类目、标签、来源类型、路径、格式与尺寸、工具或链接、提示词、许可证、商用状态、修改记录、版本、状态、使用它的场景。
+7. 导入。成品放入 assets/资产/<类目>/；需要进 APK 时同步 export_presets.cfg 的 export_files。
+8. 验收。运行 tools/check.ps1 并跑对应场景，读取实际截图确认；只看日志不读图的"通过"无效。
+
+硬性约束：
+- 既有 assets/fox、assets/squirrel、assets/hare 与 assets/icon.png 是运行时历史路径，不移动、不改名、不覆盖。
+- asset_studio/ 是工作台，不得放入运行时资源（已用 .gdignore 隔离）。
+- 不编造素材来源与授权；未核实的素材只能停在 review。
+- 素材工作不得改动 data/facts.json 的文案与 verified 状态。
+- 素材审核不能代替手感、碰撞、触屏与性能验收。

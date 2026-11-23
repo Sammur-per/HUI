@@ -82,3 +82,20 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - verify_m6.gd 图形模式 136 项断言 PASS；M6 无头与 M2–M5 既有检查全部 PASS，无回归。
 - 图形模式实际截图 pr10-clear-before/settings/confirm/confirm-final/after 经检查；清除后主页回到「开始」，知识卡片 0/4，提示「已清除全部本地数据。」。
 - 未完成：Android 真机未验收；主页与卡片页各 2 分钟采样未执行；.clearing 提交阶段删除失败的磁盘满场景只能由 StorageTx 单元断言覆盖，未在真机构造。
+## 素材工坊第一期（Asset Studio）
+
+2026-11-24 在 codex/asset-studio-1 分支完成第一期基础建设，未改动 main、未合并 PR #10。
+
+盘点结论：仓库仅有 9 个素材文件（5 张透明 PNG 图集/图标 + 3 份生成提示词 + 1 占位），无字体、无音频、无主题资源、无分层源件。四张角色图集统一 1269x1240，2x2 网格；母狐使用显式 AtlasTexture 区域。全部素材引用均为字面 res:// 路径，无动态拼接，因此任何改名移动都会破坏引用与导出清单。5 项视觉素材均无授权证据，登记为 review + legacy_in_use，不得标记 approved。
+
+本期交付：asset_studio（8 区工作台，含 .gdignore 隔离）、assets/资产（14 类目运行时库）、docs/ASSET_GUIDELINES.md、docs/ASSET_PIPELINE.md、docs/ASSET_LICENSE_POLICY.md、docs/ASSET_CATALOG.json、tools/asset_lookup.ps1（检索 + 校验）、AGENTS.md 素材工作流章节。
+
+验证结果
+- tools/check.ps1 完整检查 11/11 PASS，游戏与既有引用未受影响。
+- docs/ASSET_CATALOG.json 可解析：5 项素材、2 项程序绘制参考、3 个世界、5 条需求。
+- tools/asset_lookup.ps1 -Validate 在 pwsh 与 Windows PowerShell 5.1 均 PASS，拒绝未确认授权却标记 approved 的条目。
+- 检索实测：按中文名、标签、状态、类目均可命中。
+- asset_studio 内未生成任何 .import/.uid，证明 .gdignore 生效。
+- 未改动任何既有素材、场景、脚本、配置与导出清单；data/facts.json 及其 verified 状态未触碰。
+
+未完成：Android 真机验收；首批原创素材尚未生成（需求已登记）；目录尚未接入 check.ps1 门禁（建议下一期作为第 l 项）。
