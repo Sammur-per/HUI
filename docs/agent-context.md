@@ -6,7 +6,7 @@
 
 视觉采用米黄纸底、苔绿环境、深青墨线、暖棕角色和金黄焦点，水纹与书页统一。沿用已有原创狐狸素材。
 
-主入口为 scenes/main.tscn。WorldState 和 SaveService 是既有 Autoload，游戏数据位于 data。现有 M1–M5 规则与存档迁移应保留。
+主入口为 scenes/app.tscn（M6 主页外壳）。森林世界入口为 scenes/main.tscn，由 data/worlds.json 的 entry_scene 指定。WorldState、SaveService 与 ProfileService 是 Autoload，游戏数据位于 data。现有 M1–M5 规则与存档迁移应保留。
 
 本次独立测试入口为 scenes/agent_smoke.tscn。包含四向幼狐、移动动画、地面和边界、石头碰撞、摄像机、浆果交互、靠近提示及结果 UI。它展示工程工具能力。测试场景的拾取状态仅存在内存。
 
