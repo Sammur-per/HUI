@@ -9,6 +9,7 @@ var save_path := "user://save.json"
 var read_only := false
 var _busy := false
 var _autosave_enabled := false
+var _autosave_before_tx := false
 
 func _ready() -> void:
 	configure(get_node("/root/WorldState"))
@@ -196,6 +197,51 @@ func clear_save() -> bool:
 	if not success:
 		_diagnostic("cannot clear all save files")
 	return success
+
+func has_future_files() -> bool:
+	# Pure query: does any journey generation belong to a newer version?
+	for path in [save_path, save_path + ".bak", save_path + ".tmp"]:
+		if _read(path).status == "future":
+			return true
+	return false
+
+func begin_transaction() -> void:
+	# Silence autosave while a multi-layer clear is being staged.
+	_autosave_before_tx = _autosave_enabled
+	_busy = true
+	_autosave_enabled = false
+
+func end_transaction() -> void:
+	_busy = false
+	_autosave_enabled = _autosave_before_tx
+
+func mark_cleared() -> void:
+	# Called after a committed clear so nothing recreates the journey file.
+	_busy = false
+	_autosave_enabled = false
+	read_only = false
+
+func stage_clear(tag: String) -> Dictionary:
+	# Stage only the active generations. .corrupt./.preserved. copies stay on disk.
+	var records: Array = []
+	for path in [save_path, save_path + ".tmp", save_path + ".bak"]:
+		if FileAccess.file_exists(path):
+			records.append([path, _read(path).status])
+	return StorageTx.stage(records, tag)
+
+func commit_clear(pairs: Array, tag: String) -> Dictionary:
+	# Unreadable originals become quarantine copies; a valid previous generation is
+	# kept for manual recovery. Both are the approved clear-all contract.
+	var suffixes := {}
+	var backup := save_path + ".bak"
+	for pair in pairs:
+		var original: String = pair[0]
+		var status: String = pair[2]
+		if status == "corrupt":
+			suffixes[original] = ".corrupt."
+		elif status == "valid" and original == backup:
+			suffixes[original] = ".preserved."
+	return StorageTx.commit(pairs, tag, suffixes)
 
 func _on_act_changed(_act: int) -> void:
 	if _autosave_enabled:

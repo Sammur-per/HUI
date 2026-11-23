@@ -1,4 +1,4 @@
-﻿param([switch]$Release)
+param([switch]$Release)
 # 可从任何工作目录执行；无需 Android SDK 或 JDK。
 . (Join-Path $PSScriptRoot 'common.ps1')
 $step = '读取 Godot 配置'
@@ -69,16 +69,21 @@ try {
     if ($homeResult -notmatch 'M6_TEST PASS assertions=') { throw 'M6 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS j) M6（世界/卡片格式、档案迁移、重开隔离、坏档、导航与卡片）'
     $passed++
+    $step = 'k) 本地数据清除事务与真实磁盘回滚'
+    $clearResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_clear.gd'),'--quit-after','3000') '清除事务真盘验证' 60 -GodotOutput
+    if ($clearResult -notmatch 'CLEAR_TEST PASS assertions=') { throw '清除事务测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS k) 清除事务（正常清除、逐层失败、回滚、未来版本、隔离副本、重启）'
+    $passed++
     if ($Release) {
         $step = '正式包知识来源审核'
         $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_release.gd')) 'Release 知识检查' 30 -GodotOutput
         Write-Host 'PASS Release：全部知识有来源且已人工核对'
     }
-    Write-Host 'PASS 汇总：10/10 检查通过'
+    Write-Host 'PASS 汇总：11/11 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/10 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/11 已通过，后续检查已停止"
     exit 1
 }
 

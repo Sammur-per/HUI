@@ -66,3 +66,19 @@ Android 正式部署使用 tools/deploy-android.ps1 -Release，先执行 check.p
 - Release 部署入口实际退出 1，因四条知识未核对在门禁阶段阻断。没有生成正式包或执行设备安装。
 - 三张实际 UI 截图经检查，修复了新增提示的换行溢出。
 - data/facts.json 与核实状态保持原样；没有 Android 真机验收。
+
+## PR #10 清除事务修复
+
+2026-11-24 完成「清除全部数据」的事务安全修复，对应上一轮审查中 clear_all 的事务缺陷。
+
+ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed、leftover、kept）并编排两层清除。新增 scripts/core/storage_tx.gd 提供暂存式事务原语；SaveService 增 has_future_files、begin_transaction、end_transaction、mark_cleared、stage_clear、commit_clear；ProfileService 启动时先运行 StorageTx.recover 完成上次中断的清除。主页按 status 显示 clear_done、clear_failed、clear_partial、clear_future 四种新提示。
+
+保留约定不变：旅程 .corrupt.<timestamp> 与 .bak.preserved.<timestamp> 在成功清除后仍保留在本机；个人档案族整体移除后写入默认档案。data/facts.json 与四条知识核实状态未改动。
+
+验证结果
+- check.ps1 完整检查 11/11 PASS（新增第 k 项清除事务）。
+- verify_clear.gd 真实磁盘 131 项断言 PASS，覆盖正常清除、旅程层失败、档案层失败、中途回滚、未来版本拒绝、隔离副本保护、提交前中断恢复、重启后默认状态与路径守卫。
+- 失败注入使用操作系统行为：占用文件句柄令重命名失败，没有 mock 文件系统；每个失败用例都断言注入确实失败，避免测试假通过。
+- verify_m6.gd 图形模式 136 项断言 PASS；M6 无头与 M2–M5 既有检查全部 PASS，无回归。
+- 图形模式实际截图 pr10-clear-before/settings/confirm/confirm-final/after 经检查；清除后主页回到「开始」，知识卡片 0/4，提示「已清除全部本地数据。」。
+- 未完成：Android 真机未验收；主页与卡片页各 2 分钟采样未执行；.clearing 提交阶段删除失败的磁盘满场景只能由 StorageTx 单元断言覆盖，未在真机构造。

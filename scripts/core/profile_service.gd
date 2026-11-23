@@ -19,6 +19,8 @@ static func defaults() -> Dictionary:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	configure(get_node("/root/WorldState"))
+	# Finish a clear that was interrupted by a crash before anything is read.
+	StorageTx.recover(profile_path.get_base_dir())
 	load_profile()
 	var saves := get_node("/root/SaveService")
 	var journey: Dictionary = saves.peek_save()
@@ -264,29 +266,76 @@ func _apply_volume() -> void:
 	AudioServer.set_bus_volume_linear(0, data.settings.master_volume)
 
 static func erase_family(path: String) -> bool:
-	var folder := DirAccess.open(path.get_base_dir())
-	if folder == null:
-		return not DirAccess.dir_exists_absolute(path.get_base_dir())
-	var base := path.get_file()
-	var ok := true
-	for file in folder.get_files():
-		if file == base or file == base + ".bak" or file == base + ".tmp" or file.begins_with(base + ".corrupt."):
-			if folder.remove(file) != OK:
-				ok = false
-	return ok
+	return StorageTx.remove_family(path)
 
-func clear_all(journey_path: String) -> bool:
-	if read_only or read_file(profile_path).future:
-		return false
+const CLEAR_OK := "ok"
+const CLEAR_BUSY := "busy"
+const CLEAR_PATH := "path_mismatch"
+const CLEAR_FUTURE := "future"
+const CLEAR_STAGE_FAILED := "stage_failed"
+const CLEAR_RESTORE_INCOMPLETE := "restore_incomplete"
+const CLEAR_RECREATE_FAILED := "profile_recreate_failed"
+
+static func clear_result(ok: bool, status: String, restore_failed: int = 0) -> Dictionary:
+	return {"ok": ok, "status": status, "restore_failed": restore_failed, "leftover": 0, "kept": 0}
+
+func _profile_has_future() -> bool:
+	for path in [profile_path, profile_path + ".bak", profile_path + ".tmp"]:
+		if read_file(path).future:
+			return true
+	return false
+
+static func _records(paths: PackedStringArray) -> Array:
+	var records: Array = []
+	for path in paths:
+		records.append([path, "valid"])
+	return records
+
+func clear_all(journey_path: String) -> Dictionary:
+	# Clears the journey and the profile as one transaction. Every file of both
+	# layers is staged first (reversible rename) and only a complete stage is
+	# committed, so a failure never leaves one layer destroyed while the other
+	# survives. Journey .corrupt./.preserved. copies are kept by contract.
+	if _busy:
+		return clear_result(false, CLEAR_BUSY)
 	var saves := get_node("/root/SaveService")
-	if journey_path != saves.save_path or not saves.clear_save() or not erase_family(profile_path):
-		return false
+	if journey_path != saves.save_path or journey_path.get_base_dir() != profile_path.get_base_dir():
+		return clear_result(false, CLEAR_PATH)
+	if read_only or _profile_has_future() or saves.read_only or saves.has_future_files():
+		return clear_result(false, CLEAR_FUTURE)
+	var dir := profile_path.get_base_dir()
+	StorageTx.recover(dir)
+	var tag := str(Time.get_unix_time_from_system()) + "." + str(Time.get_ticks_usec())
+	if not StorageTx.begin(dir, tag):
+		return clear_result(false, CLEAR_STAGE_FAILED)
+	saves.begin_transaction()
+	var journey: Dictionary = saves.stage_clear(tag)
+	if not journey.ok:
+		var restore_failed := StorageTx.restore(journey.pairs)
+		saves.end_transaction()
+		StorageTx.end(dir)
+		return clear_result(false, CLEAR_STAGE_FAILED if restore_failed == 0 else CLEAR_RESTORE_INCOMPLETE, restore_failed)
+	var profile_files := StorageTx.family_paths(dir, profile_path.get_file())
+	var staged := StorageTx.stage(_records(profile_files), tag)
+	if not staged.ok:
+		var restore_failed := StorageTx.restore(staged.pairs) + StorageTx.restore(journey.pairs)
+		saves.end_transaction()
+		StorageTx.end(dir)
+		return clear_result(false, CLEAR_STAGE_FAILED if restore_failed == 0 else CLEAR_RESTORE_INCOMPLETE, restore_failed)
+	var journey_commit: Dictionary = saves.commit_clear(journey.pairs, tag)
+	var profile_commit := StorageTx.commit(staged.pairs, tag)
+	StorageTx.end(dir)
+	saves.mark_cleared()
 	data = defaults()
 	read_only = false
 	dirty = true
 	_apply_volume()
 	changed.emit()
-	return save_profile()
+	var recreated := save_profile()
+	var result := clear_result(true, CLEAR_OK if recreated else CLEAR_RECREATE_FAILED)
+	result.leftover = int(journey_commit.leftover) + int(profile_commit.leftover)
+	result.kept = int(journey_commit.kept)
+	return result
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and dirty and not data.is_empty():

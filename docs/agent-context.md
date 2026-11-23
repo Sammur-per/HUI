@@ -19,3 +19,7 @@ Windows 工具入口
 - tools/config.local.ps1 保存本机 Godot 路径，已被 Git 忽略。
 
 Agent 的文件修改、引擎场景操作、桌面交互、图像理解分别验收。图像理解依赖实际配置的模型支持图片。CLI 成功和 PNG 文件生成不能替代视觉审阅。
+
+## 存档与清除相关工具
+- tools/verify_clear.gd 用真实磁盘验证清除事务、失败回滚、未来版本保护与重启后状态，是 check.ps1 第 k 项。
+- scripts/core/storage_tx.gd 提供暂存式事务原语（stage / restore / commit / recover）。

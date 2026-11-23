@@ -658,13 +658,34 @@ func request_clear_all() -> void:
 	_confirm(words.clear_title, words.clear_body, func() -> void: _confirm(words.clear_second_title, words.clear_second_body, _clear_all_data))
 
 func _clear_all_data() -> void:
-	if not _profile.clear_all(_saves.save_path):
-		toast(words.save_future if _saves.read_only else words.save_failed)
+	var result: Dictionary = _profile.clear_all(_saves.save_path)
+	var status: String = result.get("status", "")
+	if not result.get("ok", false):
+		toast(_clear_failure_text(status))
+		if status in ["stage_failed", "restore_incomplete", "future"]:
+			_build_page()
 		return
 	_state.reset()
 	page = "home"
 	history.clear()
 	_build_page()
+	if status == "profile_recreate_failed" or int(result.get("leftover", 0)) > 0:
+		toast(words.clear_partial)
+	else:
+		toast(words.clear_done)
+
+func _clear_failure_text(status: String) -> String:
+	match status:
+		"future":
+			return words.clear_future
+		"stage_failed":
+			return words.clear_failed
+		"restore_incomplete":
+			return words.clear_partial
+		"busy", "path_mismatch":
+			return words.clear_failed
+		_:
+			return words.save_failed
 
 func _journals() -> void:
 	var area := _header(words.records)

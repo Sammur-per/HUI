@@ -225,3 +225,11 @@ AppRoot计划持有PageHost、Overlay与PageTransition；PageHost切换主页、
 旅程 version=5。SaveService.peek_save 区分 valid、missing、corrupt 和 future；无存档才能直接开始。损坏主档先隔离再恢复有效 .bak，原备份字节保留。没有有效备份的损坏存档在主页明确提示，重开须确认。比当前支持版本更新的旅程进入只读保护，主页禁用开始/继续，旧版禁止清除、覆盖和重置该旅程。
 
 清除当前旅程及全部数据都通过 SaveService 检查。隔离文件 .corrupt.<timestamp> 与备份代际 .bak.preserved.<timestamp> 保留在本机，不作为当前旅程读取，不自动清理。此行为让正式数据清除保留可人工恢复的旅程副本。
+
+## 本地数据清除事务
+
+「清除全部数据」跨越两层存储（旅程 version 5 与个人档案 version 1），必须作为一次事务执行。StorageTx 先把两层中属于当前存储族的每个文件重命名为 <文件>.clearing.<tag>（可逆），全部重命名成功后才提交；任一重命名失败就把已暂存文件改回原名，两层都回到清除前状态，不会出现旅程已毁、档案仍在或相反的部分清除。提交阶段按约定保留旅程的 .corrupt.<timestamp> 与 .bak.preserved.<timestamp>，个人档案族（主档、备份、临时档、诊断副本）全部移除后写入默认档案。
+
+事务开始前先检查两层是否存在更高版本（主档、备份、临时档任一），存在即拒绝清除并保留原文件。事务用 user://.hui_clear_pending 标记：标记存在说明上次清除在提交前中断，启动时先恢复所有 .clearing.<tag> 文件；标记不存在说明提交已完成，残留暂存文件按垃圾清理。清除成功后重新写入默认档案失败时，数据已清除但结果为 profile_recreate_failed，主页提示下次启动重建，不静默覆盖未来版本。
+
+主页按结果给出准确提示：成功、已回滚、回滚不完整、被未来版本拒绝分别对应 clear_done、clear_failed、clear_partial、clear_future。tools/verify_clear.gd 用真实磁盘和操作系统级失败注入（占用文件令重命名失败）覆盖正常清除、逐层失败、中途回滚、未来版本、隔离副本、中断恢复与重启后状态，作为 check.ps1 第 k 项。
