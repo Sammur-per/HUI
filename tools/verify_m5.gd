@@ -164,7 +164,7 @@ func _test_data() -> void:
 		_expect(not Act3Data.valid_progress(value), "malformed progress refused")
 	var facts: Array = FactsData.load_all().facts
 	_expect(facts[2].id == "hare_eyes" and facts[2].trigger_event == "met_hare" and facts[2].text == "兔子的眼睛长在头的两侧，视野非常宽，几乎能同时看到前后左右。", "hare fact exact")
-	_expect(facts[3].id == "fox_hearing" and facts[3].trigger_event == "caught_vole" and facts[3].text == "狐狸的听力很好，能听出草丛或雪下小动物的动静，再跃起扑过去。", "hearing fact exact")
+	_expect(facts[3].id == "fox_hearing" and facts[3].trigger_event == "caught_vole" and facts[3].text == "狐狸的听力极好，连落叶或雪下小动物的细微动静都能听见，这帮助它捕猎。", "hearing fact exact")
 	for fact in facts:
 		_expect(fact.source == "待核对" and not fact.verified, "no invented source")
 
