@@ -45,6 +45,7 @@ func _run() -> void:
 		if id == "take":
 			legacy = state.snapshot()
 			legacy.act_progress.erase("2")
+			legacy.act_progress.erase("3")
 			legacy.erase("discovered_facts")
 		_expect(ui._continuation.text == second._data.act.text.entry_hint, "act two replaces placeholder")
 		_expect(not second.open_choice(), "remote and unsmelled choice refused")
@@ -95,7 +96,7 @@ func _run() -> void:
 		_expect(state.snapshot().satiety == satiety and state.snapshot().alertness == 10, "choice does not change unrelated resources")
 		_expect(second.acorn.remaining == 0 and not state.get_progress(2).acorn_present and not ui.scent.source_visible(second.acorn.data.id), "both branches remove visible cone and scent")
 		var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(saves.save_path))
-		_expect(saved.version == 4 and saved.state.act == 2 and saved.state.act_progress["2"].choice == id, "branch immediately saved before presentation completes")
+		_expect(saved.version == 5 and saved.state.act == 2 and saved.state.act_progress["2"].choice == id, "branch immediately saved before presentation completes")
 		_expect(current_scene.player.is_physics_processing(), "choice restores movement")
 		_expect(not second.choose(id) and not second.open_choice(), "confirmed choice cannot repeat")
 		_expect(saves.load_game() and second._reacting and second.acorn.remaining == 0, "pending branch presentation resumes without refill")
@@ -120,7 +121,7 @@ func _run() -> void:
 		var complete: Dictionary = state.snapshot()
 		_expect(saves.load_game() and state.snapshot() == complete and second.acorn.remaining == 0, "completed branch round-trip exact")
 		_expect(not second.open_choice() and not ui.sequence.active, "completed load cannot choose or replay prologue")
-		_expect(ui._continuation.text == second._data.act.text.continuation, "third act placeholder")
+		_expect(ui._continuation.text == current_scene.act3._data.act.text.entry_hint, "third act creek hint")
 	_test_migration()
 	await _test_write_failure()
 	saves.clear_save()
@@ -200,10 +201,11 @@ func _test_migration() -> void:
 	var progress: Dictionary = migrated.act_progress["2"]
 	_expect(progress == Act2Data.default_progress(), "version two defaults no chosen cone")
 	migrated.act_progress.erase("2")
+	migrated.act_progress.erase("3")
 	migrated.erase("discovered_facts")
 	_expect(migrated == legacy, "migration preserves all old fields and event order")
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(saves.save_path))
-	_expect(file.version == 4, "migration persists current version")
+	_expect(file.version == 5, "migration persists current version")
 	var invalid := legacy.duplicate(true)
 	invalid.act_progress["unexpected"] = {}
 	_write(2, invalid)

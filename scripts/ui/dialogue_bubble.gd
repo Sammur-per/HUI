@@ -10,6 +10,7 @@ var _elapsed := 0.0
 var _settings: Dictionary
 var _hold_seconds := 3.0
 var _focused := true
+var anchor_offset := Vector2.ZERO
 
 func configure(settings: Dictionary) -> void:
 	_settings = settings
@@ -27,6 +28,7 @@ func configure(settings: Dictionary) -> void:
 	hide()
 
 func speak(dialogue: Dictionary, source: Node2D) -> void:
+	anchor_offset = Vector2.ZERO
 	anchor = source
 	_label.text = dialogue.text
 	_hold_seconds = dialogue.get("hold_seconds", _settings.dialogue_hold_seconds)
@@ -50,7 +52,7 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	_panel.modulate.a = smoothstep(0, _settings.dialogue_fade_seconds, _elapsed)
 	if is_instance_valid(anchor):
-		var point := anchor.get_global_transform_with_canvas().origin
+		var point := anchor.get_global_transform_with_canvas().origin + anchor_offset
 		var viewport := get_viewport_rect().size
 		_panel.position = Vector2(clampf(point.x - 175, 20, viewport.x - 370), clampf(point.y - _panel.size.y - 123, 90, viewport.y - _panel.size.y - 120))
 	if _elapsed >= _settings.dialogue_fade_seconds + _hold_seconds:

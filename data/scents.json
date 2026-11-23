@@ -141,6 +141,25 @@
           1150
         ]
       ]
+    },
+    {
+      "id": "vole_scent",
+      "source_id": "creek_vole",
+      "color": "#B7A15C",
+      "width": 2.5,
+      "acts": [
+        3
+      ],
+      "path": [
+        [
+          1560,
+          640
+        ],
+        [
+          1780,
+          650
+        ]
+      ]
     }
   ]
 }

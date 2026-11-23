@@ -1,0 +1,134 @@
+{
+  "hare_id": "creek_hare",
+  "hare_position": [
+    1780,
+    650
+  ],
+  "hole_id": "creek_vole",
+  "hole_base_position": [
+    1560,
+    640
+  ],
+  "hole_variants": {
+    "guided": {
+      "offset_key": "guided_offset",
+      "range_key": "guided_scent_radius",
+      "strength_key": "guided_scent_strength"
+    },
+    "unguided": {
+      "offset_key": "unguided_offset",
+      "range_key": "unguided_scent_radius",
+      "strength_key": "unguided_scent_strength"
+    }
+  },
+  "scent_id": "vole_scent",
+  "dialogue_id": "hare_warning",
+  "next_act": 4,
+  "region_center": [
+    1750,
+    800
+  ],
+  "hunt": {
+    "wait_key": "wait_seconds",
+    "window_key": "pounce_window_seconds",
+    "satiety_key": "vole_satiety_gain"
+  },
+  "approach_path": [
+    [
+      430,
+      340
+    ],
+    [
+      620,
+      390
+    ],
+    [
+      840,
+      340
+    ],
+    [
+      1090,
+      330
+    ],
+    [
+      1280,
+      240
+    ],
+    [
+      1490,
+      340
+    ],
+    [
+      1630,
+      440
+    ],
+    [
+      1730,
+      620
+    ],
+    [
+      1780,
+      650
+    ]
+  ],
+  "hole_paths": {
+    "guided": [
+      [
+        1560,
+        640
+      ],
+      [
+        1780,
+        650
+      ]
+    ],
+    "unguided": [
+      [
+        1880,
+        1100
+      ],
+      [
+        1880,
+        950
+      ],
+      [
+        1850,
+        790
+      ],
+      [
+        1780,
+        650
+      ]
+    ]
+  },
+  "choices": [
+    {
+      "id": "listen",
+      "text": "停下来听听",
+      "talked_to_hare": true,
+      "event_id": "talked_to_hare",
+      "dialogue_id": "hare_warning"
+    },
+    {
+      "id": "skip",
+      "text": "先去捉田鼠",
+      "talked_to_hare": false
+    }
+  ],
+  "text": {
+    "entry_hint": "溪水的声音近了",
+    "continuation": "（第四幕待续）",
+    "wait_prompt": "伏下",
+    "pounce_prompt": "扑",
+    "waiting_hint": "静静地等一会儿",
+    "miss_hint": "洞口又安静了",
+    "caught_hint": "带上了这份食物",
+    "events": {
+      "met_hare": "遇见一只不时望向天空的野兔。",
+      "smelled_vole": "嗅到了溪边田鼠洞的气味。",
+      "caught_vole": "静静等待，扑住了一只田鼠。",
+      "talked_to_hare": "停下来，听野兔说起天上的动静。",
+      "act3_done": "带着食物离开了正午的溪边。"
+    }
+  }
+}

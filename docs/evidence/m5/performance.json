@@ -1,0 +1,77 @@
+{
+  "windows": [
+    {
+      "fps": 58.06,
+      "p95_ms": 19.86,
+      "max_ms": 30.12,
+      "frames": 581.0,
+      "seconds": 10.01,
+      "distance": 604.1,
+      "collisions": 0.0,
+      "sprint_frames": 486.0,
+      "scent_frames": 347.0,
+      "visible_scent_frames": 347.0,
+      "choice_frames": 0.0
+    },
+    {
+      "fps": 58.21,
+      "p95_ms": 19.65,
+      "max_ms": 32.59,
+      "frames": 583.0,
+      "seconds": 10.01,
+      "distance": 618.6,
+      "collisions": 0.0,
+      "sprint_frames": 496.0,
+      "scent_frames": 353.0,
+      "visible_scent_frames": 353.0,
+      "choice_frames": 0.0
+    },
+    {
+      "fps": 57.61,
+      "p95_ms": 20.29,
+      "max_ms": 29.83,
+      "frames": 577.0,
+      "seconds": 10.02,
+      "distance": 617.7,
+      "collisions": 0.0,
+      "sprint_frames": 487.0,
+      "scent_frames": 348.0,
+      "visible_scent_frames": 348.0,
+      "choice_frames": 0.0
+    },
+    {
+      "fps": 58.13,
+      "p95_ms": 19.94,
+      "max_ms": 28.18,
+      "frames": 582.0,
+      "seconds": 10.01,
+      "distance": 632.5,
+      "collisions": 0.0,
+      "sprint_frames": 500.0,
+      "scent_frames": 362.0,
+      "visible_scent_frames": 362.0,
+      "choice_frames": 0.0
+    },
+    {
+      "fps": 58.3,
+      "p95_ms": 19.79,
+      "max_ms": 31.29,
+      "frames": 584.0,
+      "seconds": 10.02,
+      "distance": 626.4,
+      "collisions": 0.0,
+      "sprint_frames": 500.0,
+      "scent_frames": 361.0,
+      "visible_scent_frames": 361.0,
+      "choice_frames": 0.0
+    }
+  ],
+  "seconds": 50.07,
+  "frames": 2907.0,
+  "fps": 58.05871779508688,
+  "max_ms": 32.59,
+  "min_window_fps": 57.61,
+  "max_window_fps": 58.3,
+  "visible_scent_frames": 1771.0,
+  "sprint_frames": 2469.0
+}

@@ -13,6 +13,20 @@
       "trigger_event": "smelled_acorn",
       "source": "待核对",
       "verified": false
+    },
+    {
+      "id": "hare_eyes",
+      "text": "兔子的眼睛长在头的两侧，视野非常宽，几乎能同时看到前后左右。",
+      "trigger_event": "met_hare",
+      "source": "待核对",
+      "verified": false
+    },
+    {
+      "id": "fox_hearing",
+      "text": "狐狸的听力极好，连落叶或雪下小动物的细微动静都能听见，这帮助它捕猎。",
+      "trigger_event": "caught_vole",
+      "source": "待核对",
+      "verified": false
     }
   ]
 }

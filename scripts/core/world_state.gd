@@ -52,6 +52,9 @@ func initialize() -> bool:
 	if not Act2Data.validate(Act2Data.load_all(), tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
 		push_error("M4 invalid chapter data or references")
 		return false
+	if not Act3Data.validate(Act3Data.load_all(), tuning, Vector2(map_data.size[0], map_data.size[1]), _event_ids):
+		push_error("M5 invalid chapter data or references")
+		return false
 	_intro_count = chapter.intro.lines.size()
 	_route_length = Chapter.path_length(chapter.act.mother_path)
 	_berry_count = int(chapter.interactables.objects[0].quantity)
@@ -146,7 +149,7 @@ func validate_snapshot(value: Variant) -> bool:
 		if not id is String or not _facts_by_id.has(id) or seen_facts.has(id):
 			return false
 		seen_facts[id] = true
-	if not exact_keys(value.act_progress, ["1", "2"]) or not Act2Data.valid_progress(value.act_progress["2"]):
+	if not exact_keys(value.act_progress, ["1", "2", "3"]) or not Act2Data.valid_progress(value.act_progress["2"]) or not Act3Data.valid_progress(value.act_progress["3"]):
 		return false
 	var progress: Variant = value.act_progress["1"]
 	if not exact_keys(progress, ["intro_index", "mother_route_distance", "berries_remaining"]):
@@ -229,7 +232,7 @@ func log_event(id: String, description: String) -> bool:
 	return true
 
 func default_progress() -> Dictionary:
-	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}, "2": Act2Data.default_progress()}
+	return {"1": {"intro_index": 0, "mother_route_distance": 0.0, "berries_remaining": _berry_count}, "2": Act2Data.default_progress(), "3": Act3Data.default_progress()}
 
 func migrate_v2(value: Variant) -> Dictionary:
 	if not exact_keys(value, VERSION_3_FIELDS) or not exact_keys(value.act_progress, ["1"]):
@@ -237,13 +240,22 @@ func migrate_v2(value: Variant) -> Dictionary:
 	var upgraded: Dictionary = value.duplicate(true)
 	upgraded.act_progress["2"] = Act2Data.default_progress()
 	upgraded.discovered_facts = []
+	upgraded.act_progress["3"] = Act3Data.default_progress()
 	return upgraded if validate_snapshot(upgraded) else {}
 
 func migrate_v3(value: Variant) -> Dictionary:
-	if not exact_keys(value, VERSION_3_FIELDS):
+	if not exact_keys(value, VERSION_3_FIELDS) or not exact_keys(value.act_progress, ["1", "2"]):
 		return {}
 	var upgraded: Dictionary = value.duplicate(true)
 	upgraded.discovered_facts = []
+	upgraded.act_progress["3"] = Act3Data.default_progress()
+	return upgraded if validate_snapshot(upgraded) else {}
+
+func migrate_v4(value: Variant) -> Dictionary:
+	if not exact_keys(value, FIELDS) or not exact_keys(value.act_progress, ["1", "2"]):
+		return {}
+	var upgraded: Dictionary = value.duplicate(true)
+	upgraded.act_progress["3"] = Act3Data.default_progress()
 	return upgraded if validate_snapshot(upgraded) else {}
 
 func migrate_v1(value: Variant) -> Dictionary:
@@ -252,6 +264,7 @@ func migrate_v1(value: Variant) -> Dictionary:
 	var upgraded: Dictionary = value.duplicate(true)
 	upgraded.act_progress = default_progress()
 	upgraded.discovered_facts = []
+	upgraded.act_progress["3"] = Act3Data.default_progress()
 	return upgraded if validate_snapshot(upgraded) else {}
 
 func has_event(id: String) -> bool:
@@ -264,14 +277,14 @@ func get_progress(act := 1) -> Dictionary:
 	return _state.act_progress.get(str(act), {}).duplicate(true)
 
 func update_progress(field: String, value: Variant, act := 1) -> bool:
-	if act == 2:
-		var candidate: Dictionary = get_progress(2)
+	if act in [2, 3]:
+		var candidate: Dictionary = get_progress(act)
 		if not candidate.has(field):
 			return false
 		candidate[field] = value
-		if not Act2Data.valid_progress(candidate):
+		if not (Act2Data.valid_progress(candidate) if act == 2 else Act3Data.valid_progress(candidate)):
 			return false
-		_state.act_progress["2"] = candidate
+		_state.act_progress[str(act)] = candidate
 		return true
 	if act != 1:
 		return false

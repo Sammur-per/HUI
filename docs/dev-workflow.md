@@ -107,8 +107,16 @@ M4原阶段为7/7，发现补充后为8/8 PASS，M4_TEST PASS assertions=100，�
 
 ## M4补充：发现知识
 
-当前check.ps1应输出8/8 PASS。facts.json的两条知识尚未核对，检查会分别显示「WARN … 未核对」，仍可通过；不要把source改成编造的出处，也不要擅自将verified改为true。只有有出处并经过人工核对才可标记verified。
+M4补充时check.ps1为8/8 PASS（M5起为9/9）。最初两条知识尚未核对，检查会分别显示「WARN … 未核对」，仍可通过；不要把source改成编造的出处，也不要擅自将verified改为true。只有有出处并经过人工核对才可标记verified。
 
 成功记录smelled_berry和smelled_acorn时分别发现fox_scent和squirrel_cache。右上纸条不接收触摸、不暂停游戏，多条按顺序显示。显示参数在tuning.discovery：fade_in_seconds=0.25、hold_seconds=4、fade_out_seconds=0.6；width、font_size、margin_right和top控制布局。修改后检查并截图。
 
 存档version4新增discovered_facts有序ID数组；version1–3补空数组，不根据已有事件回填。get_discovered_facts返回副本，get_fact(id)读取对应内容，供以后洄归手记使用。读档不会重播发现纸条，后台仅冻结当前条的计时；显示队列不入档。需要从头验证两条发现时，长按Debug按钮新开游戏。
+
+## M5 第3幕调试
+
+本阶段check.ps1新增第9项，全部通过显示9/9，四条「未核对」WARN允许保留。M5_TEST检查捕猎、四种分支、失败重试、旧档迁移和真实碰撞路线；无头帧率不算手机性能结果。
+
+长按顶部Debug按钮开新游戏，再连续体验前两幕；短按切到第3幕只用于局部调试，不会补造前两幕的选择或事件。靠近野兔自动出现两个选项，移动仍有效，走远会收起尚未确认的选项。按Space嗅，洞旁松开移动后按E伏下，约3秒后按钮变「扑」，再按E捕获；窗口错过可重试，移动会取消伏下。手机使用原来的嗅与交互按钮。
+
+参数集中data/tuning.json的act3：wait_seconds（等待）、pounce_window_seconds（扑击窗口）、vole_satiety_gain（饱腹）、guided_offset/unguided_offset（洞位差）、两组scent_radius/scent_strength、hare_alert_interval/hare_alert_seconds（警惕节奏）。位置与路径在data/acts/act3.json。调整洞位后必须重新检查水岸碰撞与树冠遮挡。版本5会自动补齐第3幕进度，不回填事件或发现。

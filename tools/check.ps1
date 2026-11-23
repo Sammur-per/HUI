@@ -58,11 +58,16 @@ try {
     $discoveryResult -split '\r?\n' | Where-Object { $_ -match '^WARN .*未核对' } | ForEach-Object { Write-Host $_ }
     Write-Host 'PASS h) 发现知识（格式、去重、存档迁移、纸条排队与输入）'
     $passed++
-    Write-Host 'PASS 汇总：8/8 检查通过'
+    $step = 'i) M5 数据格式与第三幕捕猎分支'
+    $act3Result = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m5.gd'),'--quit-after','6000') 'M5 无头捕猎验证' 60 -GodotOutput
+    if ($act3Result -notmatch 'M5_TEST PASS assertions=') { throw 'M5 测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS i) M5 数据格式与第三幕（捕猎时序、重试、四分支、存档迁移与路线）'
+    $passed++
+    Write-Host 'PASS 汇总：9/9 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/8 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/9 已通过，后续检查已停止"
     exit 1
 }
 

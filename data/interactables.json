@@ -27,6 +27,30 @@
         "took_acorn",
         "left_acorn"
       ]
+    },
+    {
+      "id": "creek_vole",
+      "type": "vole_hole",
+      "position": [
+        1560,
+        640
+      ],
+      "trigger_radius": 80,
+      "prompt": "伏下",
+      "quantity": 1,
+      "result_event_id": "caught_vole"
+    },
+    {
+      "id": "creek_hare",
+      "type": "hare",
+      "position": [
+        1780,
+        650
+      ],
+      "trigger_radius": 96,
+      "prompt": "停下来听听",
+      "quantity": 1,
+      "result_event_id": "talked_to_hare"
     }
   ]
 }

@@ -1,0 +1,10 @@
+--------- beginning of main
+11-22 23:40:16.310  7448  7448 E Zygote  : process_name_ptr:7448 org.hui.demo
+11-22 23:40:16.310  7448  7448 E Zygote  : SetMemoryProtected process_name_ptr:7448 org.hui.demo
+11-22 23:40:16.603  7448 22653 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+--------- beginning of system
+11-22 23:40:16.790  7448 22674 E ContentCatcherManager: failed to get ContentCatcherService.
+11-22 23:40:16.792  7448 22674 E ContentCatcherManager: failed to get ContentCatcherService.
+11-22 23:40:16.939  7448 22695 E FramePredict: registerContentObserver fail
+11-22 23:40:17.176  7448 22692 E AudioTrack: Failed to load XML file: /odm/etc/audio/audio_lowpower_app_list.xml
+11-22 23:40:20.310  7448 22692 E LB      : fail to open node: No such file or directory

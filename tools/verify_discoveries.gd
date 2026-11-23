@@ -92,7 +92,7 @@ func _run() -> void:
 	_expect(note.active_id.is_empty() and not note.visible and get_node_count() == nodes, "queue drains with one reusable paper node")
 	saves.save_game()
 	var before: Dictionary = state.snapshot()
-	_expect(saves.load_game() and state.snapshot() == before, "version four snapshot round-trip exact")
+	_expect(saves.load_game() and state.snapshot() == before, "version five snapshot round-trip exact")
 	_expect(signals.size() == 2 and note.active_id.is_empty() and not note.visible, "load never replays discovered notes")
 	state.log_event("smelled_acorn", "再次嗅到松果")
 	_expect(signals.size() == 2 and not note.visible, "matching event after reload still deduplicates")
@@ -111,13 +111,13 @@ func _test_catalog() -> void:
 	var data := FactsData.load_all()
 	var events: Array = WorldData.read_json("res://data/events.json").events
 	_expect(FactsData.validate(data, events), "facts schema valid")
-	_expect(data.facts.size() == 2 and data.facts[0].id == "fox_scent" and data.facts[1].id == "squirrel_cache", "only two approved entries")
+	_expect(data.facts.size() == 4 and data.facts[0].id == "fox_scent" and data.facts[1].id == "squirrel_cache", "four approved entries, first two retain order")
 	_expect(data.facts[0].text == "狐狸的嗅觉非常灵敏，气味是它找食物、认路和辨认同类的重要线索。" and data.facts[1].text == "松鼠会把坚果分散埋在各处。没被找回的，有些会发芽，长成新的树。", "approved wording unchanged")
 	for fact in data.facts:
 		_expect(fact.source == "待核对" and fact.verified == false, "provenance remains explicitly unverified")
 	for message in FactsData.warnings(data):
 		print(message)
-	_expect(FactsData.warnings(data).size() == 2, "unverified entries warn without blocking")
+	_expect(FactsData.warnings(data).size() == 4, "unverified entries warn without blocking")
 	for field in ["id", "text", "trigger_event", "source", "verified"]:
 		var bad := data.duplicate(true)
 		bad.facts[0].erase(field)
@@ -140,6 +140,7 @@ func _test_catalog() -> void:
 func _test_migrations() -> void:
 	var source: Dictionary = state.snapshot()
 	source.erase("discovered_facts")
+	source.act_progress.erase("3")
 	for version in [1, 2, 3]:
 		var legacy := source.duplicate(true)
 		if version == 1:
@@ -156,8 +157,9 @@ func _test_migrations() -> void:
 		_expect(migrated.event_log == legacy.event_log and migrated.wish == legacy.wish and migrated.food_count == legacy.food_count, "legacy story data retained")
 		if version == 3:
 			migrated.erase("discovered_facts")
+			migrated.act_progress.erase("3")
 			_expect(migrated == legacy, "all version three fields preserved exactly")
 		var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(saves.save_path))
-		_expect(saved.version == 4, "migration persisted current version")
+		_expect(saved.version == 5, "migration persisted current version")
 	_expect(state.log_event("smelled_berry", "迁移后新发生的嗅闻"), "new event after migration accepted")
 	_expect(state.get_discovered_facts() == ["fox_scent"] and note.active_id == "fox_scent", "only newly occurring event creates migrated discovery")

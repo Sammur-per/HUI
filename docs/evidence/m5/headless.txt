@@ -1,0 +1,137 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE loaded act=1 position=(260.0, 420.0) events=0
+HUI_READY map=(2560.0, 1440.0) spawn=(260.0, 420.0) viewport=(1280.0, 1280.0)
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=3
+HUI_HARE choice=listen saved=true
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=3
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=4
+HUI_SCENT activated act=3
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=4
+HUI_SAVE loaded act=3 position=(1560.0, 680.0) events=4
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=5
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=4 position=(1560.0, 680.0) events=6
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=listen
+HUI_SAVE loaded act=4 position=(1560.0, 680.0) events=6
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_HARE choice=skip saved=true
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=3
+HUI_SCENT activated act=3
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=3
+HUI_SAVE loaded act=3 position=(1560.0, 680.0) events=3
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=4
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=4 position=(1560.0, 680.0) events=5
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=skip
+HUI_SAVE loaded act=4 position=(1560.0, 680.0) events=5
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=3
+HUI_HARE choice=listen saved=true
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=3
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=4
+HUI_SCENT activated act=3
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=4
+HUI_SAVE loaded act=3 position=(1880.0, 1140.0) events=4
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=5
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=4 position=(1880.0, 1140.0) events=6
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=listen
+HUI_SAVE loaded act=4 position=(1880.0, 1140.0) events=6
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=2
+HUI_HARE choice=skip saved=true
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=3
+HUI_SCENT activated act=3
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=3
+HUI_SAVE loaded act=3 position=(1880.0, 1140.0) events=3
+HUI_SAVE saved act=3 position=(1880.0, 1140.0) events=4
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=4 position=(1880.0, 1140.0) events=5
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=skip
+HUI_SAVE loaded act=4 position=(1880.0, 1140.0) events=5
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1560.0, 640.0) events=2
+HUI_SCENT activated act=3
+WARNING: HUI_SAVE cannot write temporary save; existing save kept
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _diagnostic (res://scripts/core/save_service.gd:58)
+       [1] _fail_save (res://scripts/core/save_service.gd:93)
+       [2] save_game (res://scripts/core/save_service.gd:111)
+       [3] _save (res://scripts/core/act3_director.gd:105)
+       [4] interact (res://scripts/core/act3_director.gd:144)
+       [5] interact (res://scripts/core/act1_director.gd:171)
+       [6] _test_exit_and_failure (res://tools/verify_m5.gd:199)
+       [7] _fixture (res://tools/verify_m5.gd:32)
+       [8] _frames (res://tools/verify_m5.gd:21)
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=3 position=(1560.0, 640.0) events=3
+HUI_SAVE saved act=4 position=(1100.0, 800.0) events=4
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=2
+HUI_SCENT activated act=3
+HUI_SPRINT active=true joystick_finger=-1 sprint_finger=-1
+HUI_SPRINT active=false joystick_finger=-1 sprint_finger=-1
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=0
+HUI_SAVE saved act=1 position=(260.0, 420.0) events=1
+HUI_SAVE saved act=3 position=(260.0, 420.0) events=1
+HUI_ACT act=3 time=正午
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=2
+HUI_SCENT activated act=3
+HUI_SAVE saved act=3 position=(1560.0, 680.0) events=3
+HUI_VOLE caught food_count=6
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=4
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=5
+HUI_HARE choice=listen saved=true
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=5
+HUI_SAVE loaded act=3 position=(1710.0, 650.0) events=5
+HUI_SAVE saved act=3 position=(1710.0, 650.0) events=5
+HUI_SAVE saved act=4 position=(1710.0, 650.0) events=6
+HUI_ACT act=4 time=黄昏
+HUI_ACT3 complete choice=listen
+HUI_SAVE loaded act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE migrating version 1 to 5
+HUI_SAVE saved act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE loaded act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE migrating version 2 to 5
+HUI_SAVE saved act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE loaded act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE migrating version 3 to 5
+HUI_SAVE saved act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE loaded act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE migrating version 4 to 5
+HUI_SAVE saved act=4 position=(1710.0, 650.0) events=6
+HUI_SAVE loaded act=4 position=(1710.0, 650.0) events=6
+M5_TEST PASS assertions=222 timing/retry/four-branches/variants/save/migration/input/colliders
