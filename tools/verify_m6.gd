@@ -47,6 +47,7 @@ func _run() -> void:
 	app = current_scene
 	# Keep the production transitions, but shorten only this test instance.
 	app._transition.duration = 0.04
+	await _test_journey_safety()
 	await _test_navigation()
 	await _test_cards_and_pages()
 	await _test_clear_all()
@@ -60,6 +61,7 @@ func get_tree_safe_unpause() -> void:
 	paused = false
 
 func _test_data() -> void:
+	_expect(ProjectSettings.get_setting("display/window/handheld/orientation") == DisplayServer.SCREEN_LANDSCAPE, "Godot 4.7 canonical orientation key selects landscape")
 	var worlds := WorldData.read_json("res://data/worlds.json")
 	var words := HomeData.text()
 	var tuning := WorldData.read_json("res://data/tuning.json")
@@ -182,6 +184,74 @@ func _test_legacy() -> void:
 	saves.clear_save()
 	# Enter navigation tests with a fresh journey but retained personal cards.
 	state.reset()
+
+func _test_journey_safety() -> void:
+	var path: String = saves.save_path
+	state.reset()
+	_expect(saves.new_game(), "safety fixture starts normally")
+	var good := {"version": 5, "state": state.snapshot()}
+	_write(path + ".bak", good)
+	var backup_bytes := FileAccess.get_file_as_bytes(path + ".bak")
+	_write(path, {"damaged": true})
+	var damaged_bytes := FileAccess.get_file_as_bytes(path)
+	var recovered: Dictionary = saves.peek_save()
+	_expect(recovered.ok and recovered.get("recovered", false), "damaged primary recovers valid backup through peek")
+	_expect(FileAccess.get_file_as_bytes(path + ".bak") == backup_bytes and saves._read(path).ok, "recovery preserves backup and restores readable primary")
+	var preserved := false
+	for name in DirAccess.get_files_at(folder):
+		if name.begins_with("save.json.corrupt.") and FileAccess.get_file_as_bytes(folder + name) == damaged_bytes:
+			preserved = true
+	_expect(preserved and saves.load_game() and state.snapshot() == good.state, "corrupt bytes quarantined and backup continues exact journey")
+	DirAccess.remove_absolute(path)
+	_expect(saves.peek_save().ok and saves.load_game(), "missing primary also recovers backup")
+	_expect(saves.clear_save(), "normal journey clear succeeds")
+	_write(path, {"damaged": true})
+	app._build_page()
+	_expect(saves.peek_save().status == "corrupt" and app.buttons.journey.text == app.words.save_unreadable, "damaged save has explicit home state")
+	await _capture_save_state("corrupt")
+	app.buttons.journey.pressed.emit()
+	_expect(is_instance_valid(app._modal) and FileAccess.get_file_as_bytes(path) == damaged_bytes and not is_instance_valid(app.game), "ordinary start cannot discard corrupt save")
+	await _capture_save_state("confirm")
+	app.buttons.cancel.pressed.emit()
+	_expect(FileAccess.get_file_as_bytes(path) == damaged_bytes, "cancel preserves corrupt original")
+	app.buttons.journey.pressed.emit()
+	app.buttons.confirm.pressed.emit()
+	await _frames(12)
+	_expect(is_instance_valid(app.game) and saves.peek_save().ok, "confirmed corrupt restart creates playable journey")
+	app.pause_game()
+	app.return_home()
+	await _frames(12)
+	_expect(saves.clear_save(), "normal new journey can be cleared")
+	_write(path, {"version": 6, "state": {"new_schema": true}})
+	_write(path + ".bak", good)
+	var future_bytes := FileAccess.get_file_as_bytes(path)
+	var before: Dictionary = state.snapshot()
+	var personal_bytes := FileAccess.get_file_as_bytes(profile.profile_path)
+	_expect(saves.peek_save().status == "future" and saves.read_only, "version six enters read-only protection before schema validation")
+	_expect(not saves.load_game() and not saves.new_game() and not saves.save_game() and not saves.clear_save(), "future journey refuses load reset overwrite and clear")
+	_expect(state.snapshot() == before and FileAccess.get_file_as_bytes(path) == future_bytes and FileAccess.get_file_as_bytes(path + ".bak") == backup_bytes, "future primary backup and memory remain unchanged")
+	app._build_page()
+	_expect(app.buttons.journey.disabled and app.buttons.journey.text == app.words.save_future_title, "future save shows explicit protected home state")
+	await _capture_save_state("future")
+	app.start_journey()
+	app.request_restart()
+	app._clear_all_data()
+	_expect(not is_instance_valid(app.game) and not is_instance_valid(app._modal) and FileAccess.get_file_as_bytes(path) == future_bytes and FileAccess.get_file_as_bytes(profile.profile_path) == personal_bytes, "home start restart and clear-all preserve future save and profile")
+	# Remove only test-owned future fixtures; production clearing must remain blocked.
+	DirAccess.remove_absolute(path)
+	_write(path + ".bak", {"version": 6, "state": {}})
+	_expect(saves.peek_save().status == "future" and not saves.save_game() and not saves.clear_save(), "future backup without primary is protected")
+	DirAccess.remove_absolute(path + ".bak")
+	saves.peek_save()
+	state.reset()
+	app._build_page()
+	print("M6_SAVE_SAFETY PASS backup recovery/quarantine/future v6/home confirmation")
+
+func _capture_save_state(kind: String) -> void:
+	if not "--capture-save-states" in OS.get_cmdline_user_args():
+		return
+	await RenderingServer.frame_post_draw
+	_expect(root.get_texture().get_image().save_png("res://build/m6-save-" + kind + ".png") == OK, "save safety UI screenshot: " + kind)
 
 func _test_navigation() -> void:
 	_expect(app.page == "home" and not is_instance_valid(app.game), "startup goes home without creating journey")
@@ -346,4 +416,4 @@ func _test_clear_all() -> void:
 	app.buttons.confirm.pressed.emit()
 	app.buttons.confirm.pressed.emit()
 	_expect(app.page == "home" and profile.data.collected_facts.is_empty() and profile.data.journals.is_empty() and not saves.peek_save().ok, "two confirmations clear both layers")
-	_expect(not FileAccess.file_exists(profile.profile_path + ".corrupt.fixture") and not FileAccess.file_exists(saves.save_path + ".corrupt.fixture"), "clear all removes recovery copies too")
+	_expect(not FileAccess.file_exists(profile.profile_path + ".corrupt.fixture") and FileAccess.file_exists(saves.save_path + ".corrupt.fixture"), "clear all retains quarantined journey originals")

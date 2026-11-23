@@ -276,7 +276,10 @@ static func erase_family(path: String) -> bool:
 	return ok
 
 func clear_all(journey_path: String) -> bool:
-	if not erase_family(journey_path) or not erase_family(profile_path):
+	if read_only or read_file(profile_path).future:
+		return false
+	var saves := get_node("/root/SaveService")
+	if journey_path != saves.save_path or not saves.clear_save() or not erase_family(profile_path):
 		return false
 	data = defaults()
 	read_only = false

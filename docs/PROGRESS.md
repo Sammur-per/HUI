@@ -45,3 +45,24 @@
 2026-11-23 Agent 工具配置：Windows DSH 0.2.2-rc.5 使用独立测试 Home 和原生 godot-creator 预设。新增独立 2D 验收场景、PowerShell 入口、项目上下文。移动、碰撞、靠近提示、一次性互动、真实渲染截图通过。DSH 模型身份验证和模型实际读图仍待完成。完整检查发现既有 M5 听力文案断言落后于 facts.json，同步断言到仓库原有文案后重新验收。
 
 2026-11-23 Agent 验收补充：check.ps1 9/9 PASS，新增场景无头与图形行为测试均 PASS，实际渲染图片已检查。四条生态事实仍沿用仓库的待核对警告。Android 触屏和模型自主开发链路待验收。
+
+## PR #10 存档保护修复
+
+2026-11-24 完成 P2-1、P2-2 和 Android Release 入口门禁修复。
+
+旅程读取现在返回 valid、missing、corrupt、future 四种明确状态。主档损坏或缺失时恢复有效 .bak；坏主档先移动为 .corrupt.<timestamp>，备份保持原字节。主档、备份或临时文件带有未来版本时，禁止旧版清除、覆盖或重置旅程内存。清档与轮换保留原备份为 .bak.preserved.<timestamp>，保留副本不参与自动恢复，也不自动清理。
+
+主页显示损坏或较新版本提示。损坏旅程重开需要确认，未来版本禁用旅程入口。清除全部数据统一经过 SaveService 保护，避免 ProfileService 绕过旅程保护删除隔离文件。
+
+Godot 4.7.2 实际声明 display/window/handheld/orientation；现有 [display] 下 window/handheld/orientation=0 已是该有效键，0 为 Landscape。保留原配置，verify_m6.gd 新增方向设置断言。
+
+Android 正式部署使用 tools/deploy-android.ps1 -Release，先执行 check.ps1 -Release，成功后才允许设备操作和 --export-release。默认入口继续导出 Debug。
+
+验证结果
+- check.ps1 完整检查 10/10 PASS。
+- verify_m6.gd 无头 136 项断言 PASS，图形截图模式 139 项 PASS。
+- 修复前合成存档实际复现：坏主档加有效备份的 peek 返回 false；version=6 的 clear_save 返回 true，主档消失。
+- 修复后相同类别真实磁盘文件测试通过，包含备份原字节、坏档隔离、重开确认、未来版本主档和备份保护，以及既有新游戏、继续和清除流程。
+- Release 部署入口实际退出 1，因四条知识未核对在门禁阶段阻断。没有生成正式包或执行设备安装。
+- 三张实际 UI 截图经检查，修复了新增提示的换行溢出。
+- data/facts.json 与核实状态保持原样；没有 Android 真机验收。

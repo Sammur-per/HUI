@@ -1,15 +1,17 @@
-﻿param([string]$Serial = '')
+﻿param([string]$Serial = '', [switch]$Release)
 . (Join-Path $PSScriptRoot 'common.ps1')
 $step = '读取配置'
 try {
     $config = Read-LocalConfig
+    $step = '自动检查及正式包门禁'
+    $checkArguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'check.ps1'))
+    if ($Release) { $checkArguments += '-Release' }
+    & powershell.exe @checkArguments
+    if ($LASTEXITCODE) { throw '请先修复 check.ps1 报告的问题；Release 必须通过知识来源门禁。' }
     $step = 'Android 环境检查'
     if (-not $config.Sdk -or -not $config.Java) { throw '请在 config.local.ps1 填写已确认的 AndroidSdkPath 和 JavaSdkPath。SDK 安装尚未完成时请先完成 Android Studio 配置。' }
     $adb = Join-Path $config.Sdk 'platform-tools/adb.exe'
     if (-not (Test-Path $adb) -or -not (Test-Path (Join-Path $config.Java 'bin/java.exe'))) { throw '找不到 adb.exe 或 java.exe。请安装 SDK Platform-Tools，并检查 SDK 和 JDK 路径。' }
-    $step = '自动检查'
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'check.ps1')
-    if ($LASTEXITCODE) { throw '请先修复 check.ps1 报告的问题。' }
     $step = '设备授权'
     $devices = Invoke-CheckedProcess $adb @('devices') $step
     $ready = @($devices -split '\r?\n' | Where-Object { $_ -match '^\S+\s+device$' } | ForEach-Object { ($_ -split '\s+')[0] })
@@ -17,7 +19,7 @@ try {
     if ($ready.Count -eq 0) { throw "没有已授权设备。请连接 USB 数据线，开启手机开发者选项和 USB 调试，在手机上允许本机调试。offline 时重新连接。`n$devices" }
     if (-not $Serial -and $ready.Count -eq 1) { $Serial = $ready[0] }
     if (-not $Serial -or $ready -notcontains $Serial) { throw "请用 -Serial 指定已授权设备，或填写 DeviceSerial。`n$devices" }
-    $step = '导出 debug APK'
+    $step = if ($Release) { '导出 Release APK' } else { '导出 debug APK' }
     $sdk = $config.Sdk.Replace('\','/').Replace('"','\"')
     $java = $config.Java.Replace('\','/').Replace('"','\"')
     $version = Invoke-CheckedProcess $config.Godot @('--version') '读取引擎版本'
@@ -33,9 +35,10 @@ try {
             ('export/android/android_sdk_path = "' + $sdk + '"')
             ('export/android/java_sdk_path = "' + $java + '"')
         ) | Set-Content -Encoding UTF8 $settingsFile
-        $apk = Join-Path $BuildRoot 'hui-debug.apk'
+        $apk = Join-Path $BuildRoot $(if ($Release) { 'hui-release.apk' } else { 'hui-debug.apk' })
         if (Test-Path $apk) { Remove-Item -LiteralPath $apk }
-        $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--export-debug','Android',$apk) $step 180 -GodotOutput
+        $exportMode = if ($Release) { '--export-release' } else { '--export-debug' }
+        $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,$exportMode,'Android',$apk) $step 180 -GodotOutput
         if (-not (Test-Path $apk)) { throw '没有生成 APK。请安装匹配版本的导出模板，并检查 SDK 组件和 debug 签名。' }
     } finally {
         if ($null -ne $backup) { [IO.File]::WriteAllBytes($settingsFile, $backup) }

@@ -107,10 +107,10 @@ func _resize() -> void:
 
 func _label(parent: Node, text: String, rect: Rect2, font_size := 0, left := false, ink := Color("#314C4A")) -> Label:
 	var label := ChapterStyle.label(font_size if font_size > 0 else int(tuning.home.body_font_size), ink)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = text
 	label.position = rect.position
 	label.size = rect.size
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if left:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	parent.add_child(label)
@@ -255,7 +255,14 @@ func _home() -> void:
 		_label(content, world.subtitle, Rect2(0, 174, width, 55), 18)
 		if world.playable:
 			var caption: String = words.continue_act % int(saved.state.act) if saved.ok else words.start
+			if saved.status == "corrupt":
+				caption = words.save_unreadable
+			elif saved.status == "future":
+				caption = words.save_future_title
 			_button(content, caption, Rect2(0, 235, width, button_h), continue_journey if saved.ok else start_journey, "journey", true)
+			buttons.journey.disabled = saved.status == "future"
+			if saved.status in ["corrupt", "future"]:
+				_label(content, words.save_future if saved.status == "future" else words.save_corrupt, Rect2(0, 294, width, 52), 16)
 			if saved.ok:
 				_button(content, words.restart, Rect2(0, 294, width, 48), request_restart, "home_restart")
 		else:
@@ -324,8 +331,14 @@ func go_back() -> void:
 func start_journey() -> void:
 	if _transition.active:
 		return
+	if _saves.peek_save().status != "missing":
+		request_restart()
+		return
+	_start_new_journey()
+
+func _start_new_journey() -> void:
 	if not _saves.clear_save() or not _saves.new_game():
-		toast(words.save_failed)
+		toast(words.save_future if _saves.read_only else words.save_failed)
 		return
 	if not _profile.journey_started():
 		toast(words.save_failed)
@@ -335,7 +348,7 @@ func continue_journey() -> void:
 	if _transition.active:
 		return
 	if not _saves.load_game():
-		toast(words.save_failed)
+		toast(words.save_future if _saves.read_only else words.save_unreadable)
 		_build_page()
 		return
 	_profile.merge_legacy_facts(_state.get_discovered_facts())
@@ -368,7 +381,14 @@ func _free_game() -> void:
 	game = null
 
 func request_restart() -> void:
-	_confirm(words.restart_title, words.restart_body, start_journey)
+	var saved: Dictionary = _saves.peek_save()
+	if saved.status == "future":
+		toast(words.save_future)
+		return
+	if saved.status == "corrupt":
+		_confirm(words.save_unreadable, words.save_corrupt_restart, _start_new_journey)
+	else:
+		_confirm(words.restart_title, words.restart_body, _start_new_journey)
 
 func _clear_game_input() -> void:
 	_swipe_finger = -1
@@ -638,8 +658,8 @@ func request_clear_all() -> void:
 	_confirm(words.clear_title, words.clear_body, func() -> void: _confirm(words.clear_second_title, words.clear_second_body, _clear_all_data))
 
 func _clear_all_data() -> void:
-	if not _saves.clear_save() or not _profile.clear_all(_saves.save_path):
-		toast(words.save_failed)
+	if not _profile.clear_all(_saves.save_path):
+		toast(words.save_future if _saves.read_only else words.save_failed)
 		return
 	_state.reset()
 	page = "home"

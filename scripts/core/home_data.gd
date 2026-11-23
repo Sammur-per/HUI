@@ -51,6 +51,9 @@ static func validate_tuning(value: Dictionary) -> bool:
 	return float(value.home.leaf_count) == floorf(value.home.leaf_count) and float(value.cards.grid_columns) == floorf(value.cards.grid_columns)
 
 static func validate_text(value: Dictionary) -> bool:
+	for key in ["save_unreadable", "save_corrupt", "save_corrupt_restart", "save_future_title", "save_future"]:
+		if not value.get(key) is String or value[key].strip_edges().is_empty():
+			return false
 	for key in ["home_title", "slogan", "worlds", "soon", "on_the_way", "wish_placeholder", "start", "continue_act", "restart", "restart_title", "restart_body", "confirm", "cancel", "back", "profile", "settings", "knowledge", "knowledge_count", "records", "records_empty", "collected_count", "not_found", "unverified", "flip", "front", "card_help", "source_line", "world_act_line", "date_line", "imported_date", "previous", "next", "pause", "resume", "home", "pause_title", "volume", "clear_all", "clear_title", "clear_body", "clear_second_title", "clear_second_body", "exit_title", "exit_body", "exit", "save_failed", "profile_readonly", "nickname", "nickname_hint", "save", "name_invalid", "avatar", "saved", "journeys_started", "journeys_completed", "play_time", "time_format", "minutes", "records_date", "page_count"]:
 		if not value.get(key) is String or value[key].strip_edges().is_empty():
 			return false

@@ -6,6 +6,7 @@ const VERSION := 5
 const StateScript = preload("res://scripts/core/world_state.gd")
 var world: Node
 var save_path := "user://save.json"
+var read_only := false
 var _busy := false
 var _autosave_enabled := false
 
@@ -17,6 +18,7 @@ func configure(state: Node, path := "user://save.json") -> void:
 		world.act_changed.disconnect(_on_act_changed)
 	world = state
 	save_path = path
+	read_only = false
 	_autosave_enabled = false
 	world.act_changed.connect(_on_act_changed)
 
@@ -24,33 +26,65 @@ func new_game() -> bool:
 	if _busy:
 		_diagnostic("reentrant new game rejected")
 		return false
+	if _protect_future():
+		return false
 	world.reset()
 	_autosave_enabled = true
 	return save_game()
 
 func peek_save() -> Dictionary:
 	var primary := _read(save_path)
+	var backup := _read(save_path + ".bak")
+	read_only = primary.status == "future" or backup.status == "future" or _read(save_path + ".tmp").status == "future"
+	if read_only:
+		_autosave_enabled = false
+		return {"ok": false, "status": "future", "reason": "newer save version; writes blocked"}
 	if primary.ok:
 		return primary
-	if FileAccess.file_exists(save_path):
-		return {"ok": false}
-	var backup := _read(save_path + ".bak")
-	return backup if backup.ok else {"ok": false}
+	if backup.ok:
+		if primary.status != "missing" and not _preserve(save_path, ".corrupt."):
+			return {"ok": false, "status": "corrupt", "recovery_failed": true}
+		if DirAccess.copy_absolute(save_path + ".bak", save_path) != OK:
+			return {"ok": false, "status": "corrupt", "recovery_failed": true}
+		backup.recovered = true
+		return backup
+	return {"ok": false, "status": "missing" if primary.status == "missing" and backup.status == "missing" else "corrupt"}
+
+func _protect_future() -> bool:
+	for path in [save_path, save_path + ".bak", save_path + ".tmp"]:
+		if _read(path).status == "future":
+			read_only = true
+			_autosave_enabled = false
+			_diagnostic("future version kept; writes and clearing blocked")
+			return true
+	read_only = false
+	return false
+
+func _preserve(path: String, suffix: String) -> bool:
+	var target := path + suffix + str(Time.get_unix_time_from_system()) + "." + str(Time.get_ticks_usec())
+	if DirAccess.rename_absolute(path, target) != OK:
+		_diagnostic("cannot preserve file; original kept: " + path)
+		return false
+	return true
 
 func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {"ok": false, "status": "missing"}
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		return {"ok": false, "reason": "file unreadable"}
+		return {"ok": false, "status": "corrupt", "reason": "file unreadable"}
 	var text := file.get_as_text()
 	file.close()
 	var parser := JSON.new()
 	if parser.parse(text) != OK:
-		return {"ok": false, "reason": "invalid JSON"}
+		return {"ok": false, "status": "corrupt", "reason": "invalid JSON"}
 	var envelope: Variant = parser.data
+	if envelope is Dictionary and StateScript.integer(envelope.get("version"), VERSION + 1, 2147483647):
+		return {"ok": false, "status": "future", "reason": "newer save version"}
 	if not StateScript.exact_keys(envelope, ["version", "state"]):
-		return {"ok": false, "reason": "invalid envelope"}
+		return {"ok": false, "status": "corrupt", "reason": "invalid envelope"}
 	if not StateScript.integer(envelope.version, 1, VERSION):
-		return {"ok": false, "reason": "unsupported version"}
+		return {"ok": false, "status": "corrupt", "reason": "unsupported version"}
 	if int(envelope.version) == 1:
 		envelope.state = world.migrate_v1(envelope.state)
 	elif int(envelope.version) == 2:
@@ -60,8 +94,8 @@ func _read(path: String) -> Dictionary:
 	elif int(envelope.version) == 4:
 		envelope.state = world.migrate_v4(envelope.state)
 	if not world.validate_snapshot(envelope.state):
-		return {"ok": false, "reason": "invalid state fields or values"}
-	return {"ok": true, "state": envelope.state, "version": int(envelope.version)}
+		return {"ok": false, "status": "corrupt", "reason": "invalid state fields or values"}
+	return {"ok": true, "status": "valid", "state": envelope.state, "version": int(envelope.version)}
 
 func _diagnostic(message: String) -> void:
 	push_warning("HUI_SAVE " + message)
@@ -70,30 +104,27 @@ func load_game() -> bool:
 	if _busy:
 		_diagnostic("reentrant load rejected")
 		return false
-	_autosave_enabled = true
-	# A missing primary plus a valid backup can follow an interrupted promotion.
-	if not FileAccess.file_exists(save_path) and FileAccess.file_exists(save_path + ".bak"):
-		var backup := _read(save_path + ".bak")
-		if backup.ok and DirAccess.copy_absolute(save_path + ".bak", save_path) == OK:
-			_diagnostic("recovered interrupted save from backup")
-	if not FileAccess.file_exists(save_path):
+	var result := peek_save()
+	if result.status == "future" or result.get("recovery_failed", false):
+		_autosave_enabled = false
+		return false
+	if result.status == "missing":
 		new_game()
 		return false
-	var result := _read(save_path)
 	if result.ok:
 		world.restore(result.state)
+		_autosave_enabled = true
 		if result.version < VERSION:
 			print("HUI_SAVE migrating version ", result.version, " to ", VERSION)
 			save_game()
 		print("HUI_SAVE loaded act=", world.get_act(), " position=", world.get_player_position(), " events=", world.get_event_log().size())
 		return true
-	var quarantine := save_path + ".corrupt." + str(Time.get_unix_time_from_system()) + "." + str(Time.get_ticks_usec())
-	if DirAccess.rename_absolute(save_path, quarantine) != OK:
+	if not clear_save():
 		_diagnostic("cannot preserve invalid save; original kept, new game in memory")
 		world.reset()
 		_autosave_enabled = false
 		return false
-	_diagnostic(result.reason + "; preserved invalid save, starting new game")
+	_diagnostic("preserved invalid save, starting new game")
 	new_game()
 	return false
 
@@ -106,8 +137,12 @@ func save_game() -> bool:
 	if _busy:
 		_diagnostic("reentrant save rejected")
 		return false
+	if _protect_future():
+		return false
 	_busy = true
 	before_save.emit()
+	if _protect_future():
+		return _fail_save("future version appeared during save; original kept")
 	var state: Dictionary = world.snapshot()
 	if not world.validate_snapshot(state):
 		return _fail_save("invalid current state; existing save kept")
@@ -129,7 +164,7 @@ func save_game() -> bool:
 	if FileAccess.file_exists(save_path):
 		if not _read(save_path).ok:
 			return _fail_save("existing primary changed or corrupted; original kept for load recovery")
-		if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
+		if FileAccess.file_exists(backup) and not _preserve(backup, ".preserved."):
 			return _fail_save("cannot rotate backup; existing save kept")
 		if DirAccess.rename_absolute(save_path, backup) != OK:
 			return _fail_save("cannot rotate primary; existing save kept")
@@ -144,9 +179,16 @@ func save_game() -> bool:
 	return true
 
 func clear_save() -> bool:
-	if _busy:
+	if _busy or _protect_future():
 		return false
 	_autosave_enabled = false
+	# Preserve unreadable originals and backup generations before removing active files.
+	for path in [save_path, save_path + ".bak", save_path + ".tmp"]:
+		var result := _read(path)
+		if result.status == "corrupt" and not _preserve(path, ".corrupt."):
+			return false
+		if path == save_path + ".bak" and result.ok and not _preserve(path, ".preserved."):
+			return false
 	var success := true
 	for path in [save_path, save_path + ".bak", save_path + ".tmp"]:
 		if FileAccess.file_exists(path) and DirAccess.remove_absolute(path) != OK:
