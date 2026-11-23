@@ -28,6 +28,15 @@ func new_game() -> bool:
 	_autosave_enabled = true
 	return save_game()
 
+func peek_save() -> Dictionary:
+	var primary := _read(save_path)
+	if primary.ok:
+		return primary
+	if FileAccess.file_exists(save_path):
+		return {"ok": false}
+	var backup := _read(save_path + ".bak")
+	return backup if backup.ok else {"ok": false}
+
 func _read(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:

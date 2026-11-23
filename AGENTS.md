@@ -73,6 +73,8 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 
 - git push返回session_id表示尚未结束，应等退出结果再做下一次推送。本轮首次推送未结束就再次推送引发ref锁冲突；最终核对远端head与本地一致解决，不使用强推。
 
+- Windows上的Python默认文本编码可能为GBK，读取含中文的项目文件时必须显式指定UTF-8（有BOM时用utf-8-sig），写入也明确编码。只修编码后重试，不把解码错误当作文件损坏。
+
 ## Godot Creator 开发环境
 
 当前 Agent 使用 Windows 本机 DSH 0.2.2-rc.5 原生文件工具、PowerShell 和 Godot 4.7.2 CLI。会话工作目录必须是本仓库，预设为 godot-creator，显示名 godot creator。

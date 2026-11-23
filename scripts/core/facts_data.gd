@@ -10,7 +10,7 @@ static func validate(data: Variant, events: Array) -> bool:
 	var ids := {}
 	var pattern := RegEx.create_from_string("^[a-z][a-z0-9_]*$")
 	for fact in data.facts:
-		if not fact is Dictionary or fact.size() != 5:
+		if not fact is Dictionary or fact.size() != 11:
 			return false
 		for key in ["id", "text", "trigger_event", "source"]:
 			if not fact.get(key) is String or fact[key].strip_edges().is_empty():
@@ -18,6 +18,17 @@ static func validate(data: Variant, events: Array) -> bool:
 		if pattern.search(fact.id) == null or ids.has(fact.id) or not fact.trigger_event in events or not fact.get("verified") is bool:
 			return false
 		if fact.verified and fact.source.strip_edges() == "待核对":
+			return false
+		for key in ["title", "world_id", "hint", "icon_id", "source_title"]:
+			if not fact.get(key) is String or fact[key].strip_edges().is_empty():
+				return false
+		if not WorldData.number(fact.get("act"), 1, 5) or float(fact.act) != floorf(fact.act) or not fact.icon_id in HomeData.ICONS:
+			return false
+		var found := false
+		for world in HomeData.worlds():
+			if world.id == fact.world_id:
+				found = true
+		if not found or (fact.verified and fact.source_title == "待核对"):
 			return false
 		ids[fact.id] = true
 	return true

@@ -1,4 +1,5 @@
-﻿# 可从任何工作目录执行；无需 Android SDK 或 JDK。
+﻿param([switch]$Release)
+# 可从任何工作目录执行；无需 Android SDK 或 JDK。
 . (Join-Path $PSScriptRoot 'common.ps1')
 $step = '读取 Godot 配置'
 $passed = 0
@@ -63,11 +64,21 @@ try {
     if ($act3Result -notmatch 'M5_TEST PASS assertions=') { throw 'M5 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS i) M5 数据格式与第三幕（捕猎时序、重试、四分支、存档迁移与路线）'
     $passed++
-    Write-Host 'PASS 汇总：9/9 检查通过'
+    $step = 'j) M6 主页数据、个人档案与导航'
+    $homeResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m6.gd'),'--quit-after','6000') 'M6 无头档案验证' 60 -GodotOutput
+    if ($homeResult -notmatch 'M6_TEST PASS assertions=') { throw 'M6 测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS j) M6（世界/卡片格式、档案迁移、重开隔离、坏档、导航与卡片）'
+    $passed++
+    if ($Release) {
+        $step = '正式包知识来源审核'
+        $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_release.gd')) 'Release 知识检查' 30 -GodotOutput
+        Write-Host 'PASS Release：全部知识有来源且已人工核对'
+    }
+    Write-Host 'PASS 汇总：10/10 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/9 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/10 已通过，后续检查已停止"
     exit 1
 }
 

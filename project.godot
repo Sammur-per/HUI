@@ -4,13 +4,14 @@ config_version=5
 
 config/name="洄 HUI"
 config/icon="res://assets/icon.png"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/app.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
 WorldState="*res://scripts/core/world_state.gd"
 SaveService="*res://scripts/core/save_service.gd"
+ProfileService="*res://scripts/core/profile_service.gd"
 
 [display]
 
