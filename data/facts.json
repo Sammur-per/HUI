@@ -5,28 +5,52 @@
       "text": "狐狸的嗅觉非常灵敏，气味是它找食物、认路和辨认同类的重要线索。",
       "trigger_event": "smelled_berry",
       "source": "待核对",
-      "verified": false
+      "verified": false,
+      "title": "嗅觉",
+      "hint": "清晨的林子里，用鼻子找找看",
+      "world_id": "autumn_forest",
+      "act": 1,
+      "icon_id": "scent",
+      "source_title": "待核对"
     },
     {
       "id": "squirrel_cache",
       "text": "松鼠会把坚果分散埋在各处。没被找回的，有些会发芽，长成新的树。",
       "trigger_event": "smelled_acorn",
       "source": "待核对",
-      "verified": false
+      "verified": false,
+      "title": "藏起来的松果",
+      "hint": "林间有沙沙的挖土声",
+      "world_id": "autumn_forest",
+      "act": 2,
+      "icon_id": "acorn",
+      "source_title": "待核对"
     },
     {
       "id": "hare_eyes",
       "text": "兔子的眼睛长在头的两侧，视野非常宽，几乎能同时看到前后左右。",
       "trigger_event": "met_hare",
       "source": "待核对",
-      "verified": false
+      "verified": false,
+      "title": "两侧的眼睛",
+      "hint": "溪边有只总在警惕的兔子",
+      "world_id": "autumn_forest",
+      "act": 3,
+      "icon_id": "eyes",
+      "source_title": "待核对"
     },
     {
       "id": "fox_hearing",
       "text": "狐狸的听力极好，连落叶或雪下小动物的细微动静都能听见，这帮助它捕猎。",
       "trigger_event": "caught_vole",
       "source": "待核对",
-      "verified": false
+      "verified": false,
+      "title": "听见的声音",
+      "hint": "在溪边，静下来等一等",
+      "world_id": "autumn_forest",
+      "act": 3,
+      "icon_id": "hearing",
+      "source_title": "待核对"
     }
   ]
 }
