@@ -324,6 +324,55 @@
       "legacy_in_use": false,
       "used_by": ["res://scenes/prototype/home_door.tscn"],
       "notes": "原型专用；亮度由 Tween 在 0.34-0.66 之间呼吸，无着色器与粒子。"
+    },
+    {
+      "id": "HUI-SHARED-ENV-0001",
+      "name": "万物之门·环内分层森林（V2 原型，7 层）",
+      "category": "环境/森林",
+      "tags": ["home-door", "layered", "parallax", "forest-clearing", "watercolor", "prototype", "not-final-art"],
+      "source_type": "PROCEDURAL",
+      "path": "asset_studio/生成/HUI-SHARED-ENV-0001/door_v2_composite_preview.png",
+      "format": "png",
+      "dimensions": "1024x1024 (每层)",
+      "tool": "Godot 4.7.2 程序绘制 + 双背景 alpha 解算 + 水彩噪点，tools/home_door_v2_build.gd",
+      "source_url": "",
+      "prompt_file": "asset_studio/生成/HUI-SHARED-ENV-0001/说明.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序绘制原型，可自由修改与重绘",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "首版分层：远景/雾/中景/树冠/近景/前景 六层 + 墨环；移除 V1 环内小狐狸" },
+        { "version": "0.2.0", "date": "2026-11-24", "change": "质量提升：树冠改为多团簇、树干渐细带根部与树皮、路径改为叠合软瓣、雾带改波浪、内缘渐暗" }
+      ],
+      "version": "0.2.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": ["res://scenes/prototype/home_door.tscn"],
+      "notes": "7 个文件同址同尺寸对齐：door_v2_far / mist / mid / canopy / near / fore / ring _1024.png，工作副本在 assets/prototype/home_door/v2/。仅用于独立原型，未入 assets/资产、未接入正式主页。"
+    },
+    {
+      "id": "HUI-SHARED-UI-0004",
+      "name": "万物之门·墨环（V2，仅环）",
+      "category": "UI/品牌",
+      "tags": ["brand-mark", "ring", "ink", "prototype", "not-final-art", "home-door"],
+      "source_type": "PROCEDURAL",
+      "path": "asset_studio/生成/HUI-SHARED-ENV-0001/door_v2_ring_1024.png",
+      "format": "png",
+      "dimensions": "1024x1024",
+      "tool": "与 V1 _draw_ring() 同代码同 seed 4211 重绘，仅移除环内插画",
+      "source_url": "",
+      "prompt_file": "asset_studio/生成/HUI-SHARED-ENV-0001/说明.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序绘制原型，可自由修改",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "拆层：笔画保持不变，只去掉 V1 的环内插画，供分层森林叠在下方" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": ["res://scenes/prototype/home_door.tscn"],
+      "notes": "墨环几何与 V1 完全一致（同缺口、同干笔、同飞墨），不是重新设计；V1 的 door_ring_ink_1024.png 保留未动。"
     }
   ],
   "procedural": [

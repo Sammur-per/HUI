@@ -15,8 +15,15 @@ const SHELL_SCENE := "res://scenes/app.tscn"
 @onready var paper_tex: TextureRect = $PaperTex
 @onready var ripple_tex: TextureRect = $RippleTex
 @onready var ring_layer: Control = $RingLayer
-@onready var ring: TextureRect = $RingLayer/Ring
-@onready var light: TextureRect = $RingLayer/Light
+@onready var door: Control = $RingLayer/Door
+@onready var far: TextureRect = $RingLayer/Door/Far
+@onready var mist: TextureRect = $RingLayer/Door/Mist
+@onready var mid_layer: TextureRect = $RingLayer/Door/Mid
+@onready var canopy: TextureRect = $RingLayer/Door/Canopy
+@onready var near: TextureRect = $RingLayer/Door/Near
+@onready var fore: TextureRect = $RingLayer/Door/Fore
+@onready var ring: TextureRect = $RingLayer/Door/Ring
+@onready var light: TextureRect = $RingLayer/Door/Light
 @onready var fade: ColorRect = $Fade
 
 var words: Dictionary = {}
@@ -90,12 +97,14 @@ func _restore_scale_policy() -> void:
 func _build() -> void:
 	# EXPAND_IGNORE_SIZE lets these rects take the size the layout computes instead
 	# of being clamped up to the source texture size.
-	for tex in [ring, light, paper_tex, ripple_tex]:
+	for tex in [far, mist, mid_layer, canopy, near, fore, ring, light, paper_tex, ripple_tex]:
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ring.stretch_mode = TextureRect.STRETCH_SCALE
-	light.stretch_mode = TextureRect.STRETCH_SCALE
+	for tex in [far, mist, mid_layer, canopy, near, fore, ring, light]:
+		tex.stretch_mode = TextureRect.STRETCH_SCALE
 	paper_tex.stretch_mode = TextureRect.STRETCH_TILE
 	ripple_tex.stretch_mode = TextureRect.STRETCH_TILE
+	for tex in [mist, canopy, near, fore]:
+		tex.pivot_offset = tex.size * 0.5
 	ring_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	brand_title = _label(words.get("home_title", "洄") + "  HUI", 76, Color(INK, 0.94))
@@ -254,14 +263,13 @@ func _layout() -> void:
 	toast_label.size = Vector2(right - left, 28)
 
 func _place_ring(diameter: float) -> void:
+	# One group holds every layer, so scaling the Door scales the whole world.
 	var size := Vector2(diameter, diameter)
-	ring.position = _ring_center - size * 0.5
-	ring.size = size
-	ring.pivot_offset = size * 0.5
-	var light_size := size * 0.70
-	light.position = _ring_center - light_size * 0.5 + Vector2(0, -diameter * 0.035)
-	light.size = light_size
-	light.pivot_offset = light_size * 0.5
+	door.position = _ring_center - size * 0.5
+	door.size = size
+	door.pivot_offset = size * 0.5
+	for tex in [mist, canopy, near, fore]:
+		tex.pivot_offset = size * 0.5
 
 func _fit(node: Control, at: Vector2, box: Vector2, font_size: int) -> void:
 	node.position = at
@@ -282,9 +290,35 @@ func _layout_footer(at: Vector2, width: float) -> void:
 func _start_breathing() -> void:
 	# Loop tweens on transforms and alpha only: no per-frame scripts, no redraws.
 	var scale_tw := create_tween().set_loops()
-	scale_tw.tween_property(ring, "scale", Vector2.ONE * 1.014, 4.6).set_trans(Tween.TRANS_SINE)
-	scale_tw.tween_property(ring, "scale", Vector2.ONE, 4.6).set_trans(Tween.TRANS_SINE)
+	scale_tw.tween_property(door, "scale", Vector2.ONE * 1.014, 4.6).set_trans(Tween.TRANS_SINE)
+	scale_tw.tween_property(door, "scale", Vector2.ONE, 4.6).set_trans(Tween.TRANS_SINE)
 	_breath.append(scale_tw)
+
+	# canopy sway: the crowns move, the trunks and ground stay put
+	var canopy_tw := create_tween().set_loops()
+	canopy_tw.tween_property(canopy, "rotation", deg_to_rad(0.30), 5.8).set_trans(Tween.TRANS_SINE)
+	canopy_tw.tween_property(canopy, "rotation", deg_to_rad(-0.30), 5.8).set_trans(Tween.TRANS_SINE)
+	_breath.append(canopy_tw)
+
+	# mist thickens and thins, drifting a hair through its own scale
+	var mist_tw := create_tween().set_loops()
+	mist_tw.tween_property(mist, "modulate:a", 1.0, 7.0).set_trans(Tween.TRANS_SINE)
+	mist_tw.tween_property(mist, "modulate:a", 0.55, 7.0).set_trans(Tween.TRANS_SINE)
+	_breath.append(mist_tw)
+	var mist_drift := create_tween().set_loops()
+	mist_drift.tween_property(mist, "scale", Vector2.ONE * 1.018, 11.0).set_trans(Tween.TRANS_SINE)
+	mist_drift.tween_property(mist, "scale", Vector2.ONE, 11.0).set_trans(Tween.TRANS_SINE)
+	_breath.append(mist_drift)
+
+	# grass wind: a barely-there lean, near and far grass out of phase
+	var near_tw := create_tween().set_loops()
+	near_tw.tween_property(near, "rotation", deg_to_rad(0.14), 4.6).set_trans(Tween.TRANS_SINE)
+	near_tw.tween_property(near, "rotation", deg_to_rad(-0.10), 5.2).set_trans(Tween.TRANS_SINE)
+	_breath.append(near_tw)
+	var fore_tw := create_tween().set_loops()
+	fore_tw.tween_property(fore, "rotation", deg_to_rad(-0.12), 5.0).set_trans(Tween.TRANS_SINE)
+	fore_tw.tween_property(fore, "rotation", deg_to_rad(0.09), 4.4).set_trans(Tween.TRANS_SINE)
+	_breath.append(fore_tw)
 
 	var light_tw := create_tween().set_loops()
 	light_tw.tween_property(light, "modulate:a", 0.66, 3.8).set_trans(Tween.TRANS_SINE)
@@ -349,8 +383,8 @@ func _depart(kind: String) -> void:
 	out.tween_property(profile_chip, "modulate:a", 0.0, 0.18)
 	out.tween_property(light, "modulate:a", 1.0, 0.85).set_delay(0.12)
 	out.tween_property(light, "scale", Vector2.ONE * 1.20, 0.85).set_delay(0.12).set_trans(Tween.TRANS_SINE)
-	out.tween_property(ring, "scale", Vector2.ONE * 1.62, 0.80).set_delay(0.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	out.tween_property(ring, "modulate:a", 0.0, 0.55).set_delay(0.36)
+	out.tween_property(door, "scale", Vector2.ONE * 1.62, 0.80).set_delay(0.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	out.tween_property(door, "modulate:a", 0.0, 0.55).set_delay(0.36)
 	out.tween_property(fade, "color:a", 1.0, 0.30).set_delay(0.62)
 	await out.finished
 	_restore_scale_policy()

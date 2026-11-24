@@ -1,10 +1,17 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/home_door.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/prototype/home_door/paper_texture_512.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/prototype/home_door/ripple_texture_512.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/prototype/home_door/door_inner_light_512.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/prototype/home_door/door_ring_ink_1024.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_far_1024.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_mist_1024.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_mid_1024.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_canopy_1024.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_near_1024.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_fore_1024.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_ring_1024.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/prototype/home_door/v2/door_v2_composite_preview.png" id="12"]
 
 [node name="HomeDoor" type="Control"]
 layout_mode = 3
@@ -39,16 +46,74 @@ modulate = Color(1, 1, 1, 0.35)
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Light" type="TextureRect" parent="RingLayer"]
+[node name="Door" type="Control" parent="RingLayer"]
 layout_mode = 0
+mouse_filter = 2
+
+[node name="Far" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="Mist" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("6")
+
+[node name="Mid" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("7")
+
+[node name="Canopy" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("8")
+
+[node name="Near" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("9")
+
+[node name="Fore" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("10")
+
+[node name="Light" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
 texture = ExtResource("4")
 modulate = Color(1, 1, 1, 0.55)
 
-[node name="Ring" type="TextureRect" parent="RingLayer"]
-layout_mode = 0
+[node name="Ring" type="TextureRect" parent="RingLayer/Door"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("5")
+texture = ExtResource("11")
 
 [node name="Fade" type="ColorRect" parent="."]
 layout_mode = 0
