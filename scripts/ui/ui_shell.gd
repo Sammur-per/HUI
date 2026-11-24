@@ -216,25 +216,109 @@ func toast(message: String) -> void:
 	_toast_tween.tween_interval(1.8)
 	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.35)
 
+var _card_fact: Dictionary = {}
+var _card_tab := 0
+var _card_body_ref: VBoxContainer
+
 func _open_fact(fact_id: String) -> void:
 	var facts: Array = FactsData.load_all().get("facts", [])
 	for fact in facts:
-		if String((fact as Dictionary).get("id", "")) != fact_id:
-			continue
-		var body := VBoxContainer.new()
-		body.add_theme_constant_override("separation", 10)
-		var known: bool = ProfileService.collected(fact_id)
-		body.add_child(UIKit.label(String(fact.get("title", "")), UITheme.size("world_title", 28), true))
-		if known:
-			body.add_child(UIKit.wrap_label(String(fact.get("text", "")), UITheme.size("body", 16)))
-			body.add_child(UIKit.rule())
-			body.add_child(UIKit.label("来源：" + String(fact.get("source_title", "待核对")), UITheme.size("caption", 13), false, true))
-		else:
-			body.add_child(UIKit.wrap_label("线索：" + String(fact.get("hint", "")), UITheme.size("body", 16)))
-		_sheet.open("knowledge_card", func() -> Control: return body)
-		return
+		if String((fact as Dictionary).get("id", "")) == fact_id:
+			_card_fact = fact
+			_card_tab = 0
+			_sheet.open("knowledge_card", _card_body)
+			return
 	toast("还没有这张卡片")
 
+## 知识卡片详情：两个标签页（正面 / 来源与另一种看法），不做翻转动画。
+func _card_body() -> Control:
+	var known: bool = ProfileService.collected(String(_card_fact.get("id", "")))
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	var title := UIKit.label(String(_card_fact.get("title", "")), UITheme.size("world_title", 28), true)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var world_id := String(_card_fact.get("world_id", ""))
+	var meta: Dictionary = WorldCatalog.world(world_id)
+	if not meta.is_empty():
+		head.add_child(UIKit.chip(String(meta.get("name", "")), Color(WorldCatalog.theme_of(meta), 0.22)))
+	body.add_child(head)
+
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 6)
+	var front := UIKit.button("正面", UIKit.Variant.TEXT, func() -> void: _switch_card_tab(0))
+	var source := UIKit.button("来源与另一种看法", UIKit.Variant.TEXT, func() -> void: _switch_card_tab(1))
+	for index in 2:
+		var tab: Button = [front, source][index]
+		tab.add_theme_color_override("font_color", UITheme.color("ink") if index == _card_tab else Color(UITheme.color("ink_soft"), 0.75))
+		tabs.add_child(tab)
+	body.add_child(tabs)
+	body.add_child(UIKit.rule())
+
+	var holder := VBoxContainer.new()
+	holder.name = "CardTabBody"
+	holder.add_theme_constant_override("separation", 10)
+	body.add_child(holder)
+	_card_body_ref = body
+	_fill_card_tab(holder, known)
+	return body
+
+func _switch_card_tab(index: int) -> void:
+	_card_tab = index
+	var body: VBoxContainer = _card_body_ref
+	if not is_instance_valid(body):
+		return
+	for child in body.get_children():
+		if child is Button and String((child as Button).text) in ["正面", "来源与另一种看法"]:
+			var is_current: bool = ((child as Button).text == "正面" and index == 0) or ((child as Button).text != "正面" and index == 1)
+			(child as Button).add_theme_color_override("font_color",
+				UITheme.color("ink") if is_current else Color(UITheme.color("ink_soft"), 0.75))
+	var holder := body.get_node_or_null("CardTabBody")
+	if holder != null:
+		for child in holder.get_children():
+			child.queue_free()
+		_fill_card_tab(holder, ProfileService.collected(String(_card_fact.get("id", ""))))
+
+func _fill_card_tab(holder: Node, known: bool) -> void:
+	if _card_tab == 0:
+		var art := Panel.new()
+		art.custom_minimum_size = Vector2(0, 132)
+		art.add_theme_stylebox_override("panel", UITheme.flat_box(
+			UITheme.color("selected") if known else Color(UITheme.color("ink"), 0.10), "md"))
+		var glyph := UIKit.label(String(_card_fact.get("title", "?")).substr(0, 1) if known else "？", 44, true)
+		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
+		glyph.add_theme_color_override("font_color", Color(UITheme.color("ink"), 0.85 if known else 0.35))
+		art.add_child(glyph)
+		holder.add_child(art)
+		if known:
+			holder.add_child(UIKit.wrap_label(String(_card_fact.get("text", "")), UITheme.size("body", 16)))
+			holder.add_child(UIKit.label("第 %d 幕 · %s" % [int(_card_fact.get("act", 1)), String(_card_fact.get("title", ""))],
+				UITheme.size("caption", 13), false, true))
+		else:
+			holder.add_child(UIKit.wrap_label("线索：" + String(_card_fact.get("hint", "")), UITheme.size("body", 16)))
+			if OS.is_debug_build():
+				holder.add_child(UIKit.label("还没有遇见 · 调试包可见线索", UITheme.size("caption", 13), false, true))
+	else:
+		var source_title := String(_card_fact.get("source_title", "待核对"))
+		holder.add_child(UIKit.label("来源", UITheme.size("section", 20), true))
+		holder.add_child(UIKit.wrap_label(source_title, UITheme.size("body", 16)))
+		var url := String(_card_fact.get("source_url", ""))
+		if not url.is_empty():
+			holder.add_child(UIKit.wrap_label(url, UITheme.size("caption", 13), Color(UITheme.color("water"), 0.95)))
+		var verified: bool = bool(_card_fact.get("verified", false))
+		if OS.is_debug_build() and not verified:
+			holder.add_child(UIKit.chip("待核对", Color(UITheme.color("vermilion"), 0.18)))
+		holder.add_child(UIKit.label("另一种看法", UITheme.size("section", 20), true))
+		holder.add_child(UIKit.wrap_label("这一条还没有写下另一种看法。它会被留给更懂的人。", UITheme.size("body", 16),
+			Color(UITheme.color("ink_soft"), 0.95)))
+		var stamp: Variant = ProfileService.first_discovered_at(String(_card_fact.get("id", "")))
+		var when := "旧旅程导入，时间未知" if (stamp == null and known) else String(stamp) if stamp != null else "尚未收集"
+		holder.add_child(UIKit.label("获得时间：" + when, UITheme.size("caption", 13), false, true))
 func _open_coming_soon(feature_id: String) -> void:
 	var note := UIRouter.feature_note(feature_id)
 	var title := String(UIRouter.feature(feature_id).get("title", "敬请期待"))

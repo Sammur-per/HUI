@@ -109,6 +109,35 @@ func _run() -> void:
 	var hero: Control = pages["world"].hero
 	_expect(hero.visible == bool(saved.get("ok", false)), "继续卡仅在有效存档时显示")
 
+	# 知识卡片（U3）：已知卡显示正文与来源，未知卡只显示线索
+	profile.merge_legacy_facts(["fox_scent"])
+	router.go("codex")
+	await _frames(6)
+	shell._open_fact("fox_scent")
+	await _frames(10)
+	_expect(shell._sheet.is_open(), "知识卡片弹层打开")
+	var known_text := _sheet_text(shell._sheet)
+	_expect(known_text.contains("嗅觉"), "卡片标题显示")
+	_expect(known_text.contains("狐狸的嗅觉非常灵敏"), "正面显示正文")
+	shell._switch_card_tab(1)
+	await _frames(8)
+	var source_text := _sheet_text(shell._sheet)
+	_expect(source_text.contains("来源"), "来源标签页显示来源")
+	_expect(source_text.contains("另一种看法"), "来源标签页含另一种看法区块")
+	_expect(source_text.contains("获得时间"), "来源标签页显示获得时间")
+	shell._sheet.close()
+	await _frames(12)
+	shell._open_fact("hare_eyes")
+	await _frames(10)
+	var unknown_text := _sheet_text(shell._sheet)
+	_expect(unknown_text.contains("线索"), "未发现的卡片显示线索")
+	var hare_answer := ""
+	for fact in FactsData.load_all().get("facts", []):
+		if String((fact as Dictionary).get("id", "")) == "hare_eyes":
+			hare_answer = String((fact as Dictionary).get("text", ""))
+	_expect(not hare_answer.is_empty() and not unknown_text.contains(hare_answer.substr(0, 10)), "未发现的卡片不剧透答案")
+	shell._sheet.close()
+	await _frames(12)
 	# 世界详情抽屉（U2）
 	router.go("world")
 	await _frames(4)
@@ -155,6 +184,12 @@ func _run() -> void:
 
 	_finish()
 
+func _sheet_text(sheet: Control) -> String:
+	var out := ""
+	for node in sheet.find_children("*", "Label", true, false):
+		if node is Label:
+			out += (node as Label).text + "\n"
+	return out
 func _enabled_buttons(node: Node) -> int:
 	var count := 0
 	for child in node.find_children("*", "Button", true, false):
