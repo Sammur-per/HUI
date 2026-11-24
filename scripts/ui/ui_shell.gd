@@ -141,6 +141,9 @@ func _wire_page_signals() -> void:
 	var create: Control = pages.get("create")
 	if create != null:
 		create.soon_requested.connect(func() -> void: _open_coming_soon("ai_create"))
+	var journal: Control = pages.get("journal")
+	if journal != null:
+		journal.open_journal.connect(_open_journal_reader)
 	var codex: Control = pages.get("codex")
 	if codex != null:
 		codex.open_fact.connect(_open_fact)
@@ -170,14 +173,21 @@ func _show_page(page: String, previous: String) -> void:
 		var node: Control = pages[key]
 		if not is_instance_valid(node) or node == target:
 			continue
-		node.visible = false
-		node.process_mode = Node.PROCESS_MODE_DISABLED
-		node.set_process(false)
-		node.set_process_input(false)
-	target.visible = true
-	target.process_mode = Node.PROCESS_MODE_INHERIT
-	target.set_process(true)
-	target.set_process_input(true)
+		# UIPage.activate keeps scroll memory and stops processing on hidden pages
+		if node.has_method("activate"):
+			node.activate(false)
+		else:
+			node.visible = false
+			node.process_mode = Node.PROCESS_MODE_DISABLED
+			node.set_process(false)
+			node.set_process_input(false)
+	if target.has_method("activate"):
+		target.activate(true)
+	else:
+		target.visible = true
+		target.process_mode = Node.PROCESS_MODE_INHERIT
+		target.set_process(true)
+		target.set_process_input(true)
 	if previous.is_empty() or _reduced_motion():
 		target.modulate = Color(1, 1, 1, 1)
 		target.position = Vector2.ZERO
@@ -335,6 +345,29 @@ func _fill_card_tab(holder: Node, known: bool) -> void:
 		var stamp: Variant = ProfileService.first_discovered_at(String(_card_fact.get("id", "")))
 		var when := "旧旅程导入，时间未知" if (stamp == null and known) else String(stamp) if stamp != null else "尚未收集"
 		holder.add_child(UIKit.label("获得时间：" + when, UITheme.size("caption", 13), false, true))
+## 手记阅读：杂志式排版（日期 / 世界 / 标题 / 正文 / 结尾话语），只读不写。
+func _open_journal_reader(index: int) -> void:
+	var journals: Array = ProfileService.data.get("journals", [])
+	if index < 0 or index >= journals.size():
+		toast("还没有这篇手记")
+		return
+	var entry: Dictionary = journals[index]
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 10)
+	var meta: Dictionary = WorldCatalog.world(String(entry.get("world_id", "")))
+	var kicker := "%s · %s" % [String(entry.get("date", "")), String(meta.get("name", entry.get("world_id", "")))]
+	body.add_child(UIKit.label(kicker, UITheme.size("caption", 13), false, true))
+	body.add_child(UIKit.label(String(entry.get("title", "未命名")), UITheme.size("world_title", 28) + 4, true))
+	body.add_child(UIKit.rule())
+	body.add_child(UIKit.wrap_label(String(entry.get("body", "")), UITheme.size("body", 16) + 1))
+	var closing := String(entry.get("closing_line", ""))
+	if not closing.is_empty():
+		body.add_child(UIKit.rule())
+		var closing_label := UIKit.wrap_label(closing, UITheme.size("body", 16), Color(UITheme.color("ink_soft"), 0.95))
+		closing_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		body.add_child(closing_label)
+	_sheet.open("journal_reader", func() -> Control: return body, UI_SHEET.Kind.DRAWER)
+
 func _open_coming_soon(feature_id: String) -> void:
 	var note := UIRouter.feature_note(feature_id)
 	var title := String(UIRouter.feature(feature_id).get("title", "敬请期待"))

@@ -310,6 +310,16 @@ class JournalPage extends UIPage:
 				margin.add_theme_constant_override("margin_" + side, 18)
 			margin.add_child(inner)
 			card.add_child(margin)
+			var hit := Button.new()
+			hit.flat = true
+			hit.focus_mode = Control.FOCUS_NONE
+			hit.set_anchors_preset(Control.PRESET_FULL_RECT)
+			var empty := StyleBoxEmpty.new()
+			for state_name in ["normal", "hover", "pressed", "focus", "disabled"]:
+				hit.add_theme_stylebox_override(state_name, empty)
+			var index: int = journals.find(entry)
+			hit.pressed.connect(func() -> void: open_journal.emit(index))
+			card.add_child(hit)
 			content.add_child(card)
 
 # ------------------------------------------------------------------ 我的

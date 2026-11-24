@@ -138,6 +138,41 @@ func _run() -> void:
 	_expect(not hare_answer.is_empty() and not unknown_text.contains(hare_answer.substr(0, 10)), "未发现的卡片不剧透答案")
 	shell._sheet.close()
 	await _frames(12)
+	# 手记阅读（U4）：注入一篇手记，只读展示
+	var journals_now: Array = (profile.data.get("journals", []) as Array).duplicate(true)
+	journals_now.append({
+		"id": "ui-fixture", "world_id": "autumn_forest", "date": "2026-11-24T01:00:00Z",
+		"title": "测试手记", "body": "这一夜风很轻，我把最后一颗浆果留在了树下。",
+		"closing_line": "风停了一会儿", "discovered_fact_ids": ["fox_scent"],
+	})
+	profile.data["journals"] = journals_now
+	shell._open_journal_reader(0)
+	await _frames(10)
+	var reader_text := _sheet_text(shell._sheet)
+	_expect(shell._sheet.is_open() and reader_text.contains("测试手记"), "手记阅读页打开并显示标题")
+	_expect(reader_text.contains("最后一颗浆果"), "手记正文显示")
+	_expect(reader_text.contains("风停了一会儿"), "手记结尾话语显示")
+	_expect((profile.data.get("journals", []) as Array).size() == journals_now.size(), "阅读手记不写入新记录")
+	shell._sheet.close()
+	await _frames(12)
+
+	# 滚动位置记忆（U4）
+	router.go("codex")
+	await _frames(8)
+	var codex_page: Control = pages["codex"]
+	# force scrollable content so the scroll memory is actually exercised
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 900)
+	codex_page.content.add_child(spacer)
+	await _frames(4)
+	codex_page.scroll.scroll_vertical = 120
+	await _frames(3)
+	var remembered: int = codex_page.scroll.scroll_vertical
+	router.go("world")
+	await _frames(8)
+	router.go("codex")
+	await _frames(10)
+	_expect(remembered > 20 and codex_page.scroll.scroll_vertical == remembered, "切页后滚动位置保留")
 	# 世界详情抽屉（U2）
 	router.go("world")
 	await _frames(4)
@@ -202,12 +237,12 @@ func _run() -> void:
 	_expect(not shell._ritual.is_open(), "洄归仪式可关闭")
 	var before := get_node_count()
 	var order := ["world", "create", "codex", "journal", "profile"]
-	for index in 60:
+	for index in 100:
 		router.go(order[index % order.size()])
 		if index % 7 == 0:
 			await process_frame
 	await _frames(10)
-	_expect(String(router.current) == order[59 % order.size()], "连续快速切换后停在最后一次请求的页面")
+	_expect(String(router.current) == order[99 % order.size()], "连续快速切换 100 次后停在最后一次请求的页面")
 	_expect(get_node_count() <= before + 8, "连续切换不泄漏节点")
 	_expect((router.history as Array).size() <= 12, "路由栈长度有上限")
 

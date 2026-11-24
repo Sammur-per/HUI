@@ -31,6 +31,9 @@ func build() -> void:
 	pass
 
 func activate(active: bool) -> void:
+	# remember before hiding: collapsing the page resets the scroll container
+	if not active:
+		_remember_scroll()
 	visible = active
 	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	set_process(active)
@@ -39,8 +42,6 @@ func activate(active: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS if active else Control.MOUSE_FILTER_IGNORE
 	if active:
 		_restore_scroll()
-	else:
-		_remember_scroll()
 
 func _remember_scroll() -> void:
 	if is_instance_valid(scroll):
