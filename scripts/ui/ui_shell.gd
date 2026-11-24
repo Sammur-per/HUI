@@ -34,9 +34,11 @@ var _play_seconds := 0.0
 var _focused := true
 var _entering := false
 var _last_instantiate_ms := 0.0
+var _page_snapshots: Dictionary = {}
 
 func _ready() -> void:
 	words = HomeData.text()
+	theme = UITheme.theme()
 	# 宽屏（20:9 手机）按视口宽度放大界面层，避免文字过小；1280 宽以下保持 1.0
 	UITheme.set_scale(get_viewport_rect().size.x / 1280.0)
 	UIRouter.attach()
@@ -77,11 +79,11 @@ func _build_chrome() -> void:
 	add_child(_nav)
 	_nav.navigate.connect(_on_nav_tapped)
 	_nav.setup([
-		{"page": "world", "title": "世界", "icon": "world"},
-		{"page": "create", "title": "创作", "icon": "create"},
+		{"page": "world", "title": UITheme.copy("世界"), "icon": "world"},
+		{"page": "create", "title": UITheme.copy("创作"), "icon": "create"},
 		{"page": "codex", "title": "图鉴", "icon": "codex"},
 		{"page": "journal", "title": "手记", "icon": "journal"},
-		{"page": "profile", "title": "我的", "icon": "me"},
+		{"page": "profile", "title": UITheme.copy("我的"), "icon": "me"},
 	])
 
 	_sheet = UI_SHEET.new()
@@ -185,6 +187,16 @@ func _show_page(page: String, previous: String) -> void:
 			node.process_mode = Node.PROCESS_MODE_DISABLED
 			node.set_process(false)
 			node.set_process_input(false)
+	var snapshot := JSON.stringify(ProfileService.data.get("collected_facts", [])) if page == "codex" else (JSON.stringify(ProfileService.data.get("journals", [])) if page == "journal" else JSON.stringify(ProfileService.data))
+	if page in ["world", "codex", "profile", "journal"] and _page_snapshots.get(page, "") != snapshot:
+		if page == "world":
+			target.refresh()
+		else:
+			for child in target.content.get_children():
+				target.content.remove_child(child)
+				child.queue_free()
+			target.build()
+	_page_snapshots[page] = snapshot
 	if target.has_method("activate"):
 		target.activate(true)
 	else:
@@ -407,7 +419,7 @@ func _open_world_detail(world_id: String) -> void:
 
 	var title_row := HBoxContainer.new()
 	title_row.add_theme_constant_override("separation", 10)
-	var title := UIKit.label(String(entry.get("name", "世界")), UITheme.size("world_title", 28), true)
+	var title := UIKit.label(String(entry.get("name", UITheme.copy("世界"))), UITheme.size("world_title", 28), true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_row.add_child(title)
 	title_row.add_child(UIKit.chip(String(entry.get("tag", "动物")), Color(WorldCatalog.theme_of(entry), 0.22)))
@@ -429,12 +441,20 @@ func _open_world_detail(world_id: String) -> void:
 	var live: bool = bool(peek.get("ok", false))
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
-	if status == "playable":
+	if status == "playable" and peek.get("status") == "future":
+		body.add_child(UIKit.wrap_label(words.save_future, UITheme.size("body", 16)))
+		var protected := UIKit.button(words.save_future_title, UIKit.Variant.SECONDARY)
+		protected.disabled = true
+		actions.add_child(protected)
+	elif status == "playable" and peek.get("status") == "corrupt":
+		body.add_child(UIKit.wrap_label(words.save_corrupt, UITheme.size("body", 16)))
+		actions.add_child(UIKit.button(UITheme.copy("重新开始"), UIKit.Variant.PRIMARY, _confirm_restart))
+	elif status == "playable":
 		if live:
-			actions.add_child(UIKit.button("继续这段生命", UIKit.Variant.PRIMARY, _continue_journey))
-			actions.add_child(UIKit.button("重新开始", UIKit.Variant.SECONDARY, _confirm_restart))
+			actions.add_child(UIKit.button("继续此生", UIKit.Variant.PRIMARY, _continue_journey))
+			actions.add_child(UIKit.button(UITheme.copy("重新开始"), UIKit.Variant.SECONDARY, _confirm_restart))
 		else:
-			actions.add_child(UIKit.button("开始这段生命", UIKit.Variant.PRIMARY, _start_new_journey))
+			actions.add_child(UIKit.button("开启此生", UIKit.Variant.PRIMARY, _start_new_journey))
 	else:
 		var disabled := UIKit.button(WorldCatalog.status_text(status), UIKit.Variant.SECONDARY)
 		disabled.disabled = true
@@ -522,10 +542,16 @@ func _open_world(world_id: String) -> void:
 func _start_new_journey() -> void:
 	if _entering:
 		return
+	if SaveService.peek_save().status != "missing":
+		_confirm_restart()
+		return
 	_entering = true
 	_sheet.close()
 	if SaveService.peek_save().status != "missing":
-		SaveService.clear_save()
+		if not SaveService.clear_save():
+			toast(words.save_failed)
+			_entering = false
+			return
 	if not SaveService.new_game():
 		toast("存档无法写入")
 		_entering = false
@@ -673,8 +699,8 @@ func _open_pause() -> void:
 	body.add_theme_constant_override("separation", 12)
 	body.add_child(UIKit.label("暂停", UITheme.size("world_title", 28), true))
 	body.add_child(UIKit.button("继续", UIKit.Variant.PRIMARY, _resume))
-	body.add_child(UIKit.button("回到主页（自动存档）", UIKit.Variant.SECONDARY, _return_home))
-	body.add_child(UIKit.button("重新开始", UIKit.Variant.SECONDARY, _confirm_restart))
+	body.add_child(UIKit.button(UITheme.copy("回到主页（自动存档）"), UIKit.Variant.SECONDARY, _return_home))
+	body.add_child(UIKit.button(UITheme.copy("重新开始"), UIKit.Variant.SECONDARY, _confirm_restart))
 	var volume_value: Variant = (ProfileService.data.get("settings", {}) as Dictionary).get("master_volume", 0.8)
 	var volume_label := UIKit.label("音量 %d%%" % int(float(volume_value) * 100.0), UITheme.size("caption", 13), false, true)
 	var volume_row := HBoxContainer.new()
@@ -691,14 +717,16 @@ func _resume() -> void:
 	get_tree().paused = false
 
 func _return_home() -> void:
+	if not SaveService.save_game() or (not ProfileService.read_only and not ProfileService.save_profile()):
+		toast(words.save_failed)
+		return
 	_sheet.close()
-	SaveService.save_game()
 	get_tree().paused = false
 	_exit_world(HUI_TRANSITION.Mode.EXIT)
 
 func _confirm_restart() -> void:
 	_sheet.open("confirm_restart", func() -> Control: return _confirm_body(
-		"重新开始这段生命？", "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", "重新开始", _do_restart))
+		UITheme.copy("重新开始这段生命？"), "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", UITheme.copy("重新开始"), _do_restart))
 
 ## 清除全部数据必须两次确认，且明确提示会删除知识卡片与手记。
 func _confirm_clear_all() -> void:
@@ -723,8 +751,9 @@ func _confirm_body(title: String, text: String, action_text: String, action: Cal
 
 func _do_restart() -> void:
 	_sheet.close()
-	SaveService.clear_save()
-	SaveService.new_game()
+	if not SaveService.clear_save() or not SaveService.new_game():
+		toast(words.save_failed)
+		return
 	ProfileService.journey_started()
 	_free_game()
 	_enter_world(HUI_TRANSITION.Mode.ENTER)
@@ -733,6 +762,9 @@ func _do_clear_all() -> void:
 	var result: Dictionary = ProfileService.clear_all(SaveService.save_path)
 	_sheet.close()
 	toast("已清除全部数据" if String(result.get("status", "")) == "ok" else "清除未完成")
+	for child in pages["profile"].content.get_children():
+		pages["profile"].content.remove_child(child)
+		child.queue_free()
 	pages["profile"].build()
 	_show_page("profile", current)
 
@@ -744,12 +776,15 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
 			# 切后台：停止计时与渲染逻辑，游戏自动暂停，回来由玩家继续
 			_focused = false
+			_last_frame_usec = 0
+			_perf_window.clear()
 			if is_instance_valid(_perf):
 				_perf.flush()
 			if is_instance_valid(game) and not paused:
 				pause_game()
 		NOTIFICATION_APPLICATION_FOCUS_IN:
 			_focused = true
+			_last_frame_usec = 0
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			if is_instance_valid(_perf):
 				_perf.flush()
@@ -759,19 +794,25 @@ func _notification(what: int) -> void:
 ## 前台未暂停才累计游戏时长（5 秒一并写入档案）；同时每 5 秒打印一次帧况，
 ## 供真机验收用（打包为 debug APK，正式包不会看到这条日志）。
 var _perf_window: Array[float] = []
+var _last_frame_usec := 0
 
 func _process(delta: float) -> void:
 	if not _focused:
 		return
+	var tick := Time.get_ticks_usec()
+	if _last_frame_usec > 0:
+		_perf_window.append(float(tick - _last_frame_usec) / 1000.0)
+	_last_frame_usec = tick
+	if is_instance_valid(game) and not paused and not game.chapter.sequence.active:
+		ProfileService.add_play_seconds(delta)
 	_play_seconds += delta
-	_perf_window.append(delta * 1000.0)
 	if _perf_window.size() > 600:
 		_perf_window.remove_at(0)
 	if _play_seconds < 5.0:
 		return
 	_play_seconds = 0.0
-	if ProfileService != null and not paused:
-		ProfileService.add_play_seconds(5.0)
+	if ProfileService.dirty and not ProfileService.read_only:
+		ProfileService.save_profile()
 	if _perf_window.is_empty():
 		return
 	var sorted := _perf_window.duplicate()

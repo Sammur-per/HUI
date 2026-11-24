@@ -21,6 +21,16 @@ func setup(items: Array) -> void:
 	for child in get_children():
 		child.queue_free()
 	_buttons.clear()
+	var brand := UIKit.label("洄", 42, true)
+	brand.position = Vector2(0, 20)
+	brand.size = Vector2(UITheme.space("rail", 96), 64)
+	brand.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(brand)
+	var roman := UIKit.label("H U I", 12, false, true)
+	roman.position = Vector2(0, 80)
+	roman.size = Vector2(UITheme.space("rail", 96), 24)
+	roman.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(roman)
 	_indicator = Panel.new()
 	_indicator.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "md"))
 	_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -28,7 +38,7 @@ func setup(items: Array) -> void:
 	add_child(_indicator)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 4)
-	column.position = Vector2(0, 0)
+	column.position = Vector2((UITheme.space("rail", 96) - ITEM_SIZE.x) / 2, 128)
 	column.size = Vector2(ITEM_SIZE.x, 0)
 	add_child(column)
 	for item in items:
@@ -82,7 +92,7 @@ func select(page: String) -> void:
 		if _indicator_tween != null and _indicator_tween.is_valid():
 			_indicator_tween.kill()
 		_indicator_tween = UITheme.ease_in_out(create_tween())
-		_indicator_tween.tween_property(_indicator, "position", holder.position,
+		_indicator_tween.tween_property(_indicator, "position", holder.position + Vector2((UITheme.space("rail", 96) - ITEM_SIZE.x) / 2, 128),
 			UITheme.seconds("nav_ms", 0.22))
 
 func _on_item(page: String) -> void:

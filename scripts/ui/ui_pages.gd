@@ -16,22 +16,36 @@ class WorldPage extends UIPage:
 
 	func _init() -> void:
 		page_id = "world"
-		title = "世界"
+		title = UITheme.copy("世界")
 
 	func build() -> void:
-		var head := VBoxContainer.new()
-		head.add_theme_constant_override("separation", 4)
-		var t := UIKit.label("万物之旅", UITheme.size("page_title", 34), true)
-		head.add_child(t)
-		head.add_child(UIKit.label("历万物之生，见天地之广。", UITheme.size("body", 16), false, true))
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override("separation", 32)
+		var intro := VBoxContainer.new()
+		intro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		intro.add_theme_constant_override("separation", 10)
+		intro.add_child(UIKit.label(UITheme.copy("万物之旅"), UITheme.size("page_title", 34), true))
+		intro.add_child(UIKit.label(HomeData.text().slogan, UITheme.size("section", 20), true))
+		intro.add_child(UIKit.label(HomeData.text().brand_intro, UITheme.size("body", 16), false, true))
+		head.add_child(intro)
+		var portal := TextureRect.new()
+		var atlas := AtlasTexture.new()
+		atlas.atlas = preload("res://assets/ui/brand/entry-reference.png")
+		atlas.region = Rect2(303, 238, 275, 274)
+		portal.texture = atlas
+		portal.custom_minimum_size = Vector2(128, 128)
+		portal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		head.add_child(portal)
 		content.add_child(head)
 
 		hero = _build_hero()
 		content.add_child(hero)
-		_hint = UIKit.label("从下面任选一个世界，开始一段新的生命。", UITheme.size("body", 16), false, true)
+		_hint = UIKit.label(HomeData.text().brand_home_hint, UITheme.size("body", 16), false, true)
 		content.add_child(_hint)
 
-		var row_head := UIKit.label("探索其他世界", UITheme.size("section", 20), true)
+		var row_head := UIKit.label(UITheme.copy("探索其他世界"), UITheme.size("section", 20), true)
 		content.add_child(row_head)
 		var shelf := PanelContainer.new()
 		shelf.add_theme_stylebox_override("panel", UITheme.flat_box(Color(0, 0, 0, 0), "lg", false))
@@ -48,35 +62,42 @@ class WorldPage extends UIPage:
 
 	func _build_hero() -> PanelContainer:
 		var card := UIKit.card(UITheme.color("paper_light"))
-		card.custom_minimum_size = Vector2(0, 232)
+		card.custom_minimum_size = Vector2(0, 200)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 22)
 		var cover := Panel.new()
-		cover.custom_minimum_size = Vector2(320, 180)
+		cover.custom_minimum_size = Vector2(264, 140)
 		cover.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		cover.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.world_color("fox"), "md"))
-		var glyph := UIKit.label("幼", 60, true)
-		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
-		glyph.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
-		cover.add_child(glyph)
+		var fox := TextureRect.new()
+		var atlas := AtlasTexture.new()
+		atlas.atlas = preload("res://assets/fox/fox_sheet.png")
+		atlas.region = Rect2(0, 0, atlas.atlas.get_width() / 2.0, atlas.atlas.get_height() / 2.0)
+		fox.texture = atlas
+		fox.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fox.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cover.add_child(fox)
 		row.add_child(cover)
 		var info := VBoxContainer.new()
 		info.add_theme_constant_override("separation", 8)
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info.add_child(UIKit.label("幼狐 · 森林篇", UITheme.size("world_title", 28), true))
+		info.add_child(UIKit.label(UITheme.copy("林间初醒 · 动物篇 / 幼狐"), UITheme.size("world_title", 28), true))
 		info.add_child(UIKit.label("天黑之前，带一点吃的回去。", UITheme.size("body", 16), false, true))
 		_hero_stat = UIKit.label("", UITheme.size("caption", 13), false, true)
 		_hero_stat.name = "Stat"
 		info.add_child(_hero_stat)
 		var actions := HBoxContainer.new()
 		actions.add_theme_constant_override("separation", 10)
-		var go := UIKit.button("继续旅程", UIKit.Variant.PRIMARY, func() -> void: continue_journey.emit())
+		var go := UIKit.button(UITheme.copy("继续旅程"), UIKit.Variant.PRIMARY, func() -> void:
+			if SaveService.peek_save().ok:
+				continue_journey.emit()
+			else:
+				open_world.emit("fox"))
 		_hero_button = go
 		go.custom_minimum_size = Vector2(190, UITheme.space("touch", 48))
 		actions.add_child(go)
-		actions.add_child(UIKit.chip("进行中"))
 		info.add_child(actions)
 		row.add_child(info)
 		var margin := MarginContainer.new()
@@ -103,13 +124,16 @@ class WorldPage extends UIPage:
 		var peek: Dictionary = SaveService.peek_save()
 		var live: bool = bool(peek.get("ok", false))
 		if is_instance_valid(hero):
-			hero.visible = live
+			hero.visible = true
 		if is_instance_valid(_hint):
-			_hint.visible = not live
+			_hint.hide()
 		if is_instance_valid(_hero_button):
-			_hero_button.text = "继续旅程"
+			_hero_button.text = UITheme.copy("继续旅程") if live else HomeData.text().start
+			_hero_button.disabled = peek.get("status") == "future"
 		if is_instance_valid(_hero_stat):
-			_hero_stat.text = "前一局进行到第 %d 幕" % WorldState.get_act() if live else "尚未开始，可从任意世界出发。"
+			_hero_stat.text = "未完之生 · 第 %d 幕" % int(peek.state.act) if live else "未历之生 · 从万物开始。"
+			if peek.get("status") in ["future", "corrupt"]:
+				_hero_stat.text = HomeData.text().save_future_title if peek.status == "future" else HomeData.text().save_unreadable
 
 	func _world_card(entry: Dictionary) -> Control:
 		var world_id := String(entry.get("id", ""))
@@ -121,12 +145,10 @@ class WorldPage extends UIPage:
 		var cover := Panel.new()
 		cover.custom_minimum_size = Vector2(0, 104)
 		cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "md"))
-		var glyph := UIKit.label(String(entry.get("name", "?")).substr(0, 1), 40, true)
-		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
-		glyph.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
-		cover.add_child(glyph)
+		var art := preload("res://scripts/ui/world_cover.gd").new()
+		art.entry = entry
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cover.add_child(art)
 		box.add_child(cover)
 		box.add_child(UIKit.label(String(entry.get("name", "")), UITheme.size("body", 16) + 2, true))
 		var status := String(entry.get("status", "soon"))
@@ -158,7 +180,7 @@ class CreatePage extends UIPage:
 
 	func _init() -> void:
 		page_id = "create"
-		title = "创作"
+		title = UITheme.copy("创作")
 
 	func build() -> void:
 		var head := VBoxContainer.new()
@@ -172,7 +194,7 @@ class CreatePage extends UIPage:
 		inner.add_theme_constant_override("separation", 10)
 		var prompt := HBoxContainer.new()
 		prompt.add_theme_constant_override("separation", 10)
-		prompt.add_child(UIKit.label("想成为什么？说一句愿望", UITheme.size("body", 16) + 2, false))
+		prompt.add_child(UIKit.label(UITheme.copy("想成为什么？说一句愿望"), UITheme.size("body", 16) + 2, false))
 		prompt.add_child(UIKit.chip("即将开放", Color(UITheme.color("vermilion"), 0.16)))
 		inner.add_child(prompt)
 		var examples := HBoxContainer.new()
@@ -188,8 +210,8 @@ class CreatePage extends UIPage:
 		wish.add_child(margin)
 		content.add_child(wish)
 
-		content.add_child(UIKit.label("我的创作", UITheme.size("section", 20), true))
-		var empty := UIKit.empty_state("还没有作品", "开放后，你的愿望会出现在这里。")
+		content.add_child(UIKit.label(UITheme.copy("我的创作"), UITheme.size("section", 20), true))
+		var empty := UIKit.empty_state(UITheme.copy("还没有作品"), UITheme.copy("开放后，你的愿望会出现在这里。"))
 		empty.custom_minimum_size = Vector2(0, 180)
 		content.add_child(empty)
 
@@ -293,11 +315,11 @@ class JournalPage extends UIPage:
 		var head := VBoxContainer.new()
 		head.add_theme_constant_override("separation", 6)
 		head.add_child(UIKit.label("洄归手记", UITheme.size("page_title", 34), true))
-		head.add_child(UIKit.label("每一段生命，都值得被记住。", UITheme.size("body", 16), false, true))
+		head.add_child(UIKit.label(UITheme.copy("每一段生命，都值得被记住。"), UITheme.size("body", 16), false, true))
 		content.add_child(head)
 		var journals: Array = ProfileService.data.get("journals", [])
 		if journals.is_empty():
-			var empty := UIKit.empty_state("故事尚未落笔", "走完一段生命，它会出现在这里。")
+			var empty := UIKit.empty_state(UITheme.copy("故事尚未落笔"), "走完一段生命，它会出现在这里。")
 			empty.custom_minimum_size = Vector2(0, 220)
 			content.add_child(empty)
 			return
@@ -338,29 +360,33 @@ class ProfilePage extends UIPage:
 	var _name_edit: LineEdit
 	var _avatar_row: HBoxContainer
 	var _draft_avatar := "paw"
+	var _avatar_display: Control
 
 	func _init() -> void:
 		page_id = "profile"
-		title = "我的"
+		title = UITheme.copy("我的")
 
 	func build() -> void:
+		content.add_child(UIKit.label(HomeData.text().brand_profile_title, UITheme.size("page_title", 34), true))
+		content.add_child(UIKit.label(HomeData.text().brand_profile_body, UITheme.size("body", 16), false, true))
 		_draft_avatar = String(ProfileService.data.get("avatar_id", "paw"))
 		var card := UIKit.card(UITheme.color("paper_light"))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 18)
-		row.add_child(_avatar_badge(_draft_avatar, 84))
+		_avatar_display = _avatar_badge(_draft_avatar, 84)
+		row.add_child(_avatar_display)
 		var info := VBoxContainer.new()
 		info.add_theme_constant_override("separation", 6)
-		var nick := UIKit.label(String(ProfileService.data.get("nickname", "旅人")), UITheme.size("world_title", 28), true)
+		var nick := UIKit.label(String(ProfileService.data.get("nickname", UITheme.copy("旅人"))), UITheme.size("world_title", 28), true)
 		nick.name = "Nickname"
 		info.add_child(nick)
-		info.add_child(UIKit.label("万物的观察者", UITheme.size("caption", 13), false, true))
+		info.add_child(UIKit.label(UITheme.copy("万物的观察者"), UITheme.size("caption", 13), false, true))
 		var edit_row := HBoxContainer.new()
 		edit_row.add_theme_constant_override("separation", 10)
 		_name_edit = LineEdit.new()
 		_name_edit.max_length = 8
 		_name_edit.placeholder_text = "最多 8 个字"
-		_name_edit.text = String(ProfileService.data.get("nickname", "旅人"))
+		_name_edit.text = String(ProfileService.data.get("nickname", UITheme.copy("旅人")))
 		_name_edit.custom_minimum_size = Vector2(220, UITheme.space("touch", 48))
 		_name_edit.add_theme_font_size_override("font_size", UITheme.size("body", 16))
 		edit_row.add_child(_name_edit)
@@ -386,12 +412,13 @@ class ProfilePage extends UIPage:
 		grid.columns = 4
 		grid.add_theme_constant_override("h_separation", 12)
 		for pair in [
-			["开始的旅程", int(stats.get("journeys_started", 0))],
-			["完成的旅程", int(stats.get("journeys_completed", 0))],
+			[UITheme.copy("开始的旅程"), int(stats.get("journeys_started", 0))],
+			[UITheme.copy("完成的旅程"), int(stats.get("journeys_completed", 0))],
 			["收集的知识", (ProfileService.data.get("collected_facts", []) as Array).size()],
 			["累计时长", "%d min" % int(float(stats.get("total_play_seconds", 0)) / 60.0)],
 		]:
 			var cell := UIKit.card(UITheme.color("paper"))
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			var box := VBoxContainer.new()
 			box.add_child(UIKit.label(str(pair[1]), UITheme.size("section", 20) + 4, true))
 			box.add_child(UIKit.label(String(pair[0]), UITheme.size("caption", 13), false, true))
@@ -408,6 +435,7 @@ class ProfilePage extends UIPage:
 
 	func _avatar_badge(avatar: String, size: int) -> Control:
 		var holder := Panel.new()
+		holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		holder.custom_minimum_size = Vector2(size, size)
 		holder.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "pill"))
 		var art: Texture2D = UIAssets.avatar(avatar)
@@ -419,21 +447,27 @@ class ProfilePage extends UIPage:
 			tex.set_anchors_preset(Control.PRESET_FULL_RECT)
 			holder.add_child(tex)
 			return holder
-		var mark := UIKit.label(String(AVATAR_GLYPH.get(avatar, "爪")), int(size * 0.42), true)
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var mark := PaperGlyph.new()
+		mark.icon_id = avatar
+		mark.ink = UITheme.color("moss")
+		mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		holder.add_child(mark)
 		return holder
 
 	func _avatar_choice(avatar: String) -> Control:
 		var art: Texture2D = UIAssets.avatar(avatar)
-		var label := String(AVATAR_GLYPH.get(avatar, "爪")) if art == null else ""
+		var label := ""
 		var button := UIKit.button(label, UIKit.Variant.SECONDARY, func() -> void: _select_avatar(avatar))
 		if art != null:
 			button.icon = art
 			button.expand_icon = true
 		button.custom_minimum_size = Vector2(56, 56)
+		if art == null:
+			var mark := PaperGlyph.new()
+			mark.icon_id = avatar
+			mark.ink = UITheme.color("moss")
+			mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			button.add_child(mark)
 		button.set_meta("avatar", avatar)
 		button.modulate = Color(1, 1, 1, 1.0 if avatar == _draft_avatar else 0.55)
 		return button
@@ -452,13 +486,15 @@ class ProfilePage extends UIPage:
 			desired = _name_edit.text.strip_edges()
 		if not ProfileService.set_identity(desired, _draft_avatar):
 			if is_instance_valid(_name_edit):
-				_name_edit.text = String(ProfileService.data.get("nickname", "旅人"))
+				_name_edit.text = String(ProfileService.data.get("nickname", UITheme.copy("旅人")))
 			return
 		var nick := content.find_child("Nickname", true, false)
 		if is_instance_valid(nick) and nick is Label:
-			(nick as Label).text = String(ProfileService.data.get("nickname", "旅人"))
-		var badge := content.get_child(0)
-		if is_instance_valid(badge):
-			for node in badge.find_children("*", "Panel", true, false):
-				if node is Panel:
-					break
+			(nick as Label).text = String(ProfileService.data.get("nickname", UITheme.copy("旅人")))
+		if is_instance_valid(_avatar_display):
+			var row := _avatar_display.get_parent()
+			row.remove_child(_avatar_display)
+			_avatar_display.queue_free()
+			_avatar_display = _avatar_badge(_draft_avatar, 84)
+			row.add_child(_avatar_display)
+			row.move_child(_avatar_display, 0)

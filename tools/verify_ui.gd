@@ -52,6 +52,11 @@ func _run() -> void:
 	shell._transition.set("visible", false)
 
 	var pages: Dictionary = shell.pages
+	var menu_seconds: float = profile.data.stats.total_play_seconds
+	shell._process(5.1)
+	_expect(profile.data.stats.total_play_seconds == menu_seconds, "菜单停留不能计入历生时长")
+	_expect(profile.data.nickname == "未名", "新版品牌只为新档采用未名")
+	_expect(UITheme.copy("世界") == "万物" and UITheme.copy("我的") == "归处", "品牌导航统一")
 	_expect(pages.size() == 5, "五个导航页已预实例化")
 	for key in ["world", "create", "codex", "journal", "profile"]:
 		_expect(pages.has(key), "页面存在: " + key)
@@ -107,7 +112,8 @@ func _run() -> void:
 
 	var saved: Dictionary = saves.peek_save()
 	var hero: Control = pages["world"].hero
-	_expect(hero.visible == bool(saved.get("ok", false)), "继续卡仅在有效存档时显示")
+	_expect(hero.visible, "无存档时显示推荐一生，避免空大厅")
+	_expect(pages["world"]._hero_button.text == (UITheme.copy("继续旅程") if saved.ok else HomeData.text().start), "推荐卡区分开启和继续，不伪造存档")
 
 	# 知识卡片（U3）：已知卡显示正文与来源，未知卡只显示线索
 	profile.merge_legacy_facts(["fox_scent"])
@@ -209,6 +215,11 @@ func _run() -> void:
 	router.handle_back()
 	await _frames(12)
 	_expect(shell._sheet.is_open() and String(router.overlay) == "pause", "游戏内返回键打开暂停半页")
+	var previous_game: Node = shell.game
+	DirAccess.make_dir_absolute(saves.save_path + ".tmp")
+	shell._return_home()
+	_expect(shell.game == previous_game and shell.paused, "保存失败保留当前世界和暂停状态")
+	DirAccess.remove_absolute(saves.save_path + ".tmp")
 	shell._resume()
 	await _frames(14)
 	_expect(not shell._sheet.is_open() and not paused, "继续关掉暂停并解除整棵树暂停")

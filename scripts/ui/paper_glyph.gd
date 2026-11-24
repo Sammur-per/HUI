@@ -14,6 +14,17 @@ func _draw() -> void:
 	var color := Color(ink, 0.25 if faint else 0.9)
 	var line := 2.1
 	match icon_id:
+		"book":
+			draw_polyline(PackedVector2Array([Vector2(0, -22), Vector2(-10, -28), Vector2(-32, -23), Vector2(-32, 24), Vector2(-10, 19), Vector2(0, 26), Vector2(10, 19), Vector2(32, 24), Vector2(32, -23), Vector2(10, -28), Vector2(0, -22), Vector2(0, 26)]), color, line, true)
+			for y in [-10, 2, 14]:
+				draw_line(Vector2(-25, y), Vector2(-8, y - 2), color, line, true)
+				draw_line(Vector2(8, y - 2), Vector2(25, y), color, line, true)
+		"drop":
+			var points := PackedVector2Array([Vector2(0, -36)])
+			for index in 25:
+				var angle := -PI * 0.2 + index * PI * 1.4 / 24.0
+				points.append(Vector2(cos(angle) * 19, sin(angle) * 19 + 10))
+			draw_colored_polygon(points, color)
 		"settings":
 			draw_arc(Vector2.ZERO, 24, 0, TAU, 36, color, line, true)
 			draw_arc(Vector2.ZERO, 9, 0, TAU, 24, color, line, true)

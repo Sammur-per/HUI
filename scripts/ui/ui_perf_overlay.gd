@@ -6,6 +6,7 @@ extends Label
 
 var _samples: Array[float] = []
 var _accum := 0.0
+var _last_frame_usec := 0
 var _log_path := "user://ui_perf.log"
 
 func _ready() -> void:
@@ -29,11 +30,18 @@ func _ready() -> void:
 
 func toggle() -> void:
 	visible = not visible
+	_last_frame_usec = 0
+	_samples.clear()
 
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_samples.append(delta * 1000.0)
+	var tick := Time.get_ticks_usec()
+	if _last_frame_usec > 0:
+		_samples.append(float(tick - _last_frame_usec) / 1000.0)
+	_last_frame_usec = tick
+	if _samples.is_empty():
+		return
 	if _samples.size() > 600:
 		_samples.remove_at(0)
 	_accum += delta
@@ -69,3 +77,7 @@ func flush() -> void:
 		Time.get_datetime_string_from_system(), _samples.size(), avg, p95, 1000.0 / maxf(0.1, avg)])
 	file.close()
 	_samples.clear()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN]:
+		_last_frame_usec = 0

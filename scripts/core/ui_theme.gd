@@ -10,6 +10,7 @@ const PATH := "res://data/ui_theme.json"
 static var _data: Dictionary = {}
 static var _theme: Theme = null
 static var _loaded := false
+static var _copy: Dictionary = {}
 
 static func reload() -> void:
 	_loaded = false
@@ -201,3 +202,12 @@ static func validate_features(value: Variant) -> bool:
 			return false
 		seen[id] = true
 	return true
+
+static func copy(authored: String) -> String:
+	if _copy.is_empty():
+		_copy = HomeData.text().get("brand_terms", {})
+	var terms: Dictionary = _copy
+	return String(terms.get(authored, authored))
+
+static func title_font() -> Font:
+	return preload("res://assets/ui/fonts/NotoSerifSC.ttf")

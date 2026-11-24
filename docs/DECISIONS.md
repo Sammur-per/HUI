@@ -90,3 +90,4 @@
 - 启动 Activity 是 **`com.godot.game.GodotAppLauncher`**；`com.godot.game.GodotApp` 未导出，`am start` 会报 `Permission Denial ... not exported`（曾误判为启动失败）。
 - 临时构建副本每次 `robocopy` 都会把 `export_presets.cfg` 覆盖回仓库版本，导致**包名悄悄变回 `org.hui.demo`**，进而出现 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`（与既有 demo 包签名/包名冲突）。构建脚本必须在每次同步之后重新打补丁（包名 / export_filter / export_path）。
 - 设备上的 `org.hui.demo` 是他人构建，不属于本分支；它的帧率只能当"设备当前界面"的参考基线。
+品牌V1修订：在codex/ui-brand-v1基于DSH be8ffce推进，保持其常驻页面、UIRouter、世界目录和两层存档，不移入此前Codex试验外壳。按用户最新指令不连真机、不过度探测；仅完整本机检查和必要截图。语义以后补品牌文档为准；默认未名只影响新档。修复保存失败销毁世界、损坏存档直接开始、菜单计时、delta性能口径、头像实时显示和默认灰输入框。图82/86只作为结构与线条参考，不将带标签整板直接拆为成品。图像编辑为衍生素材，来源与权属不伪造。字体先复用有OFL原版，不在UI调整中另行引入子集化工具链；后续减包单列。

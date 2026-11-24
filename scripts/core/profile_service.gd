@@ -14,7 +14,7 @@ var _fact_ids: Array = []
 var _world_ids: Array = []
 
 static func defaults() -> Dictionary:
-	return {"version": VERSION, "nickname": "旅人", "avatar_id": "paw", "collected_facts": [], "journals": [], "stats": {"journeys_started": 0, "journeys_completed": 0, "total_play_seconds": 0.0}, "settings": {"master_volume": 1.0}}
+	return {"version": VERSION, "nickname": "未名", "avatar_id": "paw", "collected_facts": [], "journals": [], "stats": {"journeys_started": 0, "journeys_completed": 0, "total_play_seconds": 0.0}, "settings": {"master_volume": 1.0}}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

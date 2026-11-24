@@ -31,7 +31,11 @@ func _ready() -> void:
 	content = VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	content.add_theme_constant_override("separation", UITheme.space("gap", 16))
-	row.add_child(content)
+	var padding := MarginContainer.new()
+	padding.add_theme_constant_override("margin_top", UITheme.space("page", 28))
+	padding.add_theme_constant_override("margin_bottom", UITheme.space("page", 28))
+	padding.add_child(content)
+	row.add_child(padding)
 	var tail := Control.new()
 	tail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(tail)

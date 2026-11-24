@@ -9,6 +9,8 @@ enum Variant { PRIMARY, SECONDARY, TEXT }
 static func label(text: String, font_size := 16, ink := true, quiet := false) -> Label:
 	var out := Label.new()
 	out.text = text
+	if font_size >= UITheme.size("section", 20):
+		out.add_theme_font_override("font", UITheme.title_font())
 	out.add_theme_font_size_override("font_size", font_size)
 	var tone: Color = UITheme.color("ink") if ink else UITheme.color("ink_soft")
 	if quiet:
@@ -60,6 +62,13 @@ static func button(text: String, variant := Variant.PRIMARY, callback := Callabl
 		out.add_theme_stylebox_override(state_name, out.get_theme_stylebox("normal"))
 	out.add_theme_color_override("font_disabled_color", Color(UITheme.color("dim"), 0.8))
 	out.disabled = false
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var style := out.get_theme_stylebox(state).duplicate()
+		style.content_margin_left = 20
+		style.content_margin_right = 20
+		style.content_margin_top = 8
+		style.content_margin_bottom = 8
+		out.add_theme_stylebox_override(state, style)
 	if callback.is_valid():
 		out.pressed.connect(callback)
 	_press_feedback(out)
@@ -71,13 +80,23 @@ static func _press_feedback(control: BaseButton) -> void:
 		if not control.is_inside_tree():
 			return
 		control.pivot_offset = control.size * 0.5
+		if control.has_meta("press_tween"):
+			var prior: Tween = control.get_meta("press_tween")
+			if prior != null and prior.is_valid():
+				prior.kill()
 		var tw := UITheme.ease_in_out(control.create_tween())
+		control.set_meta("press_tween", tw)
 		tw.tween_property(control, "scale", Vector2.ONE * UITheme.motion("press_scale", 0.97), UITheme.seconds("press_ms", 0.08))
 	)
 	control.button_up.connect(func() -> void:
 		if not control.is_inside_tree():
 			return
+		if control.has_meta("press_tween"):
+			var prior: Tween = control.get_meta("press_tween")
+			if prior != null and prior.is_valid():
+				prior.kill()
 		var tw := UITheme.ease_in_out(control.create_tween())
+		control.set_meta("press_tween", tw)
 		tw.tween_property(control, "scale", Vector2.ONE, UITheme.seconds("press_ms", 0.08))
 	)
 
@@ -140,6 +159,12 @@ static func empty_state(title: String, body := "") -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var art := PaperGlyph.new()
+	art.icon_id = "book" if title.contains("故事") else "leaf"
+	art.ink = UITheme.color("moss")
+	art.custom_minimum_size = Vector2(88, 88)
+	art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(art)
 	var head := label(title, UITheme.size("section", 20), true)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(head)

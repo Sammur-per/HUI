@@ -2,8 +2,8 @@ config_version=5
 
 [application]
 
-config/name="洄 HUI"
-config/icon="res://assets/icon.png"
+config/name="洄"
+config/icon="res://assets/ui/brand/app-icon.png"
 run/main_scene="res://scenes/app.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
