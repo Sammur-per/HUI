@@ -204,6 +204,78 @@
         "res://project.godot"
       ],
       "notes": "128x128，低于 512 规格；且不在 export_presets.cfg 的 export_files 清单中，导出打包需人工核实。后续重制时按 512x512 出品并补授权记录。"
+    },
+    {
+      "id": "HUI-FOX-BIO-0001",
+      "name": "田鼠四向设计稿（预览）",
+      "category": "生物/田鼠",
+      "tags": ["vole", "design-comp", "preview", "4-direction", "not-final-art", "autumn_forest"],
+      "source_type": "PROCEDURAL",
+      "path": "asset_studio/生成/HUI-FOX-BIO-0001/vole_sheet_preview_1269x1240.png",
+      "format": "png",
+      "dimensions": "1269x1240",
+      "tool": "Godot 4.7.2 矢量绘制，tools/asset_preview_build.gd（固定种子，可复现）",
+      "source_url": "",
+      "prompt_file": "asset_studio/生成/HUI-FOX-BIO-0001/设计说明.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序绘制预览，可自由修改与再生成",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "设计稿首版：四向姿态、比例、色板、与松鼠/野兔的风格对照" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": [],
+      "notes": "设计稿（design comp），不是最终美术；未入库 assets/资产、未替换 vole_hole.gd 占位、未接入场景。待人工确认比例与配色后，按设计说明第 8 节提示词生成正式图集。"
+    },
+    {
+      "id": "HUI-SHARED-TEX-0001",
+      "name": "纸张纹理（512/1024，预览）",
+      "category": "纹理/纸纹",
+      "tags": ["texture", "paper", "seamless", "overlay", "preview"],
+      "source_type": "PROCEDURAL",
+      "path": "asset_studio/生成/HUI-SHARED-TEX-0001/paper_texture_512.png",
+      "format": "png",
+      "dimensions": "512x512",
+      "tool": "Godot 4.7.2 程序生成，tools/asset_preview_build.gd（周期值噪声 + 环绕纤维）",
+      "source_url": "",
+      "prompt_file": "asset_studio/生成/HUI-SHARED-TEX-0001/说明.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序生成，可自由修改与再生成",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "首版：512 与 1024 双规格，透明叠加，已做 2x2 平铺检查" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": [],
+      "notes": "另有 1024x1024 版本（同目录 paper_texture_1024.png）。未接入场景、未改动任何 UI 布局；接缝差与内部差异同量级，无可见缝。"
+    },
+    {
+      "id": "HUI-SHARED-TEX-0002",
+      "name": "水纹纹理（512/1024，预览）",
+      "category": "纹理/水纹",
+      "tags": ["texture", "water", "ripple", "seamless", "overlay", "preview"],
+      "source_type": "PROCEDURAL",
+      "path": "asset_studio/生成/HUI-SHARED-TEX-0002/ripple_texture_512.png",
+      "format": "png",
+      "dimensions": "512x512",
+      "tool": "Godot 4.7.2 程序生成，tools/asset_preview_build.gd（整数波数正弦 + 环绕短弧）",
+      "source_url": "",
+      "prompt_file": "asset_studio/生成/HUI-SHARED-TEX-0002/说明.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序生成，可自由修改与再生成",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "首版：512 与 1024 双规格，透明叠加，纵向接缝差为 0" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": [],
+      "notes": "另有 1024x1024 版本（同目录 ripple_texture_1024.png）。供水面区域叠加，未接入场景。"
     }
   ],
   "procedural": [
@@ -227,9 +299,9 @@
     }
   ],
   "requests": [
-    { "id": "REQ-FOX-0001", "title": "中文字体（衬线，可商用）", "world": "shared", "category": "字体", "priority": 1, "source_type": "LICENSED", "status": "open", "notes": "品牌层最大缺口：运行时仍为引擎默认无衬线。需 OFL 等可商用授权并提供条款快照。" },
-    { "id": "REQ-FOX-0002", "title": "田鼠完整四向素材", "world": "autumn_forest", "category": "生物", "priority": 2, "source_type": "AI_GENERATED", "status": "open", "notes": "当前只有程序绘制的小头占位与洞口（docs/style.md）。" },
-    { "id": "REQ-FOX-0003", "title": "纸张与水纹无缝纹理", "world": "shared", "category": "纹理", "priority": 3, "source_type": "AI_GENERATED", "status": "open", "notes": "目前纸纹与水纹均为代码短线模拟。" },
+    { "id": "REQ-FOX-0001", "title": "中文字体（衬线，可商用）", "world": "shared", "category": "字体", "priority": 1, "source_type": "LICENSED", "status": "screening", "notes": "已完成选型与授权筛查（asset_studio/记录/字体选型-2026-11-24.md）：首选 Noto Serif SC（OFL 1.1，商用允许），备选思源宋体 CN Subset 与霞鹜文楷。项目当前仅需 351 个汉字，子集化后 <400 KB。OFL 保留字体名条款要求子集化后改名（如 HUI Serif SC）。未下载、未入库，等待授权确认。" },
+    { "id": "REQ-FOX-0002", "title": "田鼠完整四向素材", "world": "autumn_forest", "category": "生物", "priority": 2, "source_type": "AI_GENERATED", "status": "preview", "notes": "设计稿已出（HUI-FOX-BIO-0001，status=review）：1269x1240 四向、短尾小圆耳钝吻、冷灰棕palette，与松鼠/野兔对照见 vole_style_check.png。待人工确认后用设计说明第 8 节提示词生成正式图集，未接入场景。" },
+    { "id": "REQ-FOX-0003", "title": "纸张与水纹无缝纹理", "world": "shared", "category": "纹理", "priority": 3, "source_type": "AI_GENERATED", "status": "preview", "notes": "512/1024 双规格预览已出（HUI-SHARED-TEX-0001 纸纹、0002 水纹，均 status=review），2x2 平铺无可见接缝，真实截图叠加对比见 texture_in_game_compare.png。未接入场景，未改动 UI 布局。" },
     { "id": "REQ-FOX-0004", "title": "第 4 幕黄昏林深处场景素材", "world": "autumn_forest", "category": "环境", "priority": 4, "source_type": "AI_GENERATED", "status": "open", "notes": "第 4 幕尚未实现；环境目前全部程序绘制。" },
     { "id": "REQ-FOX-0005", "title": "第 5 幕入夜深林与回窝场景素材", "world": "autumn_forest", "category": "环境", "priority": 5, "source_type": "AI_GENERATED", "status": "open", "notes": "第 5 幕尚未实现。" }
   ]

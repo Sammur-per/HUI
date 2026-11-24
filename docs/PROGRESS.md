@@ -99,3 +99,17 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - 未改动任何既有素材、场景、脚本、配置与导出清单；data/facts.json 及其 verified 状态未触碰。
 
 未完成：Android 真机验收；首批原创素材尚未生成（需求已登记）；目录尚未接入 check.ps1 门禁（建议下一期作为第 l 项）。
+## 素材工坊第二期：首批三项预览
+
+2026-11-24 在 codex/asset-studio-1 完成首批素材的设计与预览，全部停在 review，未入库、未接入游戏、未改动任何既有素材与代码。
+
+- 田鼠 HUI-FOX-BIO-0001：1269x1240 四向设计稿（与既有图集同格位 634.5x620），明确区分特征为短尾 0.07H、小圆耳 0.10H、钝吻、无颈、低伏；附与真实松鼠/野兔裁切的风格对照与现行占位头对比；最终 AI 提示词写入设计说明第 8 节。
+- 纸张 HUI-SHARED-TEX-0001：512/1024 双规格透明叠加纹理，2x2 平铺接缝差与内部差异同量级（0.0047 vs 0.0040）；真实 1280x720 截图叠加对比确认不改 UI 布局。
+- 水纹 HUI-SHARED-TEX-0002：512/1024 双规格，整数波数正弦保证横向无缝，纵向接缝差 0.0000（1024）。
+- 字体 REQ-FOX-0001：完成选型与授权筛查，首选 Noto Serif SC（OFL 1.1，商用允许），备选思源宋体 CN Subset 与霞鹜文楷；项目当前仅需 351 个汉字，子集化后 <400KB；指出 OFL 保留字体名条款要求子集化后改名。未下载、未入库。
+
+验证结果
+- tools/check.ps1 11/11 PASS，游戏与既有引用零改动（git diff 对 assets/scenes/scripts/data/project.godot/export_presets.cfg 为空）。
+- docs/ASSET_CATALOG.json 通过 -Validate：8 项素材（3 项新增均为 review）、2 项程序绘制、3 个世界、5 条需求；无未授权 approved。
+- 预览由 tools/asset_preview_build.gd 以固定种子程序生成，可复现；asset_studio 仍在 .gdignore 内，未进入导入与导出。
+- 未完成：三项均待人工确认（耳形/毛色/体长、纹理浓度、字体选型），确认后才入库与接入。
