@@ -276,6 +276,54 @@
       "legacy_in_use": false,
       "used_by": [],
       "notes": "另有 1024x1024 版本（同目录 ripple_texture_1024.png）。供水面区域叠加，未接入场景。"
+    },
+    {
+      "id": "HUI-SHARED-UI-0002",
+      "name": "万物之门·墨环（原型）",
+      "category": "UI/品牌",
+      "tags": ["brand-mark", "ring", "prototype", "ink", "not-final-art", "home-door"],
+      "source_type": "PROCEDURAL",
+      "path": "assets/prototype/home_door/door_ring_ink_1024.png",
+      "format": "png",
+      "dimensions": "1024x1024",
+      "tool": "Godot 4.7.2 程序绘制 + 双背景 alpha 解算，tools/home_door_build.gd",
+      "source_url": "",
+      "prompt_file": "docs/HOME_DOOR_PROTOTYPE.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序绘制原型，可自由修改与重绘",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "首版：干笔墨环（右上缺口 + 飞墨）+ 环内双树/地平线/水纹/小狐狸" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": ["res://scenes/prototype/home_door.tscn"],
+      "notes": "原型专用素材，位于 assets/prototype/，未进 assets/资产、未进导出清单。可被插画师按同尺寸/同缺口重绘后直接替换。"
+    },
+    {
+      "id": "HUI-SHARED-UI-0003",
+      "name": "万物之门·环内暖光（原型）",
+      "category": "UI/特效",
+      "tags": ["light", "glow", "prototype", "not-final-art", "home-door"],
+      "source_type": "PROCEDURAL",
+      "path": "assets/prototype/home_door/door_inner_light_512.png",
+      "format": "png",
+      "dimensions": "512x512",
+      "tool": "Godot 4.7.2 逐像素径向衰减，tools/home_door_build.gd",
+      "source_url": "",
+      "prompt_file": "docs/HOME_DOOR_PROTOTYPE.md",
+      "license": "project-original",
+      "license_scope": "项目自有程序生成原型，可自由修改",
+      "commercial_use": "allowed",
+      "revisions": [
+        { "version": "0.1.0", "date": "2026-11-24", "change": "首版：金色径向光，峰值 alpha 0.40，仅供环内呼吸动效使用" }
+      ],
+      "version": "0.1.0",
+      "status": "review",
+      "legacy_in_use": false,
+      "used_by": ["res://scenes/prototype/home_door.tscn"],
+      "notes": "原型专用；亮度由 Tween 在 0.34-0.66 之间呼吸，无着色器与粒子。"
     }
   ],
   "procedural": [
