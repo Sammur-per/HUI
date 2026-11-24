@@ -33,6 +33,7 @@ var _toast_tween: Tween
 var _play_seconds := 0.0
 var _focused := true
 var _entering := false
+var _last_instantiate_ms := 0.0
 
 func _ready() -> void:
 	words = HomeData.text()
@@ -580,7 +581,9 @@ func _enter_world(mode: int) -> void:
 	_free_game()
 	_page_host.visible = false
 	_nav.visible = false
+	var instantiate_start := Time.get_ticks_usec()
 	game = packed.instantiate()
+	_last_instantiate_ms = float(Time.get_ticks_usec() - instantiate_start) / 1000.0
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_game_host.add_child(game)
 	if is_instance_valid(cover):
@@ -591,7 +594,7 @@ func _enter_world(mode: int) -> void:
 	paused = false
 	get_tree().paused = false
 	_entering = false
-	print("HUI_UI world_entered id=", _world_id, " act=", WorldState.get_act())
+	print("HUI_UI world_entered id=", _world_id, " act=", WorldState.get_act(), " instantiate_ms=", "%0.1f" % _last_instantiate_ms)
 
 func _cover_overlay(entry: Dictionary) -> Control:
 	var cover := Panel.new()
