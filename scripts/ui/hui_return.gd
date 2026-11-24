@@ -44,6 +44,10 @@ func _ready() -> void:
 		add_child(node)
 	_layout()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_layout()
+
 func is_open() -> bool:
 	return visible
 
@@ -81,21 +85,26 @@ func _on_journal() -> void:
 	dismiss()
 
 func _layout() -> void:
+	# 隐形页面不参与布局，必须自己铺满，否则 size 为 0 什么也画不出来
 	var view := get_viewport_rect().size
-	_title.position = Vector2(0, view.y * 0.30)
-	_title.size = Vector2(view.x, 72)
-	_body.position = Vector2(0, view.y * 0.30 + 92.0)
-	_body.size = Vector2(view.x, 72)
-	_closing.position = Vector2(0, view.y * 0.30 + 176.0)
+	position = Vector2.ZERO
+	size = view
+	if is_instance_valid(_art):
+		_art.position = Vector2.ZERO
+		_art.size = view
+	# 水纹在上、文字在下，互不遮挡
+	_title.position = Vector2(0, view.y * 0.54)
+	_title.size = Vector2(view.x, 74)
+	_body.position = Vector2(0, view.y * 0.54 + 86.0)
+	_body.size = Vector2(view.x, 76)
+	_closing.position = Vector2(0, view.y * 0.54 + 168.0)
 	_closing.size = Vector2(view.x, 28)
 	var action_width := 320.0
-	_action.position = Vector2(view.x * 0.5 - action_width * 0.5, view.y * 0.66)
+	_action.position = Vector2(view.x * 0.5 - action_width * 0.5, view.y * 0.54 + 226.0)
 	_action.size = Vector2(action_width, UITheme.space("touch", 48))
 	_action.pivot_offset = _action.size * 0.5
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED and visible:
-		_layout()
+
 
 ## Rings gather inward as `gather` goes 0 → 1, ending on the droplet.
 class RitualArt extends Control:
@@ -105,8 +114,8 @@ class RitualArt extends Control:
 			queue_redraw()
 
 	func _draw() -> void:
-		var center := size * 0.5
-		var radius := minf(size.x, size.y) * 0.40
+		var center := size * Vector2(0.5, 0.30)
+		var radius := minf(size.x, size.y) * 0.30
 		var moss: Color = UITheme.color("moss")
 		var deep: Color = Color("#31544F")
 		var gold: Color = Color("#C9A96A")
