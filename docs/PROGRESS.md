@@ -140,3 +140,14 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - 11 张实拍：4 尺寸 + 2x 细节裁切 + 有存档态 + 5 帧开门 + V1/V2 对比，位于 docs/screenshots/home-door-v2/。
 - 素材目录新增 2 项（分层森林 HUI-SHARED-ENV-0001、仅环 HUI-SHARED-UI-0004），均 review + PROCEDURAL，校验通过。
 - 未完成：Android 真机未验收；字体未接入；树冠仍为程序团簇，待插画师重绘。
+## M7 主页 V3：环内森林笔触研究（预览，未接入）
+
+2026-11-24 在 codex/home-door-v3 交付 V3 视觉预览。本轮首要结论：**本环境没有图像生成能力**（无图像生成工具、无本地推理栈、无图像 API Key），因此没有产出 AI 原创美术；交付物是程序化笔触研究，已在素材说明与目录中明确标注 not-ai-generated / not-final-art。
+
+内容：树冠与灌木由 V2 的椭圆团簇改为笔触构建（水彩底色 + 弯曲枝干 + 三遍笔触 420–1900 笔/丛 + 飞散叶尖），草改双层两相位，远/雾/前/环四层字节复用 V2（构图与墨环不变）。预览通过运行时替换贴图实现，场景文件与 V2 素材均未改动。
+
+验证结果
+- 预览：720x1280 竖屏、1280x720 横屏、2x 环内细节、V2/V3 并排对比，另含 7 层独立预览与总览接触表，位于 docs/screenshots/home-door-v3/ 与 asset_studio/生成/HUI-SHARED-ENV-0001-v3/。
+- 素材目录新增 HUI-SHARED-ENV-0002（review，PROCEDURAL），校验通过。
+- 字体复核：docs/FONT_LICENSE_REVIEW_2026-11-24.md，维持 Noto Serif SC + OFL 1.1 结论，补充 1.002 版本分界与子集改名要求；仍未下载、未接入。
+- 未完成：正式美术需真人插画师或图像模型按分层规格执行；Android 真机未测；V3 未接入任何场景（按"先交付预览"要求）。
