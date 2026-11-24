@@ -1,0 +1,485 @@
+extends Control
+
+## AppShell — the single persistent shell. NavRail + PageHost + SheetHost + Toast
+## + HuiTransition + perf overlay. Pages are instantiated once and only toggled;
+## navigation never calls change_scene.
+
+const Pages := preload("res://scripts/ui/ui_pages.gd")
+const UI_SHEET := preload("res://scripts/ui/ui_sheet.gd")
+const UI_NAV := preload("res://scripts/ui/ui_nav_rail.gd")
+const HUI_TRANSITION := preload("res://scripts/ui/hui_transition.gd")
+const PERF_OVERLAY := preload("res://scripts/ui/ui_perf_overlay.gd")
+
+var words: Dictionary = {}
+var pages: Dictionary = {}
+var current := "world"
+
+var _nav: Control
+var _page_host: Control
+var _game_host: Node
+var _sheet: Control
+var _toast: Label
+var _transition: Control
+var _perf: Control
+var _nav_tween: Tween
+
+var game: Node = null
+var paused := false
+var _world_id := "fox"
+var _toast_tween: Tween
+var _play_seconds := 0.0
+var _focused := true
+var _entering := false
+
+func _ready() -> void:
+	words = HomeData.text()
+	UIRouter.attach()
+	_build_chrome()
+	_build_pages()
+	UIRouter.nav_changed.connect(_on_nav_changed)
+	UIRouter.overlay_changed.connect(_on_overlay_changed)
+	UIRouter.quit_requested.connect(_on_quit_requested)
+	_show_page("world", "")
+
+# ---------------------------------------------------------------- chrome
+
+func _build_chrome() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = UITheme.color("paper")
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+
+	_page_host = Control.new()
+	_page_host.name = "PageHost"
+	_page_host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_page_host.offset_left = UITheme.space("rail", 96)
+	_page_host.offset_right = -UITheme.space("page", 28)
+	add_child(_page_host)
+
+	_game_host = Node.new()
+	_game_host.name = "GameHost"
+	_game_host.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_game_host)
+
+	_nav = UI_NAV.new()
+	_nav.name = "NavRail"
+	_nav.position = Vector2.ZERO
+	_nav.size = Vector2(UITheme.space("rail", 96), get_viewport_rect().size.y)
+	add_child(_nav)
+	_nav.navigate.connect(_on_nav_tapped)
+	_nav.setup([
+		{"page": "world", "title": "世界", "icon": "world"},
+		{"page": "create", "title": "创作", "icon": "create"},
+		{"page": "codex", "title": "图鉴", "icon": "codex"},
+		{"page": "journal", "title": "手记", "icon": "journal"},
+		{"page": "profile", "title": "我的", "icon": "me"},
+	])
+
+	_sheet = UI_SHEET.new()
+	_sheet.name = "SheetHost"
+	_sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_sheet)
+	_sheet.closed.connect(_on_sheet_closed)
+
+	_transition = HUI_TRANSITION.new()
+	_transition.name = "HuiTransition"
+	add_child(_transition)
+
+	_toast = UIKit.label("", UITheme.size("body", 16), true)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_toast.offset_top = -118
+	_toast.offset_bottom = -74
+	_toast.modulate = Color(1, 1, 1, 0.0)
+	add_child(_toast)
+
+	_perf = PERF_OVERLAY.new()
+	_perf.name = "PerfOverlay"
+	add_child(_perf)
+
+	get_viewport().size_changed.connect(_on_resize)
+
+func _build_pages() -> void:
+	var specs := [
+		["world", Pages.WorldPage.new()],
+		["create", Pages.CreatePage.new()],
+		["codex", Pages.CodexPage.new()],
+		["journal", Pages.JournalPage.new()],
+		["profile", Pages.ProfilePage.new()],
+	]
+	for spec in specs:
+		var page: Control = spec[1]
+		page.set_anchors_preset(Control.PRESET_FULL_RECT)
+		page.visible = false
+		page.process_mode = Node.PROCESS_MODE_DISABLED
+		_page_host.add_child(page)
+		pages[String(spec[0])] = page
+	_wire_page_signals()
+
+func _wire_page_signals() -> void:
+	var world: Control = pages.get("world")
+	if world != null:
+		world.open_world.connect(_open_world_detail)
+		world.continue_journey.connect(_continue_journey)
+	var create: Control = pages.get("create")
+	if create != null:
+		create.soon_requested.connect(func() -> void: _open_coming_soon("ai_create"))
+	var codex: Control = pages.get("codex")
+	if codex != null:
+		codex.open_fact.connect(_open_fact)
+	var profile: Control = pages.get("profile")
+	if profile != null:
+		profile.open_settings.connect(func() -> void: UIRouter.open_overlay("settings"))
+		profile.open_about.connect(func() -> void: UIRouter.open_overlay("about"))
+
+# ---------------------------------------------------------------- navigation
+
+func _on_nav_tapped(page: String) -> void:
+	UIRouter.go(page)
+
+func _on_nav_changed(page: String, previous: String) -> void:
+	_show_page(page, previous)
+
+func _show_page(page: String, previous: String) -> void:
+	current = page
+	if is_instance_valid(_nav):
+		_nav.select(page)
+	var target: Control = pages.get(page)
+	if not is_instance_valid(target):
+		return
+	if _nav_tween != null and _nav_tween.is_valid():
+		_nav_tween.kill()
+	for key in pages:
+		var node: Control = pages[key]
+		if not is_instance_valid(node) or node == target:
+			continue
+		node.visible = false
+		node.process_mode = Node.PROCESS_MODE_DISABLED
+		node.set_process(false)
+		node.set_process_input(false)
+	target.visible = true
+	target.process_mode = Node.PROCESS_MODE_INHERIT
+	target.set_process(true)
+	target.set_process_input(true)
+	if previous.is_empty() or _reduced_motion():
+		target.modulate = Color(1, 1, 1, 1)
+		target.position = Vector2.ZERO
+		return
+	target.modulate = Color(1, 1, 1, 0.0)
+	target.position = Vector2(UITheme.motion("nav_shift", 12), 0)
+	_nav_tween = UITheme.ease_in_out(create_tween().set_parallel(true))
+	_nav_tween.tween_property(target, "modulate:a", 1.0, UITheme.seconds("nav_ms", 0.22))
+	_nav_tween.tween_property(target, "position", Vector2.ZERO, UITheme.seconds("nav_ms", 0.22))
+
+func _reduced_motion() -> bool:
+	return UITheme.motion("nav_ms", 220) <= 1.0
+
+func _on_resize() -> void:
+	if is_instance_valid(_nav):
+		_nav.size = Vector2(UITheme.space("rail", 96), get_viewport_rect().size.y)
+
+# ---------------------------------------------------------------- overlays
+
+func _on_overlay_changed(route: String, opened: bool) -> void:
+	if opened:
+		match route:
+			"settings":
+				_open_settings()
+			"about":
+				_open_about()
+			"pause":
+				_open_pause()
+			"world_detail":
+				_open_world_detail(_world_id)
+			_:
+				pass
+
+func _on_sheet_closed(_route: String) -> void:
+	UIRouter.overlay = ""
+	if UIRouter.overlay_history.is_empty():
+		UIRouter.overlay_history.clear()
+
+func toast(message: String) -> void:
+	if not is_instance_valid(_toast):
+		return
+	_toast.text = message
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+	_toast.modulate = Color(1, 1, 1, 1.0)
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(1.8)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.35)
+
+func _open_fact(fact_id: String) -> void:
+	var facts: Array = FactsData.load_all().get("facts", [])
+	for fact in facts:
+		if String((fact as Dictionary).get("id", "")) != fact_id:
+			continue
+		var body := VBoxContainer.new()
+		body.add_theme_constant_override("separation", 10)
+		var known: bool = ProfileService.collected(fact_id)
+		body.add_child(UIKit.label(String(fact.get("title", "")), UITheme.size("world_title", 28), true))
+		if known:
+			body.add_child(UIKit.wrap_label(String(fact.get("text", "")), UITheme.size("body", 16)))
+			body.add_child(UIKit.rule())
+			body.add_child(UIKit.label("来源：" + String(fact.get("source_title", "待核对")), UITheme.size("caption", 13), false, true))
+		else:
+			body.add_child(UIKit.wrap_label("线索：" + String(fact.get("hint", "")), UITheme.size("body", 16)))
+		_sheet.open("knowledge_card", func() -> Control: return body)
+		return
+	toast("还没有这张卡片")
+
+func _open_coming_soon(feature_id: String) -> void:
+	var note := UIRouter.feature_note(feature_id)
+	var title := String(UIRouter.feature(feature_id).get("title", "敬请期待"))
+	_sheet.open("soon:" + feature_id, func() -> Control: return UIKit.coming_soon(title, note))
+
+func _open_world_detail(world_id: String) -> void:
+	_world_id = world_id
+	var entry := _world_entry(world_id)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	var cover := Panel.new()
+	cover.custom_minimum_size = Vector2(0, 160)
+	cover.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.world_color(world_id), "md"))
+	body.add_child(cover)
+	body.add_child(UIKit.label(String(entry.get("name", "世界")), UITheme.size("world_title", 28), true))
+	body.add_child(UIKit.label(String(entry.get("subtitle", "另一种生命，另一种视角。")), UITheme.size("body", 16), false, true))
+	var status := String(entry.get("status", "soon"))
+	var facts: Array = FactsData.load_all().get("facts", [])
+	var found := 0
+	for fact in facts:
+		if ProfileService.collected(String(fact.get("id", ""))):
+			found += 1
+	body.add_child(UIKit.label("知识 %d / %d · 预计 %s" % [found, facts.size(), String(entry.get("duration", "20 分钟"))],
+		UITheme.size("caption", 13), false, true))
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	if status == "playable":
+		actions.add_child(UIKit.button("开始这段生命", UIKit.Variant.PRIMARY, _start_new_journey))
+	else:
+		var disabled := UIKit.button("准备中", UIKit.Variant.SECONDARY)
+		disabled.disabled = true
+		actions.add_child(disabled)
+	body.add_child(actions)
+	_sheet.open("world_detail", func() -> Control: return body, UI_SHEET.Kind.DRAWER)
+
+func _world_entry(world_id: String) -> Dictionary:
+	for entry in HomeData.worlds():
+		if entry is Dictionary and String(entry.get("id", "")) == world_id:
+			return entry
+	var worlds: Array = HomeData.worlds()
+	return worlds[0] if not worlds.is_empty() and worlds[0] is Dictionary else {}
+
+func _open_settings() -> void:
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 14)
+	body.add_child(UIKit.label("设置", UITheme.size("world_title", 28), true))
+	body.add_child(UIKit.label("音量", UITheme.size("section", 20), true))
+	var volume: Variant = (ProfileService.data.get("settings", {}) as Dictionary).get("master_volume", 0.8)
+	var value := UIKit.label("%d%%" % int(float(volume) * 100.0), UITheme.size("body", 16), false)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.add_child(UIKit.button("−", UIKit.Variant.SECONDARY, func() -> void: _nudge_volume(-0.1, value)))
+	row.add_child(value)
+	row.add_child(UIKit.button("＋", UIKit.Variant.SECONDARY, func() -> void: _nudge_volume(0.1, value)))
+	body.add_child(row)
+	body.add_child(UIKit.button("清除全部数据", UIKit.Variant.SECONDARY, _confirm_clear_all))
+	_sheet.open("settings", func() -> Control: return body)
+
+func _nudge_volume(delta: float, label: Label) -> void:
+	var current_volume: float = float(ProfileService.data.get("settings", {}).get("master_volume", 0.8))
+	var next_volume: float = clampf(snappedf(current_volume + delta, 0.1), 0.0, 1.0)
+	ProfileService.set_volume(next_volume)
+	if is_instance_valid(label):
+		label.text = "%d%%" % int(next_volume * 100.0)
+
+func _open_about() -> void:
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	body.add_child(UIKit.label("关于洄", UITheme.size("world_title", 28), true))
+	body.add_child(UIKit.label("歪比巴卜队 · v0.9", UITheme.size("body", 16), false, true))
+	body.add_child(UIKit.rule())
+	body.add_child(UIKit.wrap_label("知识内容来自公开科普资料，来源在每张卡片内标注。尚未核对的条目在调试包中显示「待核对」。",
+		UITheme.size("caption", 13)))
+	var version := UIKit.button("版本 0.9.0", UIKit.Variant.TEXT, func() -> void: _on_version_tapped())
+	body.add_child(version)
+	_sheet.open("about", func() -> Control: return body)
+
+var _version_taps := 0
+func _on_version_tapped() -> void:
+	_version_taps += 1
+	if _version_taps >= int(UITheme.motion("overlay_tap_count", 5)):
+		_version_taps = 0
+		_perf.toggle()
+		toast("性能浮层已" + ("开启" if _perf.visible else "关闭"))
+
+# ---------------------------------------------------------------- journey
+
+func _open_world(world_id: String) -> void:
+	_world_id = world_id
+	var entry := _world_entry(world_id)
+	if String(entry.get("status", "soon")) != "playable":
+		toast("这个世界还在准备中")
+		return
+	UIRouter.open_overlay("world_detail")
+
+func _start_new_journey() -> void:
+	if _entering:
+		return
+	_entering = true
+	_sheet.close()
+	if SaveService.peek_save().status != "missing":
+		SaveService.clear_save()
+	if not SaveService.new_game():
+		toast("存档无法写入")
+		_entering = false
+		return
+	ProfileService.journey_started()
+	_enter_world(HUI_TRANSITION.Mode.ENTER)
+
+func _continue_journey() -> void:
+	if _entering:
+		return
+	_entering = true
+	_sheet.close()
+	if not SaveService.load_game():
+		toast("存档无法读取")
+		_entering = false
+		return
+	ProfileService.merge_legacy_facts(WorldState.get_discovered_facts())
+	_enter_world(HUI_TRANSITION.Mode.RESUME)
+
+func _enter_world(mode: int) -> void:
+	# loading hides inside the transition: request threaded load, poll on a timer,
+	# switch only when the animation finished AND the scene is ready.
+	var entry := _world_entry(_world_id)
+	var scene_path := String(entry.get("entry_scene", "res://scenes/main.tscn"))
+	if not ResourceLoader.exists(scene_path):
+		scene_path = "res://scenes/main.tscn"
+	var err: int = ResourceLoader.load_threaded_request(scene_path)
+	if err != OK:
+		toast("世界载入失败")
+		_entering = false
+		return
+	_transition.play(mode)
+	var deadline := 0.0
+	while true:
+		var status := ResourceLoader.load_threaded_get_status(scene_path)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			break
+		if status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			toast("世界载入失败")
+			_entering = false
+			return
+		await get_tree().process_frame
+		deadline += 0.016
+		if deadline > 3.0:
+			toast("世界载入超时")
+			_entering = false
+			return
+	var packed: PackedScene = ResourceLoader.load_threaded_get(scene_path)
+	_free_game()
+	_page_host.visible = false
+	_nav.visible = false
+	game = packed.instantiate()
+	game.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_game_host.add_child(game)
+	paused = false
+	get_tree().paused = false
+	_entering = false
+	print("HUI_UI world_entered id=", _world_id, " act=", WorldState.get_act())
+
+func _free_game() -> void:
+	if not is_instance_valid(game):
+		game = null
+		return
+	_game_host.remove_child(game)
+	game.queue_free()
+	game = null
+
+func _exit_world(mode: int) -> void:
+	get_tree().paused = false
+	paused = false
+	_transition.play(mode)
+	_free_game()
+	_page_host.visible = true
+	_nav.visible = true
+	UIRouter.reset_to_world()
+	_show_page("world", "")
+
+
+func pause_game() -> void:
+	if not is_instance_valid(game) or paused:
+		return
+	paused = true
+	get_tree().paused = true
+	UIRouter.open_overlay("pause")
+
+func _open_pause() -> void:
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	body.add_child(UIKit.label("暂停", UITheme.size("world_title", 28), true))
+	body.add_child(UIKit.button("继续", UIKit.Variant.PRIMARY, _resume))
+	body.add_child(UIKit.button("回到主页（自动存档）", UIKit.Variant.SECONDARY, _return_home))
+	body.add_child(UIKit.button("重新开始", UIKit.Variant.SECONDARY, _confirm_restart))
+	_sheet.open("pause", func() -> Control: return body)
+
+func _resume() -> void:
+	_sheet.close()
+	paused = false
+	get_tree().paused = false
+
+func _return_home() -> void:
+	_sheet.close()
+	SaveService.save_game()
+	get_tree().paused = false
+	_exit_world(HUI_TRANSITION.Mode.EXIT)
+
+func _confirm_restart() -> void:
+	_sheet.open("confirm_restart", func() -> Control: return _confirm_body(
+		"重新开始这段生命？", "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", "重新开始", _do_restart))
+
+func _confirm_clear_all() -> void:
+	_sheet.open("confirm_clear", func() -> Control: return _confirm_body(
+		"清除全部数据？", "知识卡片、手记、旅程记录都会被删除，且无法恢复。", "清除", _do_clear_all))
+
+func _confirm_body(title: String, text: String, action_text: String, action: Callable) -> Control:
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	body.add_child(UIKit.label(title, UITheme.size("world_title", 28), true))
+	body.add_child(UIKit.wrap_label(text, UITheme.size("body", 16)))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.add_child(UIKit.button("取消", UIKit.Variant.SECONDARY, func() -> void: _sheet.close()))
+	row.add_child(UIKit.button(action_text, UIKit.Variant.PRIMARY, action))
+	body.add_child(row)
+	return body
+
+func _do_restart() -> void:
+	_sheet.close()
+	SaveService.clear_save()
+	SaveService.new_game()
+	ProfileService.journey_started()
+	_free_game()
+	_enter_world(HUI_TRANSITION.Mode.ENTER)
+
+func _do_clear_all() -> void:
+	var result: Dictionary = ProfileService.clear_all(SaveService.save_path)
+	_sheet.close()
+	toast("已清除全部数据" if String(result.get("status", "")) == "ok" else "清除未完成")
+	pages["profile"].build()
+	_show_page("profile", current)
+
+func _on_quit_requested() -> void:
+	toast("再按一次返回键退出")
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			if is_instance_valid(_perf):
+				_perf.flush()
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			if is_instance_valid(_perf):
+				_perf.flush()

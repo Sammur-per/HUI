@@ -37,3 +37,14 @@
 2026-11-24 PR #10 审核修复：旅程损坏与不存在分开显示；备份可恢复时优先恢复且保留坏主档。未来版本先于当前 schema 校验进入只读保护，所有写入及清除入口统一检查。清除全部数据保留旅程隔离副本和备份代际。正式 Android 部署参数 -Release 强制运行知识门禁。横屏键经 Godot 4.7.2 运行时核对已正确，保留键名并新增测试。
 
 2026-11-24 PR #10 清除事务：清除全部数据改为两层暂存式事务。StorageTx 先重命名再提交，任一暂存失败整体回滚，提交后按既有约定保留旅程隔离副本与备份代际。事务以 .hui_clear_pending 标记区分「提交前中断需恢复」与「提交后残留可丢弃」。更高版本的主档、备份或临时档存在时拒绝清除。clear_all 返回结果字典，主页按状态给出准确提示；清除后默认档案重建失败不视为数据丢失。新增 check.ps1 第 k 项与 tools/verify_clear.gd，失败注入使用真实操作系统占用而非 mock。
+## 2026-11-24 界面 U1：新外壳架构与实施决定
+
+- **工作树隔离**：共享工作树（codex/ui-landscape-wen-hui）内有他人未提交改动（tuning/ui_text/app_shell、landscape_art.gd、wen_hui.gd、参考图），为避免互相覆盖，U1 起在独立 git worktree（C:\Users\Lenovo\Documents\HUI-ui-shell）上以分支 dsh/ui-shell 工作，提交仍进同一仓库。
+- **主场景切换策略**：新外壳先作为 scenes/ui_shell.tscn 并行存在；tools/verify_m6.gd 仍针对旧 app_shell 内部实现断言，在把它移植到新外壳之前，scenes/app.tscn 保持旧壳，保证 main 随时可运行、check.ps1 11/11 不倒退。移植完成后一次性切换主场景（U1 收尾）。
+- **页面实现方式**：五页均为脚本构建的 UIPage 子类（无独立 .tscn），减少场景文件与差异；页面预实例化后只切 visible/process。
+- **主题来源**：data/ui_theme.json → scripts/core/ui_theme.gd 运行时构建 Theme 与令牌访问器（不生成 .tres，避免资源反复重存）。禁止任何控件落回 Godot 默认灰。
+- **组件形态**：通用件用 UIKit 静态工厂（button/card/chip/progress/empty/coming_soon），弹层与导航栏独立成类（ui_sheet.gd、ui_nav_rail.gd）。
+- **洄纹实现**：HuiTransition 用矢量绘制（不规则环 + 中心水滴），只动 position/scale/rotation/modulate，不引入着色器与位图；后续可整层替换为预绘贴图而不改调用方。
+- **图标**：导航用自绘矢量线性图标（统一 1.6px 线宽、圆头），不混用 Emoji 与默认图标；assets/ui/icons 正式素材入库后按同尺寸替换。
+- **字体**：本轮仍用内置回退字体；思源宋体/黑体未经确认不接入（授权复核见 docs/FONT_LICENSE_REVIEW_2026-11-24.md）。
+- **性能浮层**：关于页连点版本号 5 次开启，采样写入 user://ui_perf.log，切后台/关闭时 flush。

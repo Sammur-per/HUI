@@ -12,6 +12,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 WorldState="*res://scripts/core/world_state.gd"
 SaveService="*res://scripts/core/save_service.gd"
 ProfileService="*res://scripts/core/profile_service.gd"
+UIRouter="*res://scripts/ui/ui_router.gd"
 
 [display]
 

@@ -82,3 +82,22 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - verify_m6.gd 图形模式 136 项断言 PASS；M6 无头与 M2–M5 既有检查全部 PASS，无回归。
 - 图形模式实际截图 pr10-clear-before/settings/confirm/confirm-final/after 经检查；清除后主页回到「开始」，知识卡片 0/4，提示「已清除全部本地数据。」。
 - 未完成：Android 真机未验收；主页与卡片页各 2 分钟采样未执行；.clearing 提交阶段删除失败的磁盘满场景只能由 StorageTx 单元断言覆盖，未在真机构造。
+## 2026-11-24 界面 U1：外壳、路由、过渡、设计系统、五页骨架
+
+分支 dsh/ui-shell（独立 worktree，未动共享工作树里他人的未提交改动）。
+
+已交付
+- data/ui_theme.json（颜色/字号/圆角/间距/动效令牌，含新增的浅纸、辅助墨、矿物紫、选中背景）
+- data/ui_features.json（入口注册表：ready/preview/soon + 占位文案）
+- scripts/core/ui_theme.gd（令牌访问 + Theme 构建 + 结构校验）
+- scripts/ui/ui_router.gd（Autoload：路由栈、返回键、弹层栈、last-wins 导航；仅在新外壳 attach 后接管返回键，避免干扰旧壳）
+- scripts/ui/ui_shell.gd（AppShell：NavRail + PageHost + SheetHost + Toast + HuiTransition + 性能浮层；五页预实例化）
+- scripts/ui/ui_pages.gd（世界/创作/图鉴/手记/我的 五页骨架，各自视觉中心）
+- scripts/ui/ui_kit.gd、ui_nav_rail.gd（矢量图标 + 滑动选中指示器）、ui_sheet.gd（底部半页 / 右侧抽屉）、ui_page.gd（页面基类，滚动位置保留、列表交错淡入）、hui_transition.gd（ENTER/RESUME/EXIT/RETURN）、ui_perf_overlay.gd
+- scenes/ui_shell.tscn（新外壳入口，暂与 scenes/app.tscn 并行）
+- docs/ui-design.md（页面地图、导航规则、令牌、组件、过渡规范、新增页面步骤、洄归仪式）
+
+验证
+- tools/check.ps1 11/11 PASS（旧壳仍在主场景，未回退任何既有测试）
+- 新外壳 headless 无脚本错误；1280x720 实拍 docs/screenshots/ui/u1-world-1280x720.png
+- 未接入主场景：待把 tools/verify_m6.gd 移植到新外壳后一次性切换，避免测试倒退。

@@ -1,0 +1,66 @@
+{
+  "colors": {
+    "paper": "#F3E9D2",
+    "paper_light": "#FAF5E9",
+    "paper_deep": "#EADFC4",
+    "selected": "#D5D9BC",
+    "ink": "#3B4A3F",
+    "ink_soft": "#697266",
+    "moss": "#8A9B6E",
+    "water": "#5E9A97",
+    "vermilion": "#D9823B",
+    "mineral": "#A99BBE",
+    "line": "#C9BFA6",
+    "dim": "#9A9078"
+  },
+  "fonts": {
+    "title": "",
+    "body": "",
+    "fallback_note": "内置字体回退，思源宋体/黑体未接入（见 DECISIONS）"
+  },
+  "sizes": {
+    "page_title": 34,
+    "world_title": 28,
+    "section": 20,
+    "body": 16,
+    "caption": 13,
+    "min": 12,
+    "nav": 14
+  },
+  "radii": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "pill": 28
+  },
+  "spacing": {
+    "unit": 8,
+    "gap": 16,
+    "page": 28,
+    "rail": 96,
+    "touch": 48
+  },
+  "motion": {
+    "nav_ms": 220,
+    "nav_shift": 12,
+    "sheet_ms": 280,
+    "sheet_height_ratio": 0.62,
+    "press_ms": 80,
+    "press_scale": 0.97,
+    "stagger_ms": 30,
+    "stagger_max": 6,
+    "enter_cover_ms": 320,
+    "enter_ripple_ms": 450,
+    "return_ripple_ms": 2100,
+    "return_hold_ms": 900,
+    "ease": "cubic_out"
+  },
+  "worlds": {
+    "fox": "#8A9B6E",
+    "permanganate": "#A99BBE"
+  },
+  "perf": {
+    "target_frame_ms": 16.7,
+    "overlay_tap_count": 5
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    { "id": "nav_world", "title": "世界", "status": "ready", "route": "world", "note": "" },
+    { "id": "nav_create", "title": "创作", "status": "preview", "route": "create", "note": "说一句愿望，让万物成为你。" },
+    { "id": "nav_codex", "title": "图鉴", "status": "ready", "route": "codex", "note": "" },
+    { "id": "nav_journal", "title": "手记", "status": "ready", "route": "journal", "note": "" },
+    { "id": "nav_profile", "title": "我的", "status": "ready", "route": "profile", "note": "" },
+    { "id": "world_detail", "title": "世界详情", "status": "ready", "route": "sheet:world_detail", "note": "" },
+    { "id": "knowledge_card", "title": "知识卡片", "status": "ready", "route": "sheet:knowledge_card", "note": "" },
+    { "id": "settings", "title": "设置", "status": "ready", "route": "sheet:settings", "note": "" },
+    { "id": "about", "title": "关于", "status": "ready", "route": "sheet:about", "note": "" },
+    { "id": "pause", "title": "暂停", "status": "ready", "route": "sheet:pause", "note": "" },
+    { "id": "ai_create", "title": "AI 创作", "status": "soon", "route": "soon:ai_create", "note": "写下愿望，让它真的长成一个世界。开放后，你许愿的那棵树会有自己的四季。" },
+    { "id": "journal_writing", "title": "手记书写", "status": "soon", "route": "soon:journal_writing", "note": "每走完一段生命，洄归手记会自动写好，无需你动笔。" }
+  ]
+}

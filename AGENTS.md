@@ -82,3 +82,11 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 工具入口为 tools/hui-agent.ps1，支持 Check、Run、Verify、Capture。Capture 输出 build/agent-smoke.png，必须用图像工具检查实际画面。
 独立验收场景为 scenes/agent_smoke.tscn。修改场景时同时检查节点、owner、资源路径、碰撞层和信号连接，保存后回读并由引擎导入。
 功能开发必须使用独立分支。推送和 PR 按用户任务授权执行，main 合并须用户明确确认。模型凭据仅在 DSH 官方本机设置中填写。
+
+## 界面工作流约定（2026-11-24 起）
+
+1. 界面大改在功能分支上做（当前 dsh/ui-shell），装到真机验收，确认后再合并；合并前在合并点打标签 ui-before-<任务名>。
+2. 小改可直接提交 main：data/ui_theme.json、tuning.json、ui_text.json 里的数值与文案，以及不改变结构的布局微调；前提是 check.ps1 全部 PASS 且已在真机看过。
+3. 提交信息格式：类型: 一句话，类型取自 feat / fix / docs / test / build / tweak。
+4. 以下文件只由界面负责人（通过本代理）修改：scenes/ui、scripts/ui、data/ui_theme.json、data/ui_text.json、data/ui_features.json。队友只改各自世界目录 data/worlds/<world_id>/。
+5. main 必须始终能运行；界面改动不得让 check.ps1 从 11/11 退步。
