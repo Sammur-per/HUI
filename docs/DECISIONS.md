@@ -56,3 +56,11 @@
 - 	ools/check.ps1 增加第 l) 步，汇总由 11 项变为 12 项；main 仍要求全绿。
 - 修复：路由驱动的"程序化关闭弹层"原先只清了 overlay 状态、没关面板，导致返回键关不掉弹层；现由外壳监听 overlay_changed 反向关闭 sheet（测试中发现并修复）。
 - 事故记录：U1 首次创建 app_legacy.tscn 时误从共享工作树拷贝了他人修改过的 app.tscn（缺 PageHost/GameHost/Overlay 三节点），M6 测试随即报 "Node not found: Overlay"。已改从 git show codex/m6-home:scenes/app.tscn 恢复原始场景。
+## 2026-11-24 U2（进行中）：世界目录数据化
+
+- 世界从 `data/worlds.json`（单文件）迁移到 `data/worlds/<world_id>/meta.json`（每世界一目录）。已迁移幼狐 `data/worlds/fox/meta.json`、新增占位 `data/worlds/permanganate/meta.json`（preparing）。
+- **id 取舍**：幼狐旧 id 是 `autumn_forest`（facts.json、旧存档、旧 profile 都用它），而目录名按约定用 `fox`。为解决冲突，meta.json 增加可选字段 `legacy_ids: ["autumn_forest"]`，由 `WorldCatalog.canonical_id()` 归一；facts 的 world_id 暂不改，避免破坏已收集卡片。
+- `scripts/core/world_catalog.gd`：扫描 data/worlds、校验 meta、playable→preparing→soon 排序、旧 id 归一、主题色读取。
+- `data/worlds.json` **保留不动**：旧外壳（app_legacy + verify_m6 的 136 条断言）仍依赖它；等新壳补齐游戏内界面、旧壳退役时再删。
+- 校验入闸：新增 `tools/verify_worlds.gd`（19 条断言），check.ps1 第 m) 步 → **13/13**。
+- 夹具世界写在 `user://world-fixture/`，不进 data/worlds/，不污染仓库。

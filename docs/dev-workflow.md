@@ -135,3 +135,14 @@ check.ps1 现为 11 项，全部通过显示 11/11。第 k 项运行 tools/verif
 判定约定：清除成功后旅程主档、.bak、.tmp 消失，旧备份改名为 save.json.bak.preserved.<timestamp> 保留；旅程隔离副本 save.json.corrupt.<timestamp> 保留；个人档案族整体移除并写入默认档案。清除前若任一层存在更高版本，操作被拒绝且不删除任何文件。提交前中断由 user://.hui_clear_pending 标记在下次启动时恢复。
 
 图形证据：build/pr10-clear-before.png、pr10-clear-settings.png、pr10-clear-confirm-final.png、pr10-clear-after.png，仓库内副本位于 docs/screenshots/。
+## 新增一个世界（U2 起）
+
+1. 复制占位目录：`data/worlds/permanganate/` → `data/worlds/<你的世界 id>/`（目录名必须与 meta.json 的 `id` 完全一致）。
+2. 只改这个目录里的 `meta.json`：
+   - 必填：`id`、`name`、`subtitle`、`tag`（动物/物质/物件）、`theme`（#RRGGBB）、`duration_minutes`（1–240）、`status`、`facts_total`、`entry_scene`
+   - `status` 取值：`preparing`（占位，入口场景留空）、`playable`（必须填 `entry_scene` 且文件存在）、`soon`
+   - 可选：`cover`（封面资源路径，空字符串表示用主题色 + 名字首字占位）、`legacy_ids`（旧存档用过的 id）
+3. 场景文件放你自己的目录，`entry_scene` 指向它即可。
+4. **不要改**任何共享文件（`data/ui_text.json`、`data/ui_theme.json`、`data/ui_features.json`、`scripts/ui/*`）。
+5. 跑 `tools/check.ps1`：第 m) 步会校验必填字段、id 与目录名一致、入口场景存在、id 不重复。
+6. 货架自动出现你的世界，无需任何人改代码；从 `preparing` 调到 `playable` 只需改你目录里的一个字段。

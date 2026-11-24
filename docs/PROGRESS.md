@@ -107,3 +107,10 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - 新增 tools/verify_ui.gd（23 断言）与 check.ps1 第 l) 步 → **12/12 PASS**。
 - 修复返回键关不掉弹层的问题（路由与面板状态不同步）。
 - M6 回归仍 136 断言全过（跑在 app_legacy.tscn 上）。
+## 2026-11-24 U2（第一阶段）：世界目录 + 货架数据驱动
+
+- data/worlds/fox/meta.json（幼狐，playable，legacy_ids: autumn_forest）、data/worlds/permanganate/meta.json（占位 preparing）
+- scripts/core/world_catalog.gd：扫描/校验/排序/旧 id 归一/主题色
+- 世界页货架与外壳的世界详情改为读 WorldCatalog（新增世界不改代码）
+- tools/verify_worlds.gd + check.ps1 第 m) 步 → 13/13 PASS
+- 待办（U2 剩余）：世界详情右侧抽屉完整版、封面放大进世界过渡与线程加载串联、文案核对

@@ -1,0 +1,13 @@
+{
+  "id": "fox",
+  "name": "幼狐",
+  "subtitle": "天黑之前，带一点吃的回去。",
+  "tag": "动物",
+  "cover": "",
+  "theme": "#8A9B6E",
+  "duration_minutes": 8,
+  "status": "playable",
+  "entry_scene": "res://scenes/main.tscn",
+  "facts_total": 4,
+  "legacy_ids": ["autumn_forest"]
+}

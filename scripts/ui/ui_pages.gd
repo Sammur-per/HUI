@@ -88,7 +88,7 @@ class WorldPage extends UIPage:
 			return
 		for child in _carousel.get_children():
 			child.queue_free()
-		var worlds: Array = HomeData.worlds()
+		var worlds: Array = WorldCatalog.load_all()
 		var cards: Array = []
 		for entry in worlds:
 			if not (entry is Dictionary):
@@ -115,7 +115,7 @@ class WorldPage extends UIPage:
 		box.add_theme_constant_override("separation", 8)
 		var cover := Panel.new()
 		cover.custom_minimum_size = Vector2(0, 104)
-		cover.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.world_color(world_id), "md"))
+		cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "md"))
 		var glyph := UIKit.label(String(entry.get("name", "?")).substr(0, 1), 40, true)
 		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -127,8 +127,8 @@ class WorldPage extends UIPage:
 		var status := String(entry.get("status", "soon"))
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 8)
-		line.add_child(UIKit.chip(String(entry.get("tag", "动物")), Color(UITheme.color("moss"), 0.18)))
-		var status_text := "可体验" if status == "playable" else ("准备中" if status == "preparing" else "敬请期待")
+		line.add_child(UIKit.chip(String(entry.get("tag", "动物")), Color(WorldCatalog.theme_of(entry), 0.20)))
+		var status_text := WorldCatalog.status_text(status)
 		line.add_child(UIKit.label(status_text, UITheme.size("caption", 13), false, true))
 		box.add_child(line)
 		var margin := MarginContainer.new()

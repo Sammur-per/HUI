@@ -247,7 +247,7 @@ func _open_world_detail(world_id: String) -> void:
 	body.add_theme_constant_override("separation", 12)
 	var cover := Panel.new()
 	cover.custom_minimum_size = Vector2(0, 160)
-	cover.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.world_color(world_id), "md"))
+	cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "md"))
 	body.add_child(cover)
 	body.add_child(UIKit.label(String(entry.get("name", "世界")), UITheme.size("world_title", 28), true))
 	body.add_child(UIKit.label(String(entry.get("subtitle", "另一种生命，另一种视角。")), UITheme.size("body", 16), false, true))
@@ -257,7 +257,7 @@ func _open_world_detail(world_id: String) -> void:
 	for fact in facts:
 		if ProfileService.collected(String(fact.get("id", ""))):
 			found += 1
-	body.add_child(UIKit.label("知识 %d / %d · 预计 %s" % [found, facts.size(), String(entry.get("duration", "20 分钟"))],
+	body.add_child(UIKit.label("知识 %d / %d · 预计 %d 分钟" % [found, int(entry.get("facts_total", facts.size())), int(entry.get("duration_minutes", 10))],
 		UITheme.size("caption", 13), false, true))
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
@@ -271,11 +271,11 @@ func _open_world_detail(world_id: String) -> void:
 	_sheet.open("world_detail", func() -> Control: return body, UI_SHEET.Kind.DRAWER)
 
 func _world_entry(world_id: String) -> Dictionary:
-	for entry in HomeData.worlds():
-		if entry is Dictionary and String(entry.get("id", "")) == world_id:
-			return entry
-	var worlds: Array = HomeData.worlds()
-	return worlds[0] if not worlds.is_empty() and worlds[0] is Dictionary else {}
+	var found: Dictionary = WorldCatalog.world(world_id)
+	if not found.is_empty():
+		return found
+	var playable: Array = WorldCatalog.playable()
+	return playable[0] if not playable.is_empty() else {}
 
 func _open_settings() -> void:
 	var body := VBoxContainer.new()
