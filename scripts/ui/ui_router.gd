@@ -7,6 +7,7 @@ extends Node
 signal nav_changed(page: String, previous: String)
 signal overlay_changed(route: String, opened: bool)
 signal quit_requested
+signal game_back
 
 const NAV_PAGES := ["world", "create", "codex", "journal", "profile"]
 const FEATURES_PATH := "res://data/ui_features.json"
@@ -17,6 +18,7 @@ var overlay: String = ""
 var overlay_history: Array[String] = []
 
 var attached := false
+var game_active := false
 var _features: Dictionary = {}
 var _features_loaded := false
 
@@ -98,6 +100,9 @@ func has_overlay() -> bool:
 
 ## Android back: overlay first, then page history, then world, then confirm quit.
 func handle_back() -> String:
+	if game_active:
+		game_back.emit()
+		return "game"
 	if has_overlay():
 		close_overlay()
 		return "overlay"

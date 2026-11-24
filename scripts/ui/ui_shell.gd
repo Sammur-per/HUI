@@ -9,6 +9,7 @@ const UI_SHEET := preload("res://scripts/ui/ui_sheet.gd")
 const UI_NAV := preload("res://scripts/ui/ui_nav_rail.gd")
 const HUI_TRANSITION := preload("res://scripts/ui/hui_transition.gd")
 const PERF_OVERLAY := preload("res://scripts/ui/ui_perf_overlay.gd")
+const HUI_RETURN := preload("res://scripts/ui/hui_return.gd")
 
 var words: Dictionary = {}
 var pages: Dictionary = {}
@@ -21,6 +22,8 @@ var _sheet: Control
 var _toast: Label
 var _transition: Control
 var _perf: Control
+var _pause_button: Button
+var _ritual: Control
 var _nav_tween: Tween
 
 var game: Node = null
@@ -39,6 +42,7 @@ func _ready() -> void:
 	UIRouter.nav_changed.connect(_on_nav_changed)
 	UIRouter.overlay_changed.connect(_on_overlay_changed)
 	UIRouter.quit_requested.connect(_on_quit_requested)
+	UIRouter.game_back.connect(pause_game)
 	_show_page("world", "")
 
 # ---------------------------------------------------------------- chrome
@@ -97,6 +101,18 @@ func _build_chrome() -> void:
 	_perf = PERF_OVERLAY.new()
 	_perf.name = "PerfOverlay"
 	add_child(_perf)
+
+	# 游戏中左上角暂停键；进入世界才显示（进入/退出由 _enter_world / _exit_world 控制）
+	_pause_button = UIKit.button("暂停", UIKit.Variant.SECONDARY, pause_game)
+	_pause_button.position = Vector2(24, 20)
+	_pause_button.size = Vector2(96, UITheme.space("touch", 48))
+	_pause_button.visible = false
+	add_child(_pause_button)
+
+	_ritual = HUI_RETURN.new()
+	_ritual.name = "ReturnRitual"
+	add_child(_ritual)
+	_ritual.journal_requested.connect(func() -> void: UIRouter.go("journal"))
 
 	get_viewport().size_changed.connect(_on_resize)
 
@@ -433,7 +449,20 @@ func _open_about() -> void:
 		UITheme.size("caption", 13)))
 	var version := UIKit.button("版本 0.9.0", UIKit.Variant.TEXT, func() -> void: _on_version_tapped())
 	body.add_child(version)
+	if OS.is_debug_build():
+		body.add_child(UIKit.button("预览洄归仪式（调试）", UIKit.Variant.SECONDARY, _preview_return))
 	_sheet.open("about", func() -> Control: return body)
+
+## 洄归仪式由真实旅程完成事件调用；此处同时提供调试预览入口。
+func show_return(world_id := "") -> void:
+	if _sheet.is_open():
+		_sheet.close()
+	_ritual.show_ritual(world_id)
+	print("HUI_UI return_ritual world=", world_id, " debug=", OS.is_debug_build())
+
+func _preview_return() -> void:
+	_sheet.close()
+	show_return(_world_id)
 
 var _version_taps := 0
 func _on_version_tapped() -> void:
@@ -523,6 +552,9 @@ func _enter_world(mode: int) -> void:
 	_game_host.add_child(game)
 	if is_instance_valid(cover):
 		cover.queue_free()
+	if is_instance_valid(_pause_button):
+		_pause_button.visible = true
+	UIRouter.game_active = true
 	paused = false
 	get_tree().paused = false
 	_entering = false
@@ -578,6 +610,9 @@ func _free_game() -> void:
 func _exit_world(mode: int) -> void:
 	get_tree().paused = false
 	paused = false
+	UIRouter.game_active = false
+	if is_instance_valid(_pause_button):
+		_pause_button.visible = false
 	_transition.play(mode)
 	_free_game()
 	_page_host.visible = true
@@ -600,6 +635,14 @@ func _open_pause() -> void:
 	body.add_child(UIKit.button("继续", UIKit.Variant.PRIMARY, _resume))
 	body.add_child(UIKit.button("回到主页（自动存档）", UIKit.Variant.SECONDARY, _return_home))
 	body.add_child(UIKit.button("重新开始", UIKit.Variant.SECONDARY, _confirm_restart))
+	var volume_value: Variant = (ProfileService.data.get("settings", {}) as Dictionary).get("master_volume", 0.8)
+	var volume_label := UIKit.label("音量 %d%%" % int(float(volume_value) * 100.0), UITheme.size("caption", 13), false, true)
+	var volume_row := HBoxContainer.new()
+	volume_row.add_theme_constant_override("separation", 10)
+	volume_row.add_child(UIKit.button("音量 −", UIKit.Variant.TEXT, func() -> void: _nudge_volume(-0.1, volume_label)))
+	volume_row.add_child(volume_label)
+	volume_row.add_child(UIKit.button("音量 ＋", UIKit.Variant.TEXT, func() -> void: _nudge_volume(0.1, volume_label)))
+	body.add_child(volume_row)
 	_sheet.open("pause", func() -> Control: return body)
 
 func _resume() -> void:
@@ -617,9 +660,14 @@ func _confirm_restart() -> void:
 	_sheet.open("confirm_restart", func() -> Control: return _confirm_body(
 		"重新开始这段生命？", "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", "重新开始", _do_restart))
 
+## 清除全部数据必须两次确认，且明确提示会删除知识卡片与手记。
 func _confirm_clear_all() -> void:
-	_sheet.open("confirm_clear", func() -> Control: return _confirm_body(
-		"清除全部数据？", "知识卡片、手记、旅程记录都会被删除，且无法恢复。", "清除", _do_clear_all))
+	_sheet.open("confirm_clear_1", func() -> Control: return _confirm_body(
+		"清除全部数据？", "会删除个人档案、知识卡片、手记与旅程记录，且无法恢复。", "继续", _confirm_clear_all_second))
+
+func _confirm_clear_all_second() -> void:
+	_sheet.open("confirm_clear_2", func() -> Control: return _confirm_body(
+		"真的清除？", "这是最后一步确认。清除后，你收集过的一切都不会再回来。", "全部清除", _do_clear_all))
 
 func _confirm_body(title: String, text: String, action_text: String, action: Callable) -> Control:
 	var body := VBoxContainer.new()

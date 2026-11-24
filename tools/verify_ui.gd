@@ -168,9 +168,38 @@ func _run() -> void:
 	_expect(is_instance_valid(shell.game), "进入世界后实例化游戏场景")
 	_expect(not shell._nav.visible and not shell._page_host.visible, "进入世界后隐藏导航与页面")
 	_expect(not shell._entering, "进入流程结束后防重复触发标志复位")
+
+	# 游戏中暂停（U4）
+	_expect(shell._pause_button.visible, "进入世界后显示左上角暂停键")
+	router.handle_back()
+	await _frames(12)
+	_expect(shell._sheet.is_open() and String(router.overlay) == "pause", "游戏内返回键打开暂停半页")
+	shell._resume()
+	await _frames(14)
+	_expect(not shell._sheet.is_open() and not paused, "继续关掉暂停并解除整棵树暂停")
+
 	# leave the world cleanly so the tree can shut down without leaked scene nodes
 	shell._free_game()
+	router.game_active = false
 	await _frames(4)
+
+	# 我的：昵称与头像（U4）
+	router.go("profile")
+	await _frames(8)
+	var profile_page: Control = pages["profile"]
+	profile_page._name_edit.text = "小旅人"
+	profile_page._select_avatar("star")
+	profile_page._save_identity()
+	_expect(String(profile.data.get("nickname", "")) == "小旅人", "昵称保存生效")
+	_expect(String(profile.data.get("avatar_id", "")) == "star", "头像选择保存生效")
+
+	# 洄归仪式壳（U4）
+	shell.show_return("fox")
+	await _frames(10)
+	_expect(shell._ritual.is_open(), "洄归仪式可打开")
+	shell._ritual.dismiss()
+	await _frames(8)
+	_expect(not shell._ritual.is_open(), "洄归仪式可关闭")
 	var before := get_node_count()
 	var order := ["world", "create", "codex", "journal", "profile"]
 	for index in 60:

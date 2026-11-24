@@ -200,7 +200,7 @@ class CodexPage extends UIPage:
 		var facts: Array = FactsData.load_all().get("facts", [])
 		var found := 0
 		for fact in facts:
-			if ProfileService.collected(String(fact.get("id", ""))):
+			if ProfileService.collected(String((fact as Dictionary).get("id", ""))):
 				found += 1
 		var head := HBoxContainer.new()
 		var left := UIKit.label("万物图鉴", UITheme.size("page_title", 34), true)
@@ -208,13 +208,37 @@ class CodexPage extends UIPage:
 		head.add_child(left)
 		head.add_child(UIKit.label("%d / %d" % [found, facts.size()], UITheme.size("section", 20), false, true))
 		content.add_child(head)
-		var grid := GridContainer.new()
-		grid.columns = 3
-		grid.add_theme_constant_override("h_separation", 14)
-		grid.add_theme_constant_override("v_separation", 14)
+
+		# 按世界分组：世界名 + 该世界的收集进度
+		var by_world: Dictionary = {}
 		for fact in facts:
-			grid.add_child(_tile(fact))
-		content.add_child(grid)
+			var world_id: String = WorldCatalog.canonical_id(String((fact as Dictionary).get("world_id", "")))
+			if not by_world.has(world_id):
+				by_world[world_id] = []
+			(by_world[world_id] as Array).append(fact)
+		for world_id in by_world:
+			var meta: Dictionary = WorldCatalog.world(String(world_id))
+			var group: Array = by_world[world_id]
+			var got := 0
+			for fact in group:
+				if ProfileService.collected(String((fact as Dictionary).get("id", ""))):
+					got += 1
+			var header := HBoxContainer.new()
+			header.add_theme_constant_override("separation", 10)
+			var name_label := UIKit.label(String(meta.get("name", "未归属世界")), UITheme.size("section", 20), true)
+			name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			header.add_child(name_label)
+			if not meta.is_empty():
+				header.add_child(UIKit.chip(String(meta.get("tag", "")), Color(WorldCatalog.theme_of(meta), 0.20)))
+			header.add_child(UIKit.label("%d / %d" % [got, group.size()], UITheme.size("caption", 13), false, true))
+			content.add_child(header)
+			var grid := GridContainer.new()
+			grid.columns = 3
+			grid.add_theme_constant_override("h_separation", 14)
+			grid.add_theme_constant_override("v_separation", 14)
+			for fact in group:
+				grid.add_child(_tile(fact))
+			content.add_child(grid)
 
 	func _tile(fact: Dictionary) -> Control:
 		var fact_id := String(fact.get("id", ""))
@@ -235,7 +259,8 @@ class CodexPage extends UIPage:
 		art.add_child(glyph)
 		box.add_child(art)
 		box.add_child(UIKit.label(String(fact.get("title", "")) if known else "未发现", UITheme.size("body", 16), true))
-		box.add_child(UIKit.label(String(fact.get("hint", "")) if not known else String(fact.get("title", "")), UITheme.size("caption", 13), false, true))
+		var sub := String(fact.get("hint", "")) if not known else "第 %d 幕 · 已收集" % int(fact.get("act", 1))
+		box.add_child(UIKit.label(sub, UITheme.size("caption", 13), false, true))
 		var margin := MarginContainer.new()
 		for side in ["left", "right", "top", "bottom"]:
 			margin.add_theme_constant_override("margin_" + side, 12)
@@ -251,7 +276,6 @@ class CodexPage extends UIPage:
 		hit.pressed.connect(func() -> void: open_fact.emit(fact_id))
 		card.add_child(hit)
 		return card
-
 # ------------------------------------------------------------------ 手记
 class JournalPage extends UIPage:
 	signal open_journal(journal_id: String)
@@ -293,27 +317,40 @@ class ProfilePage extends UIPage:
 	signal open_settings
 	signal open_about
 
+	const AVATARS := ["paw", "leaf", "ripple", "acorn", "moon", "star"]
+	const AVATAR_GLYPH := {"paw": "爪", "leaf": "叶", "ripple": "水", "acorn": "果", "moon": "月", "star": "星"}
+
+	var _name_edit: LineEdit
+	var _avatar_row: HBoxContainer
+	var _draft_avatar := "paw"
+
 	func _init() -> void:
 		page_id = "profile"
 		title = "我的"
 
 	func build() -> void:
+		_draft_avatar = String(ProfileService.data.get("avatar_id", "paw"))
 		var card := UIKit.card(UITheme.color("paper_light"))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 18)
-		var avatar := Panel.new()
-		avatar.custom_minimum_size = Vector2(84, 84)
-		avatar.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "pill"))
-		var mark := UIKit.label("爪", 34, true)
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
-		avatar.add_child(mark)
-		row.add_child(avatar)
+		row.add_child(_avatar_badge(_draft_avatar, 84))
 		var info := VBoxContainer.new()
-		info.add_theme_constant_override("separation", 4)
-		info.add_child(UIKit.label(String(ProfileService.data.get("nickname", "旅人")), UITheme.size("world_title", 28), true))
+		info.add_theme_constant_override("separation", 6)
+		var nick := UIKit.label(String(ProfileService.data.get("nickname", "旅人")), UITheme.size("world_title", 28), true)
+		nick.name = "Nickname"
+		info.add_child(nick)
 		info.add_child(UIKit.label("万物的观察者", UITheme.size("caption", 13), false, true))
+		var edit_row := HBoxContainer.new()
+		edit_row.add_theme_constant_override("separation", 10)
+		_name_edit = LineEdit.new()
+		_name_edit.max_length = 8
+		_name_edit.placeholder_text = "最多 8 个字"
+		_name_edit.text = String(ProfileService.data.get("nickname", "旅人"))
+		_name_edit.custom_minimum_size = Vector2(220, UITheme.space("touch", 48))
+		_name_edit.add_theme_font_size_override("font_size", UITheme.size("body", 16))
+		edit_row.add_child(_name_edit)
+		edit_row.add_child(UIKit.button("保存", UIKit.Variant.SECONDARY, _save_identity))
+		info.add_child(edit_row)
 		row.add_child(info)
 		var margin := MarginContainer.new()
 		for side in ["left", "right", "top", "bottom"]:
@@ -322,14 +359,21 @@ class ProfilePage extends UIPage:
 		card.add_child(margin)
 		content.add_child(card)
 
-		var stats := (ProfileService.data.get("stats", {}) as Dictionary)
+		content.add_child(UIKit.label("头像", UITheme.size("section", 20), true))
+		_avatar_row = HBoxContainer.new()
+		_avatar_row.add_theme_constant_override("separation", 10)
+		for avatar in AVATARS:
+			_avatar_row.add_child(_avatar_choice(avatar))
+		content.add_child(_avatar_row)
+
+		var stats: Dictionary = (ProfileService.data.get("stats", {}) as Dictionary)
 		var grid := GridContainer.new()
 		grid.columns = 4
 		grid.add_theme_constant_override("h_separation", 12)
 		for pair in [
 			["开始的旅程", int(stats.get("journeys_started", 0))],
 			["完成的旅程", int(stats.get("journeys_completed", 0))],
-			["收集的知识", ProfileService.data.get("collected_facts", []).size()],
+			["收集的知识", (ProfileService.data.get("collected_facts", []) as Array).size()],
 			["累计时长", "%d min" % int(float(stats.get("total_play_seconds", 0)) / 60.0)],
 		]:
 			var cell := UIKit.card(UITheme.color("paper"))
@@ -346,3 +390,47 @@ class ProfilePage extends UIPage:
 
 		content.add_child(UIKit.button("设置", UIKit.Variant.SECONDARY, func() -> void: open_settings.emit()))
 		content.add_child(UIKit.button("关于洄", UIKit.Variant.SECONDARY, func() -> void: open_about.emit()))
+
+	func _avatar_badge(avatar: String, size: int) -> Control:
+		var holder := Panel.new()
+		holder.custom_minimum_size = Vector2(size, size)
+		holder.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "pill"))
+		var mark := UIKit.label(String(AVATAR_GLYPH.get(avatar, "爪")), int(size * 0.42), true)
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+		holder.add_child(mark)
+		return holder
+
+	func _avatar_choice(avatar: String) -> Control:
+		var button := UIKit.button(String(AVATAR_GLYPH.get(avatar, "爪")), UIKit.Variant.SECONDARY,
+			func() -> void: _select_avatar(avatar))
+		button.custom_minimum_size = Vector2(56, 56)
+		button.set_meta("avatar", avatar)
+		button.modulate = Color(1, 1, 1, 1.0 if avatar == _draft_avatar else 0.55)
+		return button
+
+	func _select_avatar(avatar: String) -> void:
+		_draft_avatar = avatar
+		if is_instance_valid(_avatar_row):
+			for child in _avatar_row.get_children():
+				var button: Button = child
+				if button.has_meta("avatar"):
+					button.modulate = Color(1, 1, 1, 1.0 if String(button.get_meta("avatar")) == avatar else 0.55)
+
+	func _save_identity() -> void:
+		var desired := ""
+		if is_instance_valid(_name_edit):
+			desired = _name_edit.text.strip_edges()
+		if not ProfileService.set_identity(desired, _draft_avatar):
+			if is_instance_valid(_name_edit):
+				_name_edit.text = String(ProfileService.data.get("nickname", "旅人"))
+			return
+		var nick := content.find_child("Nickname", true, false)
+		if is_instance_valid(nick) and nick is Label:
+			(nick as Label).text = String(ProfileService.data.get("nickname", "旅人"))
+		var badge := content.get_child(0)
+		if is_instance_valid(badge):
+			for node in badge.find_children("*", "Panel", true, false):
+				if node is Panel:
+					break
