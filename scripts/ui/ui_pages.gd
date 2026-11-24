@@ -9,6 +9,7 @@ class WorldPage extends UIPage:
 	signal continue_journey
 
 	var hero: PanelContainer
+	var _hint: Label
 	var _carousel: HBoxContainer
 	var _hero_button: Button
 	var _hero_stat: Label
@@ -27,6 +28,8 @@ class WorldPage extends UIPage:
 
 		hero = _build_hero()
 		content.add_child(hero)
+		_hint = UIKit.label("从下面任选一个世界，开始一段新的生命。", UITheme.size("body", 16), false, true)
+		content.add_child(_hint)
 
 		var row_head := UIKit.label("探索其他世界", UITheme.size("section", 20), true)
 		content.add_child(row_head)
@@ -101,6 +104,8 @@ class WorldPage extends UIPage:
 		var live: bool = bool(peek.get("ok", false))
 		if is_instance_valid(hero):
 			hero.visible = live
+		if is_instance_valid(_hint):
+			_hint.visible = not live
 		if is_instance_valid(_hero_button):
 			_hero_button.text = "继续旅程"
 		if is_instance_valid(_hero_stat):

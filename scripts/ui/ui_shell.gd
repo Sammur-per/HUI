@@ -37,6 +37,8 @@ var _last_instantiate_ms := 0.0
 
 func _ready() -> void:
 	words = HomeData.text()
+	# 宽屏（20:9 手机）按视口宽度放大界面层，避免文字过小；1280 宽以下保持 1.0
+	UITheme.set_scale(get_viewport_rect().size.x / 1280.0)
 	UIRouter.attach()
 	_build_chrome()
 	_build_pages()

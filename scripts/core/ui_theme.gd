@@ -52,20 +52,30 @@ static func world_color(world_id: String) -> Color:
 		return Color(value)
 	return color("moss")
 
+## 界面整体缩放：20:9 手机上逻辑视口会被拉到 1600 宽，按 1280 设计稿出图会偏小。
+## 只缩放界面层（字号/间距/圆角），不动 project.godot 的 stretch，也不影响玩法场景。
+static var _scale := 1.0
+
+static func set_scale(factor: float) -> void:
+	_scale = clampf(factor, 1.0, 1.4)
+
+static func scale_factor() -> float:
+	return _scale
+
 static func size(key: String, fallback := 16) -> int:
 	_ensure()
 	var sizes: Dictionary = _data.get("sizes", {})
-	return int(sizes.get(key, fallback))
+	return int(round(float(sizes.get(key, fallback)) * _scale))
 
 static func radius(key: String, fallback := 12) -> int:
 	_ensure()
 	var radii: Dictionary = _data.get("radii", {})
-	return int(radii.get(key, fallback))
+	return int(round(float(radii.get(key, fallback)) * _scale))
 
 static func space(key: String, fallback := 16) -> int:
 	_ensure()
 	var spacing: Dictionary = _data.get("spacing", {})
-	return int(spacing.get(key, fallback))
+	return int(round(float(spacing.get(key, fallback)) * _scale))
 
 static func motion(key: String, fallback := 220) -> float:
 	_ensure()
