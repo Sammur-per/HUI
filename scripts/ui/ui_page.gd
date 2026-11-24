@@ -20,15 +20,34 @@ func _ready() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
 	add_child(scroll)
+	# 内容列居中并限制最大宽度：横屏大屏（1600+ 逻辑像素）上不会把内容挤在左边
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(row)
+	var lead := Control.new()
+	lead.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(lead)
 	content = VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	content.add_theme_constant_override("separation", UITheme.space("gap", 16))
-	scroll.add_child(content)
+	row.add_child(content)
+	var tail := Control.new()
+	tail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(tail)
+	get_viewport().size_changed.connect(_fit_content)
+	_fit_content()
 	build()
 
 ## Override in each page: add content into `content`.
 func build() -> void:
 	pass
+
+func _fit_content() -> void:
+	if not is_instance_valid(content):
+		return
+	var available: float = get_viewport_rect().size.x - UITheme.space("rail", 96) - UITheme.space("page", 28) * 2.0
+	content.custom_minimum_size = Vector2(minf(1180.0, maxf(560.0, available)), 0)
 
 func activate(active: bool) -> void:
 	# remember before hiding: collapsing the page resets the scroll container
