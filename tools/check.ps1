@@ -75,7 +75,7 @@ try {
      Write-Host 'PASS k) 清除事务（正常清除、逐层失败、回滚、未来版本、隔离副本、重启）'
      $passed++
      $step = 'l) 界面外壳（路由、返回键、弹层、入口状态）'
-     $uiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_ui.gd'),'--quit-after','3000') '界面外壳无头验证' 60 -GodotOutput
+     $uiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_ui.gd'),'--quit-after','30000') '界面外壳无头验证' 60 -GodotOutput
      if ($uiResult -notmatch 'UI_TEST PASS assertions=') { throw '界面外壳测试未输出成功标记，请查看 build 日志。' }
       Write-Host 'PASS l) 界面外壳（五页预加载、路由栈、返回键顺序、弹层、soon 入口、连点稳定）'
       $passed++

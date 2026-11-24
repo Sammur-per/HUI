@@ -243,33 +243,72 @@ func _open_coming_soon(feature_id: String) -> void:
 func _open_world_detail(world_id: String) -> void:
 	_world_id = world_id
 	var entry := _world_entry(world_id)
+	if entry.is_empty():
+		return
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
+
 	var cover := Panel.new()
-	cover.custom_minimum_size = Vector2(0, 160)
+	cover.custom_minimum_size = Vector2(0, 168)
 	cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "md"))
+	var cover_path := String(entry.get("cover", ""))
+	if not cover_path.is_empty() and ResourceLoader.exists(cover_path):
+		var tex := TextureRect.new()
+		tex.texture = load(cover_path)
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+		cover.add_child(tex)
+	else:
+		var glyph := UIKit.label(String(entry.get("name", "?")).substr(0, 1), 56, true)
+		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
+		glyph.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
+		cover.add_child(glyph)
 	body.add_child(cover)
-	body.add_child(UIKit.label(String(entry.get("name", "世界")), UITheme.size("world_title", 28), true))
-	body.add_child(UIKit.label(String(entry.get("subtitle", "另一种生命，另一种视角。")), UITheme.size("body", 16), false, true))
+
+	var title_row := HBoxContainer.new()
+	title_row.add_theme_constant_override("separation", 10)
+	var title := UIKit.label(String(entry.get("name", "世界")), UITheme.size("world_title", 28), true)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_row.add_child(title)
+	title_row.add_child(UIKit.chip(String(entry.get("tag", "动物")), Color(WorldCatalog.theme_of(entry), 0.22)))
+	body.add_child(title_row)
+	body.add_child(UIKit.label(String(entry.get("subtitle", "")), UITheme.size("body", 16), false, true))
+
 	var status := String(entry.get("status", "soon"))
 	var facts: Array = FactsData.load_all().get("facts", [])
 	var found := 0
 	for fact in facts:
-		if ProfileService.collected(String(fact.get("id", ""))):
+		if ProfileService.collected(String((fact as Dictionary).get("id", ""))):
 			found += 1
-	body.add_child(UIKit.label("知识 %d / %d · 预计 %d 分钟" % [found, int(entry.get("facts_total", facts.size())), int(entry.get("duration_minutes", 10))],
+	var total: int = int(entry.get("facts_total", facts.size()))
+	body.add_child(UIKit.rule())
+	body.add_child(UIKit.label("知识 %d / %d · 预计 %d 分钟" % [found, total, int(entry.get("duration_minutes", 10))],
 		UITheme.size("caption", 13), false, true))
+
+	var peek: Dictionary = SaveService.peek_save()
+	var live: bool = bool(peek.get("ok", false))
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	if status == "playable":
-		actions.add_child(UIKit.button("开始这段生命", UIKit.Variant.PRIMARY, _start_new_journey))
+		if live:
+			actions.add_child(UIKit.button("继续这段生命", UIKit.Variant.PRIMARY, _continue_journey))
+			actions.add_child(UIKit.button("重新开始", UIKit.Variant.SECONDARY, _confirm_restart))
+		else:
+			actions.add_child(UIKit.button("开始这段生命", UIKit.Variant.PRIMARY, _start_new_journey))
 	else:
-		var disabled := UIKit.button("准备中", UIKit.Variant.SECONDARY)
+		var disabled := UIKit.button(WorldCatalog.status_text(status), UIKit.Variant.SECONDARY)
 		disabled.disabled = true
 		actions.add_child(disabled)
 	body.add_child(actions)
+	if status != "playable":
+		var note := "这个世界还在搭建中，货架会随它上线自动变成可体验。"
+		if status == "soon":
+			note = "这个世界只是许了一个愿，还没有开始生长。"
+		body.add_child(UIKit.wrap_label(note, UITheme.size("caption", 13), Color(UITheme.color("ink_soft"), 0.9)))
 	_sheet.open("world_detail", func() -> Control: return body, UI_SHEET.Kind.DRAWER)
-
 func _world_entry(world_id: String) -> Dictionary:
 	var found: Dictionary = WorldCatalog.world(world_id)
 	if not found.is_empty():
@@ -357,31 +396,38 @@ func _continue_journey() -> void:
 	_enter_world(HUI_TRANSITION.Mode.RESUME)
 
 func _enter_world(mode: int) -> void:
-	# loading hides inside the transition: request threaded load, poll on a timer,
-	# switch only when the animation finished AND the scene is ready.
+	# 封面放大 320ms → 洄纹化开 450ms → 场景就绪即切换。
+	# 线程加载与动画并行，动画帧里绝不做同步 load。
 	var entry := _world_entry(_world_id)
-	var scene_path := String(entry.get("entry_scene", "res://scenes/main.tscn"))
-	if not ResourceLoader.exists(scene_path):
-		scene_path = "res://scenes/main.tscn"
+	var scene_path := String(entry.get("entry_scene", ""))
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		toast("这个世界还没有入口场景")
+		_entering = false
+		return
 	var err: int = ResourceLoader.load_threaded_request(scene_path)
 	if err != OK:
 		toast("世界载入失败")
 		_entering = false
 		return
+	_sheet.close()
+	var cover := _cover_overlay(entry)
+	if is_instance_valid(_transition):
+		move_child(cover, _transition.get_index())
+	await _zoom_in(cover)
 	_transition.play(mode)
-	var deadline := 0.0
-	while true:
-		var status := ResourceLoader.load_threaded_get_status(scene_path)
-		if status == ResourceLoader.THREAD_LOAD_LOADED:
-			break
-		if status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+	await _transition.finished
+	var started := Time.get_ticks_msec()
+	while ResourceLoader.load_threaded_get_status(scene_path) != ResourceLoader.THREAD_LOAD_LOADED:
+		var state_code: int = ResourceLoader.load_threaded_get_status(scene_path)
+		if state_code == ResourceLoader.THREAD_LOAD_FAILED or state_code == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			toast("世界载入失败")
+			cover.queue_free()
 			_entering = false
 			return
 		await get_tree().process_frame
-		deadline += 0.016
-		if deadline > 3.0:
+		if Time.get_ticks_msec() - started > 8000:
 			toast("世界载入超时")
+			cover.queue_free()
 			_entering = false
 			return
 	var packed: PackedScene = ResourceLoader.load_threaded_get(scene_path)
@@ -391,11 +437,52 @@ func _enter_world(mode: int) -> void:
 	game = packed.instantiate()
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_game_host.add_child(game)
+	if is_instance_valid(cover):
+		cover.queue_free()
 	paused = false
 	get_tree().paused = false
 	_entering = false
 	print("HUI_UI world_entered id=", _world_id, " act=", WorldState.get_act())
 
+func _cover_overlay(entry: Dictionary) -> Control:
+	var cover := Panel.new()
+	cover.name = "WorldCover"
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "sm"))
+	add_child(cover)
+	var cover_path := String(entry.get("cover", ""))
+	if not cover_path.is_empty() and ResourceLoader.exists(cover_path):
+		var tex := TextureRect.new()
+		tex.texture = load(cover_path)
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+		cover.add_child(tex)
+	var glyph := UIKit.label(String(entry.get("name", "")), 72, true)
+	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
+	glyph.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+	cover.add_child(glyph)
+	cover.set_meta("label", glyph)
+	glyph.modulate = Color(1, 1, 1, 0.0)
+	return cover
+
+func _zoom_in(cover: Control) -> void:
+	if not is_instance_valid(cover):
+		return
+	var span := UITheme.seconds("enter_cover_ms", 0.32)
+	cover.modulate = Color(1, 1, 1, 0.0)
+	cover.pivot_offset = cover.size * 0.5
+	cover.scale = Vector2.ONE * 0.62
+	var tw := UITheme.ease_in_out(create_tween().set_parallel(true))
+	tw.tween_property(cover, "modulate:a", 1.0, span)
+	tw.tween_property(cover, "scale", Vector2.ONE, span)
+	var label: Control = cover.get_meta("label", null)
+	if is_instance_valid(label):
+		tw.tween_property(label, "modulate:a", 1.0, span * 0.8)
+	await tw.finished
 func _free_game() -> void:
 	if not is_instance_valid(game):
 		game = null

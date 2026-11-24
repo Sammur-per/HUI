@@ -109,6 +109,39 @@ func _run() -> void:
 	var hero: Control = pages["world"].hero
 	_expect(hero.visible == bool(saved.get("ok", false)), "继续卡仅在有效存档时显示")
 
+	# 世界详情抽屉（U2）
+	router.go("world")
+	await _frames(4)
+	shell._open_world_detail("permanganate")
+	await _frames(10)
+	_expect(shell._sheet.is_open(), "占位世界详情抽屉可打开")
+	var disabled_count := 0
+	for node in shell._sheet.find_children("*", "Button", true, false):
+		if node is Button and (node as Button).disabled:
+			disabled_count += 1
+	_expect(disabled_count >= 1, "准备中的世界按钮置灰")
+	shell._sheet.close()
+	await _frames(12)
+	shell._open_world_detail("fox")
+	await _frames(10)
+	_expect(_enabled_buttons(shell._sheet) >= 1, "可体验世界提供可用操作")
+	shell._sheet.close()
+	await _frames(12)
+
+	# 进入世界：封面放大 → 洄纹 → 线程加载 → 隐藏导航（U2）
+	saves.clear_save()
+	shell._world_id = "fox"
+	shell._start_new_journey()
+	var entry_started := Time.get_ticks_msec()
+	while not is_instance_valid(shell.game) and Time.get_ticks_msec() - entry_started < 12000:
+		await create_timer(0.05).timeout
+	await _frames(6)
+	_expect(is_instance_valid(shell.game), "进入世界后实例化游戏场景")
+	_expect(not shell._nav.visible and not shell._page_host.visible, "进入世界后隐藏导航与页面")
+	_expect(not shell._entering, "进入流程结束后防重复触发标志复位")
+	# leave the world cleanly so the tree can shut down without leaked scene nodes
+	shell._free_game()
+	await _frames(4)
 	var before := get_node_count()
 	var order := ["world", "create", "codex", "journal", "profile"]
 	for index in 60:
@@ -122,6 +155,12 @@ func _run() -> void:
 
 	_finish()
 
+func _enabled_buttons(node: Node) -> int:
+	var count := 0
+	for child in node.find_children("*", "Button", true, false):
+		if child is Button and not (child as Button).disabled:
+			count += 1
+	return count
 func _finish() -> void:
 	print("UI_TEST ", "PASS" if failures.is_empty() else "FAIL",
 		" assertions=", assertions, " shell/router/back/overlay/features/rapidnav")
