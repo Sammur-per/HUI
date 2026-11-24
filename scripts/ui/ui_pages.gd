@@ -410,6 +410,15 @@ class ProfilePage extends UIPage:
 		var holder := Panel.new()
 		holder.custom_minimum_size = Vector2(size, size)
 		holder.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "pill"))
+		var art: Texture2D = UIAssets.avatar(avatar)
+		if art != null:
+			var tex := TextureRect.new()
+			tex.texture = art
+			tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+			holder.add_child(tex)
+			return holder
 		var mark := UIKit.label(String(AVATAR_GLYPH.get(avatar, "爪")), int(size * 0.42), true)
 		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -418,8 +427,12 @@ class ProfilePage extends UIPage:
 		return holder
 
 	func _avatar_choice(avatar: String) -> Control:
-		var button := UIKit.button(String(AVATAR_GLYPH.get(avatar, "爪")), UIKit.Variant.SECONDARY,
-			func() -> void: _select_avatar(avatar))
+		var art: Texture2D = UIAssets.avatar(avatar)
+		var label := String(AVATAR_GLYPH.get(avatar, "爪")) if art == null else ""
+		var button := UIKit.button(label, UIKit.Variant.SECONDARY, func() -> void: _select_avatar(avatar))
+		if art != null:
+			button.icon = art
+			button.expand_icon = true
 		button.custom_minimum_size = Vector2(56, 56)
 		button.set_meta("avatar", avatar)
 		button.modulate = Color(1, 1, 1, 1.0 if avatar == _draft_avatar else 0.55)

@@ -203,3 +203,9 @@ HUI_UI_PERF page=world fps=60.00 p95_ms=16.67 max_ms=16.67 frames=600   ×7 次
 - **界面层缩放**：20:9 手机上逻辑视口被 expand 拉到 1600×720，界面按 1280 设计稿出图会偏小。`UITheme.set_scale(视口宽/1280)`（上限 1.4）统一作用于字号、间距、圆角；**未改 project.godot 的 stretch，也没碰玩法场景**。真机复测仍 60.00 fps / p95 16.67ms / max 16.67ms。
 - 世界页无存档时新增一句引导「从下面任选一个世界，开始一段新的生命。」，避免 hero 隐藏后整页发空。
 - 仍未做：`assets/ui/` 素材目录脚手架（图标/头像/纹理/插图/过渡五类 + 命名与尺寸规范）、冷启动与内存峰值测试。
+## 2026-11-24 U5（五）：素材目录、预算测试、收尾
+
+- 新建 `assets/ui/`（icons/avatars/textures/illustrations/transitions）+ README 尺寸与命名规范；新增 `scripts/core/ui_assets.gd`，**有文件用文件、没文件回退矢量**，头像已接上（放 paw.png 等即替换）。
+- 新增 `tools/ui_budget.gd`：冷启动 2452ms、首页内存 57.5MB、100 次切页对象数零增长、抽屉 40 次 +34 对象（待收敛）、页签切换稳定。
+- 删除重复的真机证据 dev-burst.png（与 dev-resume 同状态），避免"用同一张图冒充两次验证"。
+- check.ps1 13/13 PASS。
