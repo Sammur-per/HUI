@@ -83,3 +83,10 @@
 - 手机当前前台运行的是 `org.hui.demo`（既不是本次分支的构建，也不是旧壳基线包），因此它的帧率只能作为"设备当前界面"的参考，不能当作本分支的验收数据。
 - 已在该设备上采到"当前界面"基线：稳定 60 fps、p95 17.2–17.4 ms、最慢帧 18.4–30.3 ms、电池 26.1°C（静置主页 40s）。
 - 另修：`ui_shell` 记录 `_last_instantiate_ms`，用于区分"实例化"与"场景入树"的开销（实测实例化 0.4 ms，长帧来自入树）。
+## 2026-11-24 真机安装踩坑记录（U5）
+
+- **MIUI/HyperOS 会拒绝增量安装**：`adb install`（Incremental/Streamed）报 `INSTALL_FAILED_USER_RESTRICTED`；改用 `adb install --no-incremental -r -t` 可以成功（本轮首次安装即用此法通过）。
+- 该授权不是长期有效：卸载重装或过一段时间后又会回到 USER_RESTRICTED，需要用户在手机上确认"允许通过 USB 安装"的弹窗（或打开开发者选项里的 USB 安装开关）。**不改系统设置、不刷机**是硬约束，所以这里停住等用户确认。
+- 启动 Activity 是 **`com.godot.game.GodotAppLauncher`**；`com.godot.game.GodotApp` 未导出，`am start` 会报 `Permission Denial ... not exported`（曾误判为启动失败）。
+- 临时构建副本每次 `robocopy` 都会把 `export_presets.cfg` 覆盖回仓库版本，导致**包名悄悄变回 `org.hui.demo`**，进而出现 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`（与既有 demo 包签名/包名冲突）。构建脚本必须在每次同步之后重新打补丁（包名 / export_filter / export_path）。
+- 设备上的 `org.hui.demo` 是他人构建，不属于本分支；它的帧率只能当"设备当前界面"的参考基线。

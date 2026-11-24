@@ -21,7 +21,8 @@ var _world_id := ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# 显式定位：隐形节点不参与布局，用锚点铺满会得到 0 尺寸并触发尺寸告警
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var paper := ColorRect.new()
@@ -29,7 +30,7 @@ func _ready() -> void:
 	paper.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(paper)
 	_art = RitualArt.new()
-	_art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_art.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_art)
 	_title = UIKit.label(TITLE, 54, true)

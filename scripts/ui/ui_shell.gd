@@ -45,6 +45,7 @@ func _ready() -> void:
 	UIRouter.quit_requested.connect(_on_quit_requested)
 	UIRouter.game_back.connect(pause_game)
 	_show_page("world", "")
+	print("HUI_UI_BOOT viewport=", get_viewport_rect().size, " screen=", DisplayServer.screen_get_size(), " renderer=", RenderingServer.get_video_adapter_name(), " debug=", OS.is_debug_build())
 
 # ---------------------------------------------------------------- chrome
 
@@ -655,6 +656,7 @@ func _exit_world(mode: int) -> void:
 	_nav.visible = true
 	UIRouter.reset_to_world()
 	_show_page("world", "")
+	print("HUI_UI_BOOT viewport=", get_viewport_rect().size, " screen=", DisplayServer.screen_get_size(), " renderer=", RenderingServer.get_video_adapter_name(), " debug=", OS.is_debug_build())
 
 
 func pause_game() -> void:
