@@ -41,7 +41,7 @@ func _run() -> void:
 	_test_data()
 	_test_profile()
 	_test_legacy()
-	change_scene_to_file("res://scenes/app.tscn")
+	change_scene_to_file("res://scenes/app_legacy.tscn")
 	await scene_changed
 	await _frames(3)
 	app = current_scene

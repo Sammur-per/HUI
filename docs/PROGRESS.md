@@ -101,3 +101,9 @@ ProfileService.clear_all 改为返回结果字典（ok、status、restore_failed
 - tools/check.ps1 11/11 PASS（旧壳仍在主场景，未回退任何既有测试）
 - 新外壳 headless 无脚本错误；1280x720 实拍 docs/screenshots/ui/u1-world-1280x720.png
 - 未接入主场景：待把 tools/verify_m6.gd 移植到新外壳后一次性切换，避免测试倒退。
+## 2026-11-24 U1 收尾：主场景切换 + UI 测试入闸
+
+- 主场景切到新外壳（scenes/app.tscn → ui_shell.gd）；旧壳降级为 app_legacy.tscn 仅供游戏流程回归测试。
+- 新增 tools/verify_ui.gd（23 断言）与 check.ps1 第 l) 步 → **12/12 PASS**。
+- 修复返回键关不掉弹层的问题（路由与面板状态不同步）。
+- M6 回归仍 136 断言全过（跑在 app_legacy.tscn 上）。

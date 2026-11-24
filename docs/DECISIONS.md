@@ -48,3 +48,11 @@
 - **图标**：导航用自绘矢量线性图标（统一 1.6px 线宽、圆头），不混用 Emoji 与默认图标；assets/ui/icons 正式素材入库后按同尺寸替换。
 - **字体**：本轮仍用内置回退字体；思源宋体/黑体未经确认不接入（授权复核见 docs/FONT_LICENSE_REVIEW_2026-11-24.md）。
 - **性能浮层**：关于页连点版本号 5 次开启，采样写入 user://ui_perf.log，切后台/关闭时 flush。
+## 2026-11-24 U1 收尾：双入口过渡方案
+
+- scenes/app.tscn 已切换到新外壳（scripts/ui/ui_shell.gd），这是产品入口。
+- 旧外壳保留为 scenes/app_legacy.tscn，**仅供测试**：	ools/verify_m6.gd（136 条断言，覆盖序章续播、暂停计时、卡片、手记、清除事务等游戏流程）继续跑在旧壳上，直到 U4 把新壳的游戏内界面补齐后一次性改指向 app.tscn 并删除旧壳。
+- 新增 	ools/verify_ui.gd（23 条断言）覆盖新壳：五页预实例化、单页可见、隐藏页停 process、路由栈、返回键顺序（弹层→历史→世界→退出）、soon 入口进 ComingSoon、继续卡条件显示、连续 60 次切换稳定且无节点泄漏。
+- 	ools/check.ps1 增加第 l) 步，汇总由 11 项变为 12 项；main 仍要求全绿。
+- 修复：路由驱动的"程序化关闭弹层"原先只清了 overlay 状态、没关面板，导致返回键关不掉弹层；现由外壳监听 overlay_changed 反向关闭 sheet（测试中发现并修复）。
+- 事故记录：U1 首次创建 app_legacy.tscn 时误从共享工作树拷贝了他人修改过的 app.tscn（缺 PageHost/GameHost/Overlay 三节点），M6 测试随即报 "Node not found: Overlay"。已改从 git show codex/m6-home:scenes/app.tscn 恢复原始场景。

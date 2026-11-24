@@ -182,6 +182,11 @@ func _on_resize() -> void:
 # ---------------------------------------------------------------- overlays
 
 func _on_overlay_changed(route: String, opened: bool) -> void:
+	if not opened:
+		# the router is the source of truth: a programmatic close must close the sheet
+		if is_instance_valid(_sheet) and _sheet.is_open():
+			_sheet.close()
+		return
 	if opened:
 		match route:
 			"settings":

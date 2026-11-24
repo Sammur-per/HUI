@@ -72,18 +72,23 @@ try {
     $step = 'k) 本地数据清除事务与真实磁盘回滚'
     $clearResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_clear.gd'),'--quit-after','3000') '清除事务真盘验证' 60 -GodotOutput
     if ($clearResult -notmatch 'CLEAR_TEST PASS assertions=') { throw '清除事务测试未输出成功标记，请查看 build 日志。' }
-    Write-Host 'PASS k) 清除事务（正常清除、逐层失败、回滚、未来版本、隔离副本、重启）'
-    $passed++
+     Write-Host 'PASS k) 清除事务（正常清除、逐层失败、回滚、未来版本、隔离副本、重启）'
+     $passed++
+     $step = 'l) 界面外壳（路由、返回键、弹层、入口状态）'
+     $uiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_ui.gd'),'--quit-after','3000') '界面外壳无头验证' 60 -GodotOutput
+     if ($uiResult -notmatch 'UI_TEST PASS assertions=') { throw '界面外壳测试未输出成功标记，请查看 build 日志。' }
+     Write-Host 'PASS l) 界面外壳（五页预加载、路由栈、返回键顺序、弹层、soon 入口、连点稳定）'
+     $passed++
     if ($Release) {
         $step = '正式包知识来源审核'
         $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_release.gd')) 'Release 知识检查' 30 -GodotOutput
         Write-Host 'PASS Release：全部知识有来源且已人工核对'
     }
-    Write-Host 'PASS 汇总：11/11 检查通过'
+    Write-Host 'PASS 汇总：12/12 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/11 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/12 已通过，后续检查已停止"
     exit 1
 }
 
