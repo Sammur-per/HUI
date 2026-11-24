@@ -740,8 +740,44 @@ func _on_quit_requested() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			# 切后台：停止计时与渲染逻辑，游戏自动暂停，回来由玩家继续
+			_focused = false
 			if is_instance_valid(_perf):
 				_perf.flush()
+			if is_instance_valid(game) and not paused:
+				pause_game()
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_focused = true
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			if is_instance_valid(_perf):
 				_perf.flush()
+
+# ---------------------------------------------------------------- frame loop
+
+## 前台未暂停才累计游戏时长（5 秒一并写入档案）；同时每 5 秒打印一次帧况，
+## 供真机验收用（打包为 debug APK，正式包不会看到这条日志）。
+var _perf_window: Array[float] = []
+
+func _process(delta: float) -> void:
+	if not _focused:
+		return
+	_play_seconds += delta
+	_perf_window.append(delta * 1000.0)
+	if _perf_window.size() > 600:
+		_perf_window.remove_at(0)
+	if _play_seconds < 5.0:
+		return
+	_play_seconds = 0.0
+	if ProfileService != null and not paused:
+		ProfileService.add_play_seconds(5.0)
+	if _perf_window.is_empty():
+		return
+	var sorted := _perf_window.duplicate()
+	sorted.sort()
+	var total := 0.0
+	for value in _perf_window:
+		total += value
+	print("HUI_UI_PERF page=%s fps=%.2f p95_ms=%.2f max_ms=%.2f frames=%d" % [
+		current, 1000.0 / maxf(0.1, total / float(_perf_window.size())),
+		sorted[mini(int(float(sorted.size()) * 0.95), sorted.size() - 1)],
+		sorted[sorted.size() - 1], _perf_window.size()])
