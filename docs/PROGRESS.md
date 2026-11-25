@@ -218,3 +218,9 @@ HUI_UI_PERF page=world fps=60.00 p95_ms=16.67 max_ms=16.67 frames=600   ×7 次
 
 已覆盖安装org.hui.demo，真机主页与图鉴正常打开。原存档version5第4幕、个人档案version1共4张收藏保留。安装前备份四包files目录，归档本次outputs。按用户明确授权卸载org.hui.uishell、org.hui.baseline、org.hui.v3preview，三个均返回Success，最终仅org.hui.demo保留。
 修复DSH check.ps1 UTF-8无BOM造成Windows PowerShell5.1解析失败；Android资源白名单原先遗漏新UI脚本，补齐scripts下运行时脚本并增加verify_ui导出清单断言。最终部署先13/13检查，再真实截图与引擎日志确认；没有清除主包数据、修改main或绕过Release门禁。
+
+## 2026-11-25 万物首页、分类与图标调整
+
+在codex/ui-world-discovery完成两层万物入口：81中央光环/倒影作为首屏主视觉，探索按钮进入“上次玩到”和内置目录。顶部搜索聚焦展开八类（全部及品牌七类），按本地名称/副标题/类别筛选，空分类不虚构世界。对象名称改为一只狐狸、一粒高锰酸钾；保留原ID与存档。侧栏改为168逻辑宽、图文横排并垂直居中，不用底栏占用横屏短边高度。新图标依据用户本轮参考缩小主体并增加安全留白。
+已有13/13检查通过，新增首屏/目录、类别、对象名查询、空结果、内层返回用例；必要截图覆盖1280和1600宽。本轮修正实机分类按钮选中样式丢失内距；选择分类后收键盘。原事实数据与玩法tuning未改。
+最终覆盖安装org.hui.demo并实机确认首页、目录、物质篇筛选和系统返回；筛选时隐藏无关的上次进度卡。完整检查13/13通过，原存档保留。截图归档docs/screenshots/world-discovery。

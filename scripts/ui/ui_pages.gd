@@ -13,52 +13,151 @@ class WorldPage extends UIPage:
 	var _carousel: HBoxContainer
 	var _hero_button: Button
 	var _hero_stat: Label
+	var search: LineEdit
+	var filters: HFlowContainer
+	var landing: HBoxContainer
+	var library: VBoxContainer
+	var catalog_open := false
+	var category := "全部"
+	var visible_world_ids: Array[String] = []
+	var _empty_results: Label
+	var _recent_label: Label
+	var _has_recent := false
 
 	func _init() -> void:
 		page_id = "world"
 		title = UITheme.copy("世界")
 
 	func build() -> void:
-		var head := HBoxContainer.new()
-		head.add_theme_constant_override("separation", 32)
+		var words := HomeData.text()
+		search = LineEdit.new()
+		search.placeholder_text = words.world_search
+		search.clear_button_enabled = true
+		search.custom_minimum_size = Vector2(0, UITheme.space("touch", 48) + 8)
+		search.add_theme_font_size_override("font_size", UITheme.size("body", 16) + 2)
+		search.focus_entered.connect(_open_search)
+		search.text_changed.connect(func(_query: String) -> void: _apply_filters())
+		content.add_child(search)
+		filters = HFlowContainer.new()
+		filters.add_theme_constant_override("h_separation", 8)
+		filters.add_theme_constant_override("v_separation", 8)
+		for item in words.world_categories:
+			var key := String(item)
+			var button := UIKit.button(key, UIKit.Variant.SECONDARY, _choose_category.bind(key))
+			button.set_meta("category", key)
+			filters.add_child(button)
+		filters.hide()
+		content.add_child(filters)
+		landing = HBoxContainer.new()
+		landing.add_theme_constant_override("separation", 48)
+		landing.custom_minimum_size.y = 440
 		var intro := VBoxContainer.new()
 		intro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		intro.add_theme_constant_override("separation", 10)
-		intro.add_child(UIKit.label(UITheme.copy("万物之旅"), UITheme.size("page_title", 34), true))
-		intro.add_child(UIKit.label(HomeData.text().slogan, UITheme.size("section", 20), true))
-		intro.add_child(UIKit.label(HomeData.text().brand_intro, UITheme.size("body", 16), false, true))
-		head.add_child(intro)
+		intro.alignment = BoxContainer.ALIGNMENT_CENTER
+		intro.add_theme_constant_override("separation", 20)
+		intro.add_child(UIKit.label("万物之生", UITheme.size("world_title", 28), true))
+		intro.add_child(UIKit.label(words.slogan.replace("，", "，\n"), 42, true))
+		intro.add_child(UIKit.label(words.world_landing_line, UITheme.size("body", 16) + 2, false))
+		var explore := UIKit.button(words.world_explore + "  →", UIKit.Variant.PRIMARY, open_catalog)
+		explore.custom_minimum_size.x = 232
+		explore.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		intro.add_child(explore)
+		landing.add_child(intro)
 		var portal := TextureRect.new()
 		var atlas := AtlasTexture.new()
 		atlas.atlas = preload("res://assets/ui/brand/entry-reference.png")
 		atlas.region = Rect2(303, 238, 275, 274)
 		portal.texture = atlas
-		portal.custom_minimum_size = Vector2(128, 128)
+		portal.custom_minimum_size = Vector2(340, 340)
+		portal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		portal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		head.add_child(portal)
-		content.add_child(head)
-
+		landing.add_child(portal)
+		content.add_child(landing)
+		library = VBoxContainer.new()
+		library.add_theme_constant_override("separation", 14)
+		var back := UIKit.button("← " + words.world_library_back, UIKit.Variant.TEXT, back_to_landing)
+		back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		library.add_child(back)
+		_recent_label = UIKit.label(words.world_recent, UITheme.size("section", 20), true)
+		library.add_child(_recent_label)
 		hero = _build_hero()
-		content.add_child(hero)
-		_hint = UIKit.label(HomeData.text().brand_home_hint, UITheme.size("body", 16), false, true)
-		content.add_child(_hint)
-
-		var row_head := UIKit.label(UITheme.copy("探索其他世界"), UITheme.size("section", 20), true)
-		content.add_child(row_head)
-		var shelf := PanelContainer.new()
-		shelf.add_theme_stylebox_override("panel", UITheme.flat_box(Color(0, 0, 0, 0), "lg", false))
-		var scroll := ScrollContainer.new()
-		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.custom_minimum_size = Vector2(0, 196)
-		scroll.follow_focus = true
+		library.add_child(hero)
+		_hint = UIKit.label(words.world_no_recent, UITheme.size("body", 16), false, true)
+		library.add_child(_hint)
+		library.add_child(UIKit.label(words.world_builtin, UITheme.size("section", 20), true))
+		var shelf := ScrollContainer.new()
+		shelf.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		shelf.custom_minimum_size = Vector2(0, 224)
 		_carousel = HBoxContainer.new()
 		_carousel.add_theme_constant_override("separation", 14)
-		scroll.add_child(_carousel)
-		shelf.add_child(scroll)
-		content.add_child(shelf)
+		shelf.add_child(_carousel)
+		library.add_child(shelf)
+		_empty_results = UIKit.label("", UITheme.size("body", 16), false)
+		library.add_child(_empty_results)
+		content.add_child(library)
+		library.hide()
 		refresh()
+
+	func open_catalog() -> void:
+		catalog_open = true
+		landing.hide()
+		library.show()
+		scroll.scroll_vertical = 0
+
+	func _open_search() -> void:
+		open_catalog()
+		filters.show()
+		_set_category(category)
+
+	func _choose_category(value: String) -> void:
+		_set_category(value)
+		search.release_focus()
+		if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+			DisplayServer.virtual_keyboard_hide()
+
+	func _set_category(value: String) -> void:
+		category = value
+		_apply_filters()
+		for child in filters.get_children():
+			child.modulate.a = 1.0 if child.get_meta("category") == value else 0.9
+			var style: StyleBoxFlat = child.get_theme_stylebox("normal").duplicate()
+			style.bg_color = UITheme.color("selected") if child.get_meta("category") == value else UITheme.color("paper_light")
+			child.add_theme_stylebox_override("normal", style)
+
+	func _apply_filters() -> void:
+		if not is_instance_valid(_carousel):
+			return
+		visible_world_ids.clear()
+		var query := search.text.strip_edges().to_lower()
+		for card in _carousel.get_children():
+			var entry: Dictionary = card.get_meta("world_entry", {})
+			var haystack := (String(entry.get("name", "")) + " " + String(entry.get("subtitle", ""))).to_lower()
+			card.visible = (category == "全部" or entry.get("tag") == category) and (query.is_empty() or haystack.contains(query))
+			if card.visible:
+				visible_world_ids.append(String(entry.get("id")))
+		_empty_results.visible = visible_world_ids.is_empty()
+		_empty_results.text = HomeData.text().world_empty_search if query.is_empty() else HomeData.text().world_no_match
+		var browsing := category == "全部" and query.is_empty()
+		hero.visible = browsing and _has_recent
+		_recent_label.visible = browsing and _has_recent
+		_hint.visible = browsing and not _has_recent
+
+	func back_to_landing() -> bool:
+		if not catalog_open:
+			return false
+		catalog_open = false
+		category = "全部"
+		search.text = ""
+		search.release_focus()
+		filters.hide()
+		library.hide()
+		landing.show()
+		scroll.scroll_vertical = 0
+		if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+			DisplayServer.virtual_keyboard_hide()
+		return true
 
 	func _build_hero() -> PanelContainer:
 		var card := UIKit.card(UITheme.color("paper_light"))
@@ -111,6 +210,7 @@ class WorldPage extends UIPage:
 		if not is_instance_valid(_carousel):
 			return
 		for child in _carousel.get_children():
+			_carousel.remove_child(child)
 			child.queue_free()
 		var worlds: Array = WorldCatalog.load_all()
 		var cards: Array = []
@@ -123,10 +223,12 @@ class WorldPage extends UIPage:
 		stagger(cards)
 		var peek: Dictionary = SaveService.peek_save()
 		var live: bool = bool(peek.get("ok", false))
+		_has_recent = live
 		if is_instance_valid(hero):
-			hero.visible = true
+			hero.visible = live
+			_recent_label.visible = live
 		if is_instance_valid(_hint):
-			_hint.hide()
+			_hint.visible = not live
 		if is_instance_valid(_hero_button):
 			_hero_button.text = UITheme.copy("继续旅程") if live else HomeData.text().start
 			_hero_button.disabled = peek.get("status") == "future"
@@ -134,10 +236,12 @@ class WorldPage extends UIPage:
 			_hero_stat.text = "未完之生 · 第 %d 幕" % int(peek.state.act) if live else "未历之生 · 从万物开始。"
 			if peek.get("status") in ["future", "corrupt"]:
 				_hero_stat.text = HomeData.text().save_future_title if peek.status == "future" else HomeData.text().save_unreadable
+		_apply_filters()
 
 	func _world_card(entry: Dictionary) -> Control:
 		var world_id := String(entry.get("id", ""))
 		var card := UIKit.card(UITheme.color("paper"))
+		card.set_meta("world_entry", entry)
 		card.custom_minimum_size = Vector2(272, 186)
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		var box := VBoxContainer.new()

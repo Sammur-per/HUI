@@ -25,7 +25,7 @@
     "body": 16,
     "caption": 13,
     "min": 12,
-    "nav": 14
+    "nav": 16
   },
   "radii": {
     "sm": 8,
@@ -37,7 +37,7 @@
     "unit": 8,
     "gap": 16,
     "page": 28,
-    "rail": 96,
+    "rail": 168,
     "touch": 48
   },
   "motion": {

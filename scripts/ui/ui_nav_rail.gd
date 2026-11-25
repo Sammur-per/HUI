@@ -5,7 +5,8 @@ extends Control
 
 signal navigate(page: String)
 
-const ITEM_SIZE := Vector2(76, 74)
+var item_size := Vector2(144, 56)
+var _column: VBoxContainer
 
 var _items: Array[Dictionary] = []
 var _buttons: Dictionary = {}
@@ -14,6 +15,7 @@ var _current := ""
 var _indicator_tween: Tween
 
 func setup(items: Array) -> void:
+	item_size = Vector2(UITheme.space("rail", 168) - 24, 56)
 	_items.clear()
 	for entry in items:
 		if entry is Dictionary:
@@ -22,45 +24,46 @@ func setup(items: Array) -> void:
 		child.queue_free()
 	_buttons.clear()
 	var brand := UIKit.label("洄", 42, true)
-	brand.position = Vector2(0, 20)
+	brand.position = Vector2(0, 32)
 	brand.size = Vector2(UITheme.space("rail", 96), 64)
 	brand.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(brand)
 	var roman := UIKit.label("H U I", 12, false, true)
-	roman.position = Vector2(0, 80)
+	roman.position = Vector2(0, 96)
 	roman.size = Vector2(UITheme.space("rail", 96), 24)
 	roman.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(roman)
 	_indicator = Panel.new()
 	_indicator.add_theme_stylebox_override("panel", UITheme.flat_box(UITheme.color("selected"), "md"))
 	_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_indicator.size = ITEM_SIZE
+	_indicator.size = item_size
 	add_child(_indicator)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
-	column.position = Vector2((UITheme.space("rail", 96) - ITEM_SIZE.x) / 2, 128)
-	column.size = Vector2(ITEM_SIZE.x, 0)
+	_column = column
+	column.add_theme_constant_override("separation", 10)
+	column.position = Vector2(12, maxf(144, (get_viewport_rect().size.y - 5 * 66) / 2))
+	column.size = Vector2(item_size.x, 0)
 	add_child(column)
 	for item in items:
 		var page := String(item.get("page", ""))
 		var holder := Control.new()
-		holder.custom_minimum_size = ITEM_SIZE
+		holder.custom_minimum_size = item_size
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var icon := NavIcon.new()
 		icon.kind = String(item.get("icon", "world"))
-		icon.position = Vector2(ITEM_SIZE.x * 0.5 - 13.0, 12.0)
+		icon.position = Vector2(16, 15)
 		icon.size = Vector2(26, 26)
 		holder.add_child(icon)
 		var caption := UIKit.label(String(item.get("title", "")), UITheme.size("nav", 14))
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		caption.position = Vector2(0, 44)
-		caption.size = Vector2(ITEM_SIZE.x, 20)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		caption.position = Vector2(52, 10)
+		caption.size = Vector2(item_size.x - 60, 36)
 		holder.add_child(caption)
 		var hit := Button.new()
 		hit.flat = true
 		hit.focus_mode = Control.FOCUS_NONE
-		hit.custom_minimum_size = ITEM_SIZE
-		hit.size = ITEM_SIZE
+		hit.custom_minimum_size = item_size
+		hit.size = item_size
 		var empty := StyleBoxEmpty.new()
 		for state_name in ["normal", "hover", "pressed", "focus", "disabled"]:
 			hit.add_theme_stylebox_override(state_name, empty)
@@ -92,7 +95,7 @@ func select(page: String) -> void:
 		if _indicator_tween != null and _indicator_tween.is_valid():
 			_indicator_tween.kill()
 		_indicator_tween = UITheme.ease_in_out(create_tween())
-		_indicator_tween.tween_property(_indicator, "position", holder.position + Vector2((UITheme.space("rail", 96) - ITEM_SIZE.x) / 2, 128),
+		_indicator_tween.tween_property(_indicator, "position", holder.position + _column.position,
 			UITheme.seconds("nav_ms", 0.22))
 
 func _on_item(page: String) -> void:

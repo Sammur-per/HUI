@@ -17,11 +17,24 @@ func _run():
 	await scene_changed
 	var shell = current_scene
 	var router = root.get_node("UIRouter")
-	for page in ["world","create","codex","journal","profile"]:
-		router.go(page)
-		await create_timer(0.45).timeout
-		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://build/brand-" + page + ".png")
+	await create_timer(0.45).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/discovery-landing.png")
+	var world = shell.pages["world"]
+	world.open_catalog()
+	await create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/discovery-library.png")
+	world._open_search()
+	world._set_category("物质篇")
+	await create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/discovery-search.png")
+	world.back_to_landing()
+	root.size = Vector2i(1600,720)
+	await create_timer(0.5).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/discovery-wide.png")
 	shell.show_return("fox")
 	await create_timer(1.0).timeout
 	await RenderingServer.frame_post_draw

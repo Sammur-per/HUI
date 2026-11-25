@@ -58,6 +58,21 @@ func _run() -> void:
 	for filename in DirAccess.open("res://scripts/ui").get_files():
 		if filename.ends_with(".gd"):
 			_expect("res://scripts/ui/" + filename in selected, "Android必须包含UI脚本: " + filename)
+	var world_page: Control = pages["world"]
+	_expect(not world_page.catalog_open and world_page.landing.visible, "万物启动为光环首屏")
+	world_page.open_catalog()
+	_expect(world_page.library.visible and not world_page.landing.visible, "探索按钮进入内置游戏")
+	world_page._open_search()
+	_expect(world_page.filters.visible, "点击搜索展开品牌分类")
+	world_page._set_category("物质篇")
+	_expect(world_page.visible_world_ids == ["permanganate"], "物质分类筛选实际内置游戏")
+	world_page._set_category("动物篇")
+	world_page.search.text = "狐狸"
+	world_page._apply_filters()
+	_expect(world_page.visible_world_ids == ["fox"], "支持直观对象名称搜索")
+	world_page._set_category("宇宙篇")
+	_expect(world_page.visible_world_ids.is_empty(), "未提供世界的分类为空，不伪造游戏")
+	_expect(router.handle_back() == "world_landing" and world_page.landing.visible, "目录返回首屏而非退出应用")
 	var menu_seconds: float = profile.data.stats.total_play_seconds
 	shell._process(5.1)
 	_expect(profile.data.stats.total_play_seconds == menu_seconds, "菜单停留不能计入历生时长")
@@ -118,7 +133,7 @@ func _run() -> void:
 
 	var saved: Dictionary = saves.peek_save()
 	var hero: Control = pages["world"].hero
-	_expect(hero.visible, "无存档时显示推荐一生，避免空大厅")
+	_expect(not hero.visible, "没有存档时不伪造上次玩到")
 	_expect(pages["world"]._hero_button.text == (UITheme.copy("继续旅程") if saved.ok else HomeData.text().start), "推荐卡区分开启和继续，不伪造存档")
 
 	# 知识卡片（U3）：已知卡显示正文与来源，未知卡只显示线索

@@ -19,11 +19,15 @@ var overlay_history: Array[String] = []
 
 var attached := false
 var game_active := false
+var world_back := Callable()
+var _last_back_usec := -1000000
 var _features: Dictionary = {}
 var _features_loaded := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().quit_on_go_back = false
+	get_window().go_back_requested.connect(_request_back)
 	_load_features()
 
 func _load_features() -> void:
@@ -115,6 +119,8 @@ func handle_back() -> String:
 	if current != "world":
 		back_to("world")
 		return "world"
+	if world_back.is_valid() and world_back.call():
+		return "world_landing"
 	quit_requested.emit()
 	return "quit"
 
@@ -135,5 +141,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not attached:
 		return
 	if event.is_action_pressed("ui_cancel"):
-		handle_back()
+		_request_back()
 		get_viewport().set_input_as_handled()
+
+func _request_back() -> void:
+	var tick := Time.get_ticks_usec()
+	if tick - _last_back_usec < 250000:
+		return
+	_last_back_usec = tick
+	handle_back()

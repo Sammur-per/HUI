@@ -142,6 +142,7 @@ func _build_pages() -> void:
 func _wire_page_signals() -> void:
 	var world: Control = pages.get("world")
 	if world != null:
+		UIRouter.world_back = world.back_to_landing
 		world.open_world.connect(_open_world_detail)
 		world.continue_journey.connect(_continue_journey)
 	var create: Control = pages.get("create")
