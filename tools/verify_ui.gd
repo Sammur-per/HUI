@@ -52,6 +52,12 @@ func _run() -> void:
 	shell._transition.set("visible", false)
 
 	var pages: Dictionary = shell.pages
+	var export_config := ConfigFile.new()
+	_expect(export_config.load("res://export_presets.cfg") == OK, "Android导出配置可读取")
+	var selected: PackedStringArray = export_config.get_value("preset.0", "export_files")
+	for filename in DirAccess.open("res://scripts/ui").get_files():
+		if filename.ends_with(".gd"):
+			_expect("res://scripts/ui/" + filename in selected, "Android必须包含UI脚本: " + filename)
 	var menu_seconds: float = profile.data.stats.total_play_seconds
 	shell._process(5.1)
 	_expect(profile.data.stats.total_play_seconds == menu_seconds, "菜单停留不能计入历生时长")

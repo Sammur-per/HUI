@@ -213,3 +213,8 @@ HUI_UI_PERF page=world fps=60.00 p95_ms=16.67 max_ms=16.67 frames=600   ×7 次
 
 基于dsh/ui-shell be8ffce，在codex/ui-brand-v1独立工作区完成：新版品牌词汇与世界命名、纸色主题与边距、六种线条头像、默认昵称未名（不重置旧昵称）、81入口图、83衍生透明水纹、84纸色图标、推荐/继续双状态、保存失败与未来版本保护、菜单不计时、真实时钟性能采样。原DSH架构与世界目录继续复用；facts与玩法tuning零改动。
 最终完整check.ps1 13/13 PASS；本机实际审阅五页和洄归截图。过程中的旧昵称断言与滚动恢复失败已定位修复，不跳过旧测试。没有接真机/安装APK/生成手记/增加完成数；真机性能门槛未验收。详细审核矩阵、已完成和剩余项见UI_DSH_AUDIT.md。
+
+## 2026-11-25 真机安装与旧版清理
+
+已覆盖安装org.hui.demo，真机主页与图鉴正常打开。原存档version5第4幕、个人档案version1共4张收藏保留。安装前备份四包files目录，归档本次outputs。按用户明确授权卸载org.hui.uishell、org.hui.baseline、org.hui.v3preview，三个均返回Success，最终仅org.hui.demo保留。
+修复DSH check.ps1 UTF-8无BOM造成Windows PowerShell5.1解析失败；Android资源白名单原先遗漏新UI脚本，补齐scripts下运行时脚本并增加verify_ui导出清单断言。最终部署先13/13检查，再真实截图与引擎日志确认；没有清除主包数据、修改main或绕过Release门禁。

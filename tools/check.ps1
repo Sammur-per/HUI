@@ -1,4 +1,4 @@
-param([switch]$Release)
+﻿param([switch]$Release)
 # 可从任何工作目录执行；无需 Android SDK 或 JDK。
 . (Join-Path $PSScriptRoot 'common.ps1')
 $step = '读取 Godot 配置'
