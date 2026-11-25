@@ -7,6 +7,8 @@ extends RefCounted
 class WorldPage extends UIPage:
 	signal open_world(world_id: String)
 	signal continue_journey
+	signal title_mode_changed(active: bool)
+	signal settings_requested
 
 	var hero: PanelContainer
 	var _hint: Label
@@ -14,7 +16,8 @@ class WorldPage extends UIPage:
 	var _hero_button: Button
 	var _hero_stat: Label
 	var search: LineEdit
-	var filters: HFlowContainer
+	var filters: HBoxContainer
+	var _category_scroll: ScrollContainer
 	var landing: HBoxContainer
 	var library: VBoxContainer
 	var catalog_open := false
@@ -23,6 +26,12 @@ class WorldPage extends UIPage:
 	var _empty_results: Label
 	var _recent_label: Label
 	var _has_recent := false
+	var _title_continue: Button
+	var _title_progress: Label
+	var _search_entry: Button
+	var _search_back: Button
+	var _view_tween: Tween
+	var _searching := false
 
 	func _init() -> void:
 		page_id = "world"
@@ -37,41 +46,64 @@ class WorldPage extends UIPage:
 		search.add_theme_font_size_override("font_size", UITheme.size("body", 16) + 2)
 		search.focus_entered.connect(_open_search)
 		search.text_changed.connect(func(_query: String) -> void: _apply_filters())
+		search.hide()
 		content.add_child(search)
-		filters = HFlowContainer.new()
-		filters.add_theme_constant_override("h_separation", 8)
-		filters.add_theme_constant_override("v_separation", 8)
+		_search_entry = UIKit.button("⌕  " + words.world_search, UIKit.Variant.SECONDARY, _open_search)
+		_search_entry.hide()
+		content.add_child(_search_entry)
+		_search_back = UIKit.button("← 返回万物", UIKit.Variant.TEXT, _close_search)
+		_search_back.hide()
+		_search_back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		content.add_child(_search_back)
+		_category_scroll = ScrollContainer.new()
+		_category_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		_category_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_category_scroll.custom_minimum_size.y = UITheme.space("touch", 48) + 8
+		_category_scroll.hide()
+		content.add_child(_category_scroll)
+		filters = HBoxContainer.new()
+		filters.add_theme_constant_override("separation", 8)
 		for item in words.world_categories:
 			var key := String(item)
 			var button := UIKit.button(key, UIKit.Variant.SECONDARY, _choose_category.bind(key))
 			button.set_meta("category", key)
 			filters.add_child(button)
 		filters.hide()
-		content.add_child(filters)
+		_category_scroll.hide()
+		_category_scroll.add_child(filters)
 		landing = HBoxContainer.new()
-		landing.add_theme_constant_override("separation", 48)
-		landing.custom_minimum_size.y = 440
+		landing.name = "TitleLanding"
+		landing.custom_minimum_size.y = 590
+		landing.add_theme_constant_override("separation", 32)
 		var intro := VBoxContainer.new()
-		intro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		intro.alignment = BoxContainer.ALIGNMENT_CENTER
-		intro.add_theme_constant_override("separation", 20)
-		intro.add_child(UIKit.label("万物之生", UITheme.size("world_title", 28), true))
-		intro.add_child(UIKit.label(words.slogan.replace("，", "，\n"), 42, true))
-		intro.add_child(UIKit.label(words.world_landing_line, UITheme.size("body", 16) + 2, false))
-		var explore := UIKit.button(words.world_explore + "  →", UIKit.Variant.PRIMARY, open_catalog)
-		explore.custom_minimum_size.x = 232
+		intro.custom_minimum_size.x = 400
+		intro.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		intro.add_theme_constant_override("separation", 18)
+		var eyebrow := UIKit.label("H U I    /    万 物 之 旅", UITheme.size("caption", 16), false)
+		intro.add_child(eyebrow)
+		intro.add_child(UIKit.label("洄", 86, true))
+		intro.add_child(UIKit.rule(Color(UITheme.color("moss"), 0.5)))
+		intro.add_child(UIKit.label("历万物之生，\n见天地之广。", 36, true))
+		intro.add_child(UIKit.label("世界，从此处开始。", UITheme.size("body", 19), false))
+		_title_progress = UIKit.label("", UITheme.size("caption", 13), false, true)
+		_title_progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		intro.add_child(_title_progress)
+		_title_continue = UIKit.button("继续旅程", UIKit.Variant.PRIMARY, func() -> void: continue_journey.emit())
+		_title_continue.custom_minimum_size.x = 300
+		_title_continue.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		intro.add_child(_title_continue)
+		var explore := UIKit.button(words.world_explore + "  →", UIKit.Variant.SECONDARY if SaveService.peek_save().ok else UIKit.Variant.PRIMARY, open_catalog)
+		explore.custom_minimum_size.x = 300
 		explore.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		intro.add_child(explore)
+		var settings := UIKit.button("设置", UIKit.Variant.TEXT, func() -> void: settings_requested.emit())
+		settings.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		intro.add_child(settings)
 		landing.add_child(intro)
-		var portal := TextureRect.new()
-		var atlas := AtlasTexture.new()
-		atlas.atlas = preload("res://assets/ui/brand/entry-reference.png")
-		atlas.region = Rect2(303, 238, 275, 274)
-		portal.texture = atlas
-		portal.custom_minimum_size = Vector2(340, 340)
-		portal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		portal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		portal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var portal := PortalArt.new()
+		portal.custom_minimum_size = Vector2(420, 530)
+		portal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		portal.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		portal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		landing.add_child(portal)
 		content.add_child(landing)
@@ -89,7 +121,7 @@ class WorldPage extends UIPage:
 		library.add_child(UIKit.label(words.world_builtin, UITheme.size("section", 20), true))
 		var shelf := ScrollContainer.new()
 		shelf.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		shelf.custom_minimum_size = Vector2(0, 224)
+		shelf.custom_minimum_size = Vector2(0, 345)
 		_carousel = HBoxContainer.new()
 		_carousel.add_theme_constant_override("separation", 14)
 		shelf.add_child(_carousel)
@@ -100,16 +132,51 @@ class WorldPage extends UIPage:
 		library.hide()
 		refresh()
 
+	func _reveal(node: Control) -> void:
+		if _view_tween != null and _view_tween.is_valid():
+			_view_tween.kill()
+		node.modulate.a = 0.0
+		_view_tween = UITheme.ease_in_out(create_tween())
+		_view_tween.tween_property(node, "modulate:a", 1.0, UITheme.seconds("nav_ms", 0.22))
+
 	func open_catalog() -> void:
+		if catalog_open:
+			return
 		catalog_open = true
 		landing.hide()
 		library.show()
+		_search_entry.show()
 		scroll.scroll_vertical = 0
+		title_mode_changed.emit(false)
+		_reveal(library)
 
 	func _open_search() -> void:
 		open_catalog()
+		if _searching:
+			return
+		_searching = true
+		_search_entry.hide()
+		search.show()
+		_search_back.show()
 		filters.show()
+		_category_scroll.show()
 		_set_category(category)
+		# Search starts with categories. Only tapping the input summons the keyboard.
+		search.release_focus()
+
+	func _close_search() -> void:
+		_searching = false
+		search.text = ""
+		_set_category("全部")
+		search.release_focus()
+		search.hide()
+		_search_back.hide()
+		filters.hide()
+		_category_scroll.hide()
+		_search_entry.show()
+		if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+			DisplayServer.virtual_keyboard_hide()
+		_reveal(library)
 
 	func _choose_category(value: String) -> void:
 		_set_category(value)
@@ -145,6 +212,9 @@ class WorldPage extends UIPage:
 		_hint.visible = browsing and not _has_recent
 
 	func back_to_landing() -> bool:
+		if _searching:
+			_close_search()
+			return true
 		if not catalog_open:
 			return false
 		catalog_open = false
@@ -152,8 +222,14 @@ class WorldPage extends UIPage:
 		search.text = ""
 		search.release_focus()
 		filters.hide()
+		_category_scroll.hide()
 		library.hide()
 		landing.show()
+		search.hide()
+		_search_entry.hide()
+		_search_back.hide()
+		title_mode_changed.emit(true)
+		_reveal(landing)
 		scroll.scroll_vertical = 0
 		if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 			DisplayServer.virtual_keyboard_hide()
@@ -224,6 +300,12 @@ class WorldPage extends UIPage:
 		var peek: Dictionary = SaveService.peek_save()
 		var live: bool = bool(peek.get("ok", false))
 		_has_recent = live
+		_title_progress.visible = live or peek.get("status") in ["future", "corrupt"]
+		_title_continue.visible = live
+		_title_continue.disabled = not live
+		_title_progress.text = "一只狐狸 · 第 %d 幕" % int(peek.state.act) if live else "世界，从此处开始。"
+		if peek.get("status") in ["future", "corrupt"]:
+			_title_progress.text = HomeData.text().save_future_title if peek.status == "future" else HomeData.text().save_unreadable
 		if is_instance_valid(hero):
 			hero.visible = live
 			_recent_label.visible = live
@@ -242,12 +324,12 @@ class WorldPage extends UIPage:
 		var world_id := String(entry.get("id", ""))
 		var card := UIKit.card(UITheme.color("paper"))
 		card.set_meta("world_entry", entry)
-		card.custom_minimum_size = Vector2(272, 186)
+		card.custom_minimum_size = Vector2(maxf(350, (content.custom_minimum_size.x - 14) * 0.5), 320)
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		var box := VBoxContainer.new()
 		box.add_theme_constant_override("separation", 8)
 		var cover := Panel.new()
-		cover.custom_minimum_size = Vector2(0, 104)
+		cover.custom_minimum_size = Vector2(0, 160)
 		cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "md"))
 		var art := preload("res://scripts/ui/world_cover.gd").new()
 		art.entry = entry
@@ -255,6 +337,7 @@ class WorldPage extends UIPage:
 		cover.add_child(art)
 		box.add_child(cover)
 		box.add_child(UIKit.label(String(entry.get("name", "")), UITheme.size("body", 16) + 2, true))
+		box.add_child(UIKit.wrap_label(String(entry.get("subtitle", "")), UITheme.size("caption", 16), UITheme.color("ink_soft")))
 		var status := String(entry.get("status", "soon"))
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 8)
@@ -602,3 +685,51 @@ class ProfilePage extends UIPage:
 			_avatar_display = _avatar_badge(_draft_avatar, 84)
 			row.add_child(_avatar_display)
 			row.move_child(_avatar_display, 0)
+
+# Light/reflection translated from the user's reference into the page itself.
+# No rectangular image card; all ornament is resolution-independent drawing.
+class PortalArt extends Control:
+	func _ready() -> void:
+		resized.connect(queue_redraw)
+
+	func _draw() -> void:
+		var c := Vector2(size.x * 0.52, size.y * 0.35)
+		var r := minf(size.x * 0.23, 122.0)
+		var horizon := size.y * 0.57
+		var gold := Color("d9bb7c")
+		for i in range(40, 0, -1):
+			draw_circle(c, r + i * 3.5, Color(gold, 0.007))
+		for i in range(8, 0, -1):
+			draw_arc(c, r, 0, TAU, 128, Color("fff8df", 0.025), float(i * 3), true)
+		draw_arc(c, r, 0, TAU, 128, Color("fffdf0", 0.96), 2.4, true)
+		draw_line(Vector2(22, horizon), Vector2(size.x - 18, horizon), Color("a7ac91", 0.22), 1, true)
+		# Broken mirrored circle. Increasing ripple distortion softens its lower edge.
+		for i in 52:
+			var t := float(i) / 51.0
+			var y := horizon + 16 + t * r * 1.65
+			var ellipse_x := sqrt(maxf(0.0, 1.0 - pow(t * 2.0 - 1.0, 2))) * r
+			var shift := sin(t * 81.0) * (2.0 + t * 9.0)
+			var alpha := 0.7 * (1.0 - t * 0.7)
+			for side in [-1, 1]:
+				var x: float = c.x + ellipse_x * float(side) + shift
+				draw_line(Vector2(x - 6 - t * 6, y), Vector2(x + 6 + t * 6, y), Color("fffdf0", alpha), 2.0, true)
+			if i % 4 == 0:
+				draw_line(Vector2(c.x - r * 1.35, y), Vector2(c.x + r * 1.35, y), Color("86968b", 0.045), 1, true)
+		# Restrained botanical marginalia; deliberately away from controls and copy.
+		var stem := Vector2(size.x - 26, size.y - 38)
+		for i in 5:
+			var a := stem + Vector2(-i * 13, -i * 22)
+			var b := a + Vector2(-13, -22)
+			draw_line(a, b, Color("81916d", 0.42), 1.3, true)
+			var side := -1.0 if i % 2 == 0 else 1.0
+			var leaf := PackedVector2Array()
+			for j in 25:
+				var t := float(j) / 24.0
+				leaf.append(a.lerp(b + Vector2(side * 24, -8), t) + Vector2(8 * sin(t * PI), -5 * sin(t * PI)))
+			for j in range(24, -1, -1):
+				var t := float(j) / 24.0
+				leaf.append(a.lerp(b + Vector2(side * 24, -8), t) - Vector2(8 * sin(t * PI), -5 * sin(t * PI)))
+			draw_colored_polygon(leaf, Color("99a27b", 0.18))
+			draw_polyline(leaf, Color("81916d", 0.3), 1, true)
+		draw_line(Vector2(28, 42), Vector2(92, 42), Color("879477", 0.5), 1, true)
+		draw_circle(Vector2(103, 42), 2, Color("c69c5c", 0.7))

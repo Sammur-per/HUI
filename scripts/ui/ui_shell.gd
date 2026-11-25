@@ -15,6 +15,7 @@ var words: Dictionary = {}
 var pages: Dictionary = {}
 var current := "world"
 
+var _chrome: Control
 var _nav: Control
 var _page_host: Control
 var _game_host: Node
@@ -23,6 +24,7 @@ var _toast: Label
 var _transition: Control
 var _perf: Control
 var _pause_button: Button
+var _pause_status: Label
 var _ritual: Control
 var _nav_tween: Tween
 
@@ -37,6 +39,7 @@ var _last_instantiate_ms := 0.0
 var _page_snapshots: Dictionary = {}
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	words = HomeData.text()
 	theme = UITheme.theme()
 	# 宽屏（20:9 手机）按视口宽度放大界面层，避免文字过小；1280 宽以下保持 1.0
@@ -47,8 +50,9 @@ func _ready() -> void:
 	UIRouter.nav_changed.connect(_on_nav_changed)
 	UIRouter.overlay_changed.connect(_on_overlay_changed)
 	UIRouter.quit_requested.connect(_on_quit_requested)
-	UIRouter.game_back.connect(pause_game)
+	UIRouter.game_back.connect(_handle_game_back)
 	_show_page("world", "")
+	pages["world"]._reveal(pages["world"].landing)
 	print("HUI_UI_BOOT viewport=", get_viewport_rect().size, " screen=", DisplayServer.screen_get_size(), " renderer=", RenderingServer.get_video_adapter_name(), " debug=", OS.is_debug_build())
 
 # ---------------------------------------------------------------- chrome
@@ -86,15 +90,25 @@ func _build_chrome() -> void:
 		{"page": "profile", "title": UITheme.copy("我的"), "icon": "me"},
 	])
 
+	var overlay_layer := CanvasLayer.new()
+	overlay_layer.name = "AppOverlay"
+	overlay_layer.layer = 30
+	add_child(overlay_layer)
+	_chrome = Control.new()
+	_chrome.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_chrome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chrome.theme = theme
+	overlay_layer.add_child(_chrome)
+
 	_sheet = UI_SHEET.new()
 	_sheet.name = "SheetHost"
 	_sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_sheet)
+	_chrome.add_child(_sheet)
 	_sheet.closed.connect(_on_sheet_closed)
 
 	_transition = HUI_TRANSITION.new()
 	_transition.name = "HuiTransition"
-	add_child(_transition)
+	_chrome.add_child(_transition)
 
 	_toast = UIKit.label("", UITheme.size("body", 16), true)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -102,22 +116,24 @@ func _build_chrome() -> void:
 	_toast.offset_top = -118
 	_toast.offset_bottom = -74
 	_toast.modulate = Color(1, 1, 1, 0.0)
-	add_child(_toast)
+	_chrome.add_child(_toast)
 
 	_perf = PERF_OVERLAY.new()
 	_perf.name = "PerfOverlay"
-	add_child(_perf)
+	_chrome.add_child(_perf)
 
-	# 游戏中左上角暂停键；进入世界才显示（进入/退出由 _enter_world / _exit_world 控制）
-	_pause_button = UIKit.button("暂停", UIKit.Variant.SECONDARY, pause_game)
-	_pause_button.position = Vector2(24, 20)
-	_pause_button.size = Vector2(96, UITheme.space("touch", 48))
+	# 游戏中右上角暂停键；进入世界才显示（进入/退出由 _enter_world / _exit_world 控制）
+	_pause_button = UIKit.button("Ⅱ", UIKit.Variant.SECONDARY, pause_game)
+	_pause_button.tooltip_text = "暂停"
+	_pause_button.position = Vector2(get_viewport_rect().size.x - 88, 20)
+	_pause_button.size = Vector2(56, UITheme.space("touch", 48))
 	_pause_button.visible = false
-	add_child(_pause_button)
+	_chrome.add_child(_pause_button)
+	_chrome.move_child(_pause_button, 0)
 
 	_ritual = HUI_RETURN.new()
 	_ritual.name = "ReturnRitual"
-	add_child(_ritual)
+	_chrome.add_child(_ritual)
 	_ritual.journal_requested.connect(func() -> void: UIRouter.go("journal"))
 
 	get_viewport().size_changed.connect(_on_resize)
@@ -143,6 +159,8 @@ func _wire_page_signals() -> void:
 	var world: Control = pages.get("world")
 	if world != null:
 		UIRouter.world_back = world.back_to_landing
+		world.title_mode_changed.connect(_sync_title_layout)
+		world.settings_requested.connect(func() -> void: UIRouter.open_overlay("settings"))
 		world.open_world.connect(_open_world_detail)
 		world.continue_journey.connect(_continue_journey)
 	var create: Control = pages.get("create")
@@ -169,6 +187,7 @@ func _on_nav_changed(page: String, previous: String) -> void:
 
 func _show_page(page: String, previous: String) -> void:
 	current = page
+	_sync_title_layout(page == "world" and not pages["world"].catalog_open)
 	if is_instance_valid(_nav):
 		_nav.select(page)
 	var target: Control = pages.get(page)
@@ -183,6 +202,9 @@ func _show_page(page: String, previous: String) -> void:
 		# UIPage.activate keeps scroll memory and stops processing on hidden pages
 		if node.has_method("activate"):
 			node.activate(false)
+			if String(key) == previous and not _reduced_motion():
+				node.visible = true
+				node.modulate.a = 1.0
 		else:
 			node.visible = false
 			node.process_mode = Node.PROCESS_MODE_DISABLED
@@ -214,13 +236,40 @@ func _show_page(page: String, previous: String) -> void:
 	_nav_tween = UITheme.ease_in_out(create_tween().set_parallel(true))
 	_nav_tween.tween_property(target, "modulate:a", 1.0, UITheme.seconds("nav_ms", 0.22))
 	_nav_tween.tween_property(target, "position", Vector2.ZERO, UITheme.seconds("nav_ms", 0.22))
+	var outgoing: Control = pages.get(previous)
+	if is_instance_valid(outgoing) and outgoing != target:
+		_nav_tween.tween_property(outgoing, "modulate:a", 0.0, UITheme.seconds("nav_ms", 0.22))
+		_nav_tween.chain().tween_callback(func() -> void:
+			outgoing.visible = false
+			outgoing.modulate.a = 1.0)
 
 func _reduced_motion() -> bool:
-	return UITheme.motion("nav_ms", 220) <= 1.0
+	return UITheme.reduced_motion() or UITheme.motion("nav_ms", 220) <= 1.0
+
+func _sync_title_layout(active: bool) -> void:
+	if not is_instance_valid(_nav):
+		return
+	_nav.visible = not active and not is_instance_valid(game)
+	_page_host.offset_left = UITheme.space("page", 28) if active else UITheme.space("rail", 168)
+	var world: Control = pages.get("world")
+	if is_instance_valid(world):
+		world.content.custom_minimum_size.x = minf(1180.0, get_viewport_rect().size.x - _page_host.offset_left - UITheme.space("page", 28) * 2)
 
 func _on_resize() -> void:
 	if is_instance_valid(_nav):
-		_nav.size = Vector2(UITheme.space("rail", 96), get_viewport_rect().size.y)
+		_nav.size = Vector2(UITheme.space("rail", 168), get_viewport_rect().size.y)
+	if is_instance_valid(_pause_button):
+		# Same safe-area conversion as the gameplay touch controls.
+		var safe := DisplayServer.get_display_safe_area()
+		var screen_size := DisplayServer.screen_get_size()
+		var right := maxf(0.0, screen_size.x - safe.end.x) if safe.size.x > 0 else 0.0
+		var top := maxf(0.0, safe.position.y) if safe.size.y > 0 else 0.0
+		var factor := get_viewport_rect().size.x / maxf(1.0, screen_size.x)
+		_pause_button.position = Vector2(get_viewport_rect().size.x - 80 - right * factor, 20 + top * factor)
+	if is_instance_valid(game) and is_instance_valid(game.text_sequence):
+		game.text_sequence.set_menu_exclusion(_pause_button.get_global_rect())
+	if not pages.is_empty():
+		_sync_title_layout(current == "world" and not pages["world"].catalog_open)
 
 # ---------------------------------------------------------------- overlays
 
@@ -243,10 +292,28 @@ func _on_overlay_changed(route: String, opened: bool) -> void:
 			_:
 				pass
 
-func _on_sheet_closed(_route: String) -> void:
+func _on_sheet_closed(route: String) -> void:
 	UIRouter.overlay = ""
-	if UIRouter.overlay_history.is_empty():
-		UIRouter.overlay_history.clear()
+	UIRouter.overlay_history.clear()
+	if is_instance_valid(game) and paused:
+		if route == "pause":
+			paused = false
+			get_tree().paused = false
+		else:
+			UIRouter.open_overlay("pause")
+
+func _handle_game_back() -> void:
+	if _entering:
+		return
+	if not paused:
+		pause_game()
+	elif _sheet.route() == "pause":
+		_resume()
+	elif _sheet.is_open():
+		UIRouter.overlay = "pause"
+		_open_pause()
+	else:
+		_resume()
 
 func toast(message: String) -> void:
 	if not is_instance_valid(_toast):
@@ -487,8 +554,19 @@ func _open_settings() -> void:
 	row.add_child(value)
 	row.add_child(UIKit.button("＋", UIKit.Variant.SECONDARY, func() -> void: _nudge_volume(0.1, value)))
 	body.add_child(row)
-	body.add_child(UIKit.button("清除全部数据", UIKit.Variant.SECONDARY, _confirm_clear_all))
-	_sheet.open("settings", func() -> Control: return body)
+	var motion_button := UIKit.button("", UIKit.Variant.SECONDARY)
+	motion_button.text = "减少动态效果：" + ("开" if UITheme.reduced_motion() else "关")
+	motion_button.pressed.connect(func() -> void:
+		UITheme.set_reduced_motion(not UITheme.reduced_motion())
+		motion_button.text = "减少动态效果：" + ("开" if UITheme.reduced_motion() else "关"))
+	body.add_child(motion_button)
+	if not is_instance_valid(game):
+		body.add_child(UIKit.button("清除全部数据", UIKit.Variant.TEXT, _confirm_clear_all))
+	else:
+		body.add_child(UIKit.button("返回暂停菜单", UIKit.Variant.TEXT, func() -> void:
+			UIRouter.overlay = "pause"
+			_open_pause()))
+	_sheet.open("settings", func() -> Control: return body, UI_SHEET.Kind.CENTER)
 
 func _nudge_volume(delta: float, label: Label) -> void:
 	var current_volume: float = float(ProfileService.data.get("settings", {}).get("master_volume", 0.8))
@@ -589,7 +667,7 @@ func _enter_world(mode: int) -> void:
 	_sheet.close()
 	var cover := _cover_overlay(entry)
 	if is_instance_valid(_transition):
-		move_child(cover, _transition.get_index())
+		_chrome.move_child(cover, _transition.get_index())
 	await _zoom_in(cover)
 	_transition.play(mode)
 	await _transition.finished
@@ -620,6 +698,7 @@ func _enter_world(mode: int) -> void:
 		cover.queue_free()
 	if is_instance_valid(_pause_button):
 		_pause_button.visible = true
+		_on_resize()
 	UIRouter.game_active = true
 	paused = false
 	get_tree().paused = false
@@ -632,7 +711,7 @@ func _cover_overlay(entry: Dictionary) -> Control:
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.mouse_filter = Control.MOUSE_FILTER_STOP
 	cover.add_theme_stylebox_override("panel", UITheme.flat_box(WorldCatalog.theme_of(entry), "sm"))
-	add_child(cover)
+	_chrome.add_child(cover)
 	var cover_path := String(entry.get("cover", ""))
 	if not cover_path.is_empty() and ResourceLoader.exists(cover_path):
 		var tex := TextureRect.new()
@@ -684,6 +763,8 @@ func _exit_world(mode: int) -> void:
 	_page_host.visible = true
 	_nav.visible = true
 	UIRouter.reset_to_world()
+	pages["world"].open_catalog()
+	pages["world"].refresh()
 	_show_page("world", "")
 	print("HUI_UI_BOOT viewport=", get_viewport_rect().size, " screen=", DisplayServer.screen_get_size(), " renderer=", RenderingServer.get_video_adapter_name(), " debug=", OS.is_debug_build())
 
@@ -698,28 +779,35 @@ func pause_game() -> void:
 func _open_pause() -> void:
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
-	body.add_child(UIKit.label("暂停", UITheme.size("world_title", 28), true))
-	body.add_child(UIKit.button("继续", UIKit.Variant.PRIMARY, _resume))
-	body.add_child(UIKit.button(UITheme.copy("回到主页（自动存档）"), UIKit.Variant.SECONDARY, _return_home))
-	body.add_child(UIKit.button(UITheme.copy("重新开始"), UIKit.Variant.SECONDARY, _confirm_restart))
-	var volume_value: Variant = (ProfileService.data.get("settings", {}) as Dictionary).get("master_volume", 0.8)
-	var volume_label := UIKit.label("音量 %d%%" % int(float(volume_value) * 100.0), UITheme.size("caption", 13), false, true)
-	var volume_row := HBoxContainer.new()
-	volume_row.add_theme_constant_override("separation", 10)
-	volume_row.add_child(UIKit.button("音量 −", UIKit.Variant.TEXT, func() -> void: _nudge_volume(-0.1, volume_label)))
-	volume_row.add_child(volume_label)
-	volume_row.add_child(UIKit.button("音量 ＋", UIKit.Variant.TEXT, func() -> void: _nudge_volume(0.1, volume_label)))
-	body.add_child(volume_row)
-	_sheet.open("pause", func() -> Control: return body)
+	var title := UIKit.label("暂停", UITheme.size("world_title", 28), true)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(title)
+	var progress := UIKit.label("一只狐狸 · 第 %d 幕" % WorldState.get_act(), UITheme.size("caption", 13), false, true)
+	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(progress)
+	_pause_status = UIKit.wrap_label("返回前会保存当前旅程。", UITheme.size("caption", 13), UITheme.color("ink_soft"))
+	_pause_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(_pause_status)
+	body.add_child(UIKit.button("继续游戏", UIKit.Variant.PRIMARY, _resume))
+	body.add_child(UIKit.button("保存并返回万物", UIKit.Variant.SECONDARY, _return_home))
+	body.add_child(UIKit.button("设置", UIKit.Variant.SECONDARY, func() -> void:
+		UIRouter.overlay = "settings"
+		_open_settings()))
+	body.add_child(UIKit.button("重新开始", UIKit.Variant.TEXT, _confirm_restart))
+	_sheet.open("pause", func() -> Control: return body, UI_SHEET.Kind.CENTER)
 
 func _resume() -> void:
-	_sheet.close()
-	paused = false
-	get_tree().paused = false
+	if _sheet.is_open():
+		_sheet.close()
+	else:
+		paused = false
+		get_tree().paused = false
 
 func _return_home() -> void:
 	if not SaveService.save_game() or (not ProfileService.read_only and not ProfileService.save_profile()):
 		toast(words.save_failed)
+		if is_instance_valid(_pause_status):
+			_pause_status.text = "保存未完成，仍停留在当前游戏。请重试或继续游戏。"
 		return
 	_sheet.close()
 	get_tree().paused = false
@@ -727,16 +815,16 @@ func _return_home() -> void:
 
 func _confirm_restart() -> void:
 	_sheet.open("confirm_restart", func() -> Control: return _confirm_body(
-		UITheme.copy("重新开始这段生命？"), "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", UITheme.copy("重新开始"), _do_restart))
+		UITheme.copy("重新开始这段生命？"), "当前旅程的进度会被清除，个人档案与已收集的知识会保留。", UITheme.copy("重新开始"), _do_restart), UI_SHEET.Kind.CENTER)
 
 ## 清除全部数据必须两次确认，且明确提示会删除知识卡片与手记。
 func _confirm_clear_all() -> void:
 	_sheet.open("confirm_clear_1", func() -> Control: return _confirm_body(
-		"清除全部数据？", "会删除个人档案、知识卡片、手记与旅程记录，且无法恢复。", "继续", _confirm_clear_all_second))
+		"清除全部数据？", "会删除个人档案、知识卡片、手记与旅程记录，且无法恢复。", "继续", _confirm_clear_all_second), UI_SHEET.Kind.CENTER)
 
 func _confirm_clear_all_second() -> void:
 	_sheet.open("confirm_clear_2", func() -> Control: return _confirm_body(
-		"真的清除？", "这是最后一步确认。清除后，你收集过的一切都不会再回来。", "全部清除", _do_clear_all))
+		"真的清除？", "这是最后一步确认。清除后，你收集过的一切都不会再回来。", "全部清除", _do_clear_all), UI_SHEET.Kind.CENTER)
 
 func _confirm_body(title: String, text: String, action_text: String, action: Callable) -> Control:
 	var body := VBoxContainer.new()
@@ -745,7 +833,12 @@ func _confirm_body(title: String, text: String, action_text: String, action: Cal
 	body.add_child(UIKit.wrap_label(text, UITheme.size("body", 16)))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	row.add_child(UIKit.button("取消", UIKit.Variant.SECONDARY, func() -> void: _sheet.close()))
+	row.add_child(UIKit.button("取消", UIKit.Variant.SECONDARY, func() -> void:
+		if is_instance_valid(game) and paused:
+			UIRouter.overlay = "pause"
+			_open_pause()
+		else:
+			_sheet.close()))
 	row.add_child(UIKit.button(action_text, UIKit.Variant.PRIMARY, action))
 	body.add_child(row)
 	return body
@@ -770,7 +863,9 @@ func _do_clear_all() -> void:
 	_show_page("profile", current)
 
 func _on_quit_requested() -> void:
-	toast("再按一次返回键退出")
+	_sheet.open("quit", func() -> Control: return _confirm_body(
+		"离开洄？", "已保存的旅程会保留，下次可以继续。", "退出", func() -> void: get_tree().quit()), UI_SHEET.Kind.CENTER)
+	UIRouter.overlay = "quit"
 
 func _notification(what: int) -> void:
 	match what:

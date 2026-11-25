@@ -11,6 +11,7 @@ var _text: Label
 var _hint: Label
 var _skip: TouchAction
 var _elapsed := 0.0
+var _menu_exclusion := Rect2()
 
 func configure(tuning: Dictionary, labels: Dictionary) -> void:
 	_tuning = tuning
@@ -36,6 +37,10 @@ func configure(tuning: Dictionary, labels: Dictionary) -> void:
 	_layout()
 	hide()
 
+func set_menu_exclusion(rect: Rect2) -> void:
+	_menu_exclusion = rect
+	_layout()
+
 func _layout() -> void:
 	var viewport := get_viewport_rect().size
 	_text.position = Vector2((viewport.x - 720) / 2, viewport.y / 2 - 90)
@@ -43,6 +48,8 @@ func _layout() -> void:
 	_hint.position = Vector2(viewport.x / 2 - 120, viewport.y - 90)
 	_hint.size = Vector2(240, 40)
 	_skip.position = Vector2(viewport.x - 180, 36)
+	if _menu_exclusion.has_area():
+		_skip.position.x = minf(_skip.position.x, _menu_exclusion.position.x - _skip.size.x - 16)
 
 func play(lines: Array, from_index := 0) -> void:
 	_lines = lines
@@ -82,6 +89,8 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not active:
+		return
+	if (event is InputEventScreenTouch or event is InputEventMouseButton) and _menu_exclusion.has_point(event.position):
 		return
 	var next: bool = event is InputEventScreenTouch and event.pressed and not event.canceled and not _skip.get_global_rect().has_point(event.position)
 	next = next or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not OS.has_feature("android") and not _skip.get_global_rect().has_point(event.position))

@@ -60,10 +60,11 @@ func _run() -> void:
 			_expect("res://scripts/ui/" + filename in selected, "Android必须包含UI脚本: " + filename)
 	var world_page: Control = pages["world"]
 	_expect(not world_page.catalog_open and world_page.landing.visible, "万物启动为光环首屏")
+	_expect(not shell._nav.visible and not world_page.search.visible, "标题屏不显示导航或搜索")
 	world_page.open_catalog()
 	_expect(world_page.library.visible and not world_page.landing.visible, "探索按钮进入内置游戏")
 	world_page._open_search()
-	_expect(world_page.filters.visible, "点击搜索展开品牌分类")
+	_expect(world_page.filters.visible and world_page.search.visible and not world_page.search.has_focus(), "搜索先展示分类不抢键盘焦点")
 	world_page._set_category("物质篇")
 	_expect(world_page.visible_world_ids == ["permanganate"], "物质分类筛选实际内置游戏")
 	world_page._set_category("动物篇")
@@ -72,6 +73,7 @@ func _run() -> void:
 	_expect(world_page.visible_world_ids == ["fox"], "支持直观对象名称搜索")
 	world_page._set_category("宇宙篇")
 	_expect(world_page.visible_world_ids.is_empty(), "未提供世界的分类为空，不伪造游戏")
+	_expect(router.handle_back() == "world_landing" and world_page.catalog_open and not world_page._searching, "搜索返回目录并恢复全部分类")
 	_expect(router.handle_back() == "world_landing" and world_page.landing.visible, "目录返回首屏而非退出应用")
 	var menu_seconds: float = profile.data.stats.total_play_seconds
 	shell._process(5.1)
@@ -94,7 +96,8 @@ func _run() -> void:
 	router.go("codex")
 	await _frames(8)
 	_expect(String(router.current) == "codex", "导航切换到图鉴")
-	_expect(pages["codex"].visible and not pages["world"].visible, "页面可见性随导航更新")
+	await create_timer(0.25).timeout
+	_expect(pages["codex"].visible and not pages["world"].visible, "交叠过渡结束后仅目标页面可见")
 	_expect(pages["world"].process_mode == Node.PROCESS_MODE_DISABLED, "隐藏页停止 process")
 
 	router.handle_back()
@@ -108,6 +111,9 @@ func _run() -> void:
 	await _frames(3)
 	_expect(quit_hit[0], "世界页返回触发退出确认")
 	router.quit_requested.disconnect(on_quit)
+	_expect(shell._sheet.is_open() and router.overlay == "quit", "退出提示有真实确认菜单")
+	router.close_overlay()
+	await _frames(20)
 
 	router.go("profile")
 	await _frames(6)
@@ -232,22 +238,54 @@ func _run() -> void:
 	_expect(not shell._entering, "进入流程结束后防重复触发标志复位")
 
 	# 游戏中暂停（U4）
-	_expect(shell._pause_button.visible, "进入世界后显示左上角暂停键")
+	_expect(shell._pause_button.visible, "进入世界后显示右上角暂停键")
+	var sequence: Control = shell.game.text_sequence
+	var sequence_index: int = sequence.index
+	sequence._elapsed = 1.0
+	var menu_touch := InputEventScreenTouch.new()
+	menu_touch.pressed = true
+	menu_touch.position = shell._pause_button.get_global_rect().get_center()
+	sequence._input(menu_touch)
+	_expect(sequence.index == sequence_index, "剧情输入不拦截暂停触摸或误推进文字")
+	_expect(sequence._skip.get_global_rect().end.x < shell._pause_button.position.x, "剧情跳过按钮避开暂停")
 	router.handle_back()
 	await _frames(12)
-	_expect(shell._sheet.is_open() and String(router.overlay) == "pause", "游戏内返回键打开暂停半页")
+	_expect(shell._sheet.is_open() and String(router.overlay) == "pause", "游戏内返回键打开暂停菜单")
+	_expect(shell._sheet._panel.size.y <= shell._sheet._body.get_combined_minimum_size().y + 50, "暂停面板高度紧贴实际内容，不能残留旧面板高度")
+	_expect(shell._sheet.get_parent().get_parent() is CanvasLayer, "暂停层独立覆盖游戏HUD")
+	router.handle_back()
+	await _frames(22)
+	_expect(not shell.paused and not paused, "暂停菜单再次返回可以恢复游戏")
+	shell.pause_game()
+	await _frames(20)
+	shell._sheet.close()
+	await _frames(22)
+	_expect(not shell.paused and not paused, "关闭暂停菜单同步解除暂停")
+	shell.pause_game()
+	await _frames(20)
+	shell._confirm_restart()
+	await _frames(20)
+	router.handle_back()
+	await _frames(20)
+	_expect(shell.paused and shell._sheet.route() == "pause", "取消重开返回暂停，不误恢复或重置")
 	var previous_game: Node = shell.game
 	DirAccess.make_dir_absolute(saves.save_path + ".tmp")
 	shell._return_home()
 	_expect(shell.game == previous_game and shell.paused, "保存失败保留当前世界和暂停状态")
 	DirAccess.remove_absolute(saves.save_path + ".tmp")
 	shell._resume()
-	await _frames(14)
+	await _frames(22)
 	_expect(not shell._sheet.is_open() and not paused, "继续关掉暂停并解除整棵树暂停")
 
-	# leave the world cleanly so the tree can shut down without leaked scene nodes
-	shell._free_game()
-	router.game_active = false
+	# Normal save/return retains progress and goes straight to the catalog.
+	shell.pause_game()
+	await _frames(20)
+	var act_before: int = state.get_act()
+	shell._return_home()
+	await _frames(25)
+	_expect(not is_instance_valid(shell.game) and not paused, "正常保存返回释放世界并解除暂停")
+	_expect(world_page.catalog_open and shell._nav.visible, "保存返回直达目录")
+	_expect(saves.peek_save().ok and int(saves.peek_save().state.act) == act_before, "保存返回保留实际幕数")
 	await _frames(4)
 
 	# 我的：昵称与头像（U4）

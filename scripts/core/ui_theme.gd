@@ -83,8 +83,27 @@ static func motion(key: String, fallback := 220) -> float:
 	var motion_data: Dictionary = _data.get("motion", {})
 	return float(motion_data.get(key, fallback))
 
+static var _reduce_loaded := false
+static var _reduce := false
+
+static func reduced_motion() -> bool:
+	if not _reduce_loaded:
+		_reduce_loaded = true
+		var preferences := ConfigFile.new()
+		if preferences.load("user://ui_preferences.cfg") == OK:
+			_reduce = bool(preferences.get_value("accessibility", "reduced_motion", false))
+	return _reduce
+
+static func set_reduced_motion(value: bool) -> void:
+	_reduce_loaded = true
+	_reduce = value
+	var preferences := ConfigFile.new()
+	preferences.set_value("accessibility", "reduced_motion", value)
+	if preferences.save("user://ui_preferences.cfg") != OK:
+		push_warning("无法保存动态效果偏好")
+
 static func seconds(key: String, fallback := 0.22) -> float:
-	return motion(key, fallback * 1000.0) / 1000.0
+	return 0.001 if reduced_motion() else motion(key, fallback * 1000.0) / 1000.0
 
 ## Cubic, ease-out, never bounce — the only easing the UI is allowed to use.
 static func ease_in_out(tween: Tween) -> Tween:

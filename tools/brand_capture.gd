@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize():
 	call_deferred("_run")
 func _run():
-	root.size = Vector2i(1280,720)
+	root.size = Vector2i(1600,720)
 	root.content_scale_size = Vector2i(1280,720)
 	var state = root.get_node("WorldState")
 	var profile = root.get_node("ProfileService")
@@ -31,10 +31,29 @@ func _run():
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://build/discovery-search.png")
 	world.back_to_landing()
+	world.back_to_landing()
 	root.size = Vector2i(1600,720)
 	await create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://build/discovery-wide.png")
+	shell._world_id = "fox"
+	shell._start_new_journey()
+	var deadline := Time.get_ticks_msec() + 12000
+	while not is_instance_valid(shell.game) and Time.get_ticks_msec() < deadline:
+		await create_timer(0.05).timeout
+	shell.pause_game()
+	await create_timer(0.4).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/flow-pause.png")
+	print("FLOW_PANEL size=", shell._sheet._panel.size, " min=", shell._sheet._panel.get_combined_minimum_size(), " body=",shell._sheet._body.get_combined_minimum_size())
+	shell._handle_game_back()
+	await create_timer(0.4).timeout
+	shell.pause_game()
+	await create_timer(0.3).timeout
+	shell._return_home()
+	await create_timer(0.4).timeout
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/flow-saved-catalog.png")
 	shell.show_return("fox")
 	await create_timer(1.0).timeout
 	await RenderingServer.frame_post_draw

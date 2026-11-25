@@ -19,13 +19,13 @@
     "fallback_note": "内置字体回退，思源宋体/黑体未接入（见 DECISIONS）"
   },
   "sizes": {
-    "page_title": 34,
-    "world_title": 28,
-    "section": 20,
-    "body": 16,
-    "caption": 13,
-    "min": 12,
-    "nav": 16
+    "page_title": 40,
+    "world_title": 30,
+    "section": 24,
+    "body": 19,
+    "caption": 16,
+    "min": 14,
+    "nav": 18
   },
   "radii": {
     "sm": 8,
