@@ -1,5 +1,6 @@
 extends Control
-var art: TextureRect
+var art: Control
+var star: Control
 var enter: Button
 var entering := false
 var hit_count := 0
@@ -19,14 +20,10 @@ func _ready() -> void:
 	paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	paper.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(paper)
-	art=TextureRect.new()
-	art.texture=preload("res://assets/ui/brand/world-entrance-66.jpg")
-	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode=TextureRect.STRETCH_SCALE
+	art=preload("res://scripts/ui/entrance_disc.gd").new()
+	star=art
+	art.name="DynamicWorldEntrance"
 	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var material := ShaderMaterial.new()
-	material.shader=preload("res://assets/ui/brand/entrance-selective.gdshader")
-	art.material=material
 	add_child(art)
 	enter=Button.new()
 	enter.name="EnterMedallion"
@@ -47,6 +44,7 @@ func _ready() -> void:
 		prologue.state_path=prologue_state_path
 		prologue.setup(self)
 		prologue.completed.connect(func(_skipped: bool) -> void:
+			star.release_prologue()
 			_prologue_complete=true
 			prologue=null)
 		add_child(prologue)
@@ -59,10 +57,11 @@ func _guard_corner(event: InputEvent) -> void:
 			enter.accept_event()
 func _layout() -> void:
 	var vp := get_viewport_rect().size
-	var ratio := minf(vp.x/(SOURCE.x*0.94),vp.y/SOURCE.y)*0.96
-	art.size=SOURCE*Vector2(0.94,1)*ratio
+	var ratio := minf(vp.x/SOURCE.x,vp.y/SOURCE.y)*0.96
+	art.size=SOURCE*ratio
+	star.fit(ratio)
 	art.position=(vp-art.size)*0.5
-	var centre := art.position+Vector2(835*0.94,474)*ratio
+	var centre := art.position+Vector2(star.layout.center[0],star.layout.center[1])*ratio
 	enter.size=Vector2.ONE*140*ratio
 	enter.position=centre-enter.size*0.5
 func _enter() -> void:
@@ -70,6 +69,7 @@ func _enter() -> void:
 		return
 	entering=true
 	hit_count+=1
+	star.start_enter()
 	enter.disabled=true
 	var err := ResourceLoader.load_threaded_request(SHELL)
 	if err!=OK:

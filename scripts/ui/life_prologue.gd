@@ -125,6 +125,8 @@ func _layout() -> void:
 		label.add_theme_font_size_override("font_size",int(30*_z))
 	_centre_word.size=Vector2(120,110)*_z
 	_centre_word.position=view*0.5-Vector2(60,55)*_z
+	if is_instance_valid(_host):
+		_centre_word.position=_host.enter.position+_host.enter.size*0.5-Vector2(60,55)*_z
 	_centre_word.add_theme_font_size_override("font_size",int(38*_z))
 	_update_visuals()
 
@@ -213,6 +215,7 @@ func _update_visuals() -> void:
 		node.material.set_shader_parameter("chroma",(0.52 if item.colour else 0.0)*(1-_ramp(34,36,t)))
 	if is_instance_valid(_host):
 		_host.art.modulate.a=_ramp(43.5,46.8,t)
+		_host.star.prologue_time(t)
 
 func _set_width(sprite: Sprite2D, width: float) -> void:
 	sprite.scale=Vector2.ONE*width/sprite.texture.get_width()
@@ -308,7 +311,7 @@ func _draw() -> void:
 		draw_polyline(points,Color(INK,alpha),0.95,true)
 	# The last three ellipses lift into the real star chart's circle dimensions.
 	for i in 3:
-		var desired: float=[456.0,309.0,175.0][i]*ratio
+		var desired: float=[464.0,305.0,172.0][i]*ratio
 		var r:=lerpf(285-float(i)*62,desired,lift)
 		var points:=PackedVector2Array()
 		for j in 181:
@@ -326,7 +329,7 @@ func _draw() -> void:
 	# Hide the inherited image's lettering until the live Song-type 洄 has faded.
 	# This local paper medallion releases the original 入洄 without double text.
 	var lettering_cover:=_envelope(43.2,43.5,45.3,46.3,t)
-	draw_circle(target_centre,54.0*ratio,Color(PAPER,lettering_cover))
+	draw_circle(target_centre,64.0*ratio,Color(PAPER,lettering_cover))
 
 func advance() -> void:
 	if finished:
