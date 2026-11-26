@@ -27,6 +27,6 @@ tools/verify_entrance_v2.gd一次集中采样0/15/30/60/90/150/180秒等效角�
 
 tools/record_entrance_v2.gd从序章40秒开始，录制31秒：约7秒序章末尾+24秒动态星盘。可用Godot --fixed-fps 24 --write-movie build/entrance-v2/motion.avi --script tools/record_entrance_v2.gd逐帧记录。加 -- --preview 则保留窗口继续交互。视频不作为游戏资源。
 
-完整tools/check.ps1为13/13。普通Windows OpenGL/RTX4050实际渲染；新序章/星盘没有Canvas去底Shader。导航回归退出时仍有此前已在旧版复现的2个RefCounted警告，本轮不做无关导航重构。Android真机、180秒实际连跑、设备60FPS与音频未验收；Movie Maker固定帧率不能作为手机性能证据。没有执行或绕过Release门禁，知识事实核实状态未改。
+完整tools/check.ps1为13/13。普通Windows OpenGL/RTX4050实际渲染；新序章/星盘没有Canvas去底Shader。导航回归退出时仍有此前已在旧版复现的2个RefCounted警告，本轮不做无关导航重构。Android真机、180秒实际连跑与设备60FPS未验收；后续Windows配乐验收见MUSIC.md；Movie Maker固定帧率不能作为手机性能证据。没有执行或绕过Release门禁，知识事实核实状态未改。
 
 预览和截图前将APPDATA/LOCALAPPDATA设为build下独立目录，build/.gdignore排除缓存与画面被工程导入。测试不写玩家原有旅程/收藏，未安装手机、未推送或合并main。

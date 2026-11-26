@@ -39,6 +39,7 @@ var _last_instantiate_ms := 0.0
 var _page_snapshots: Dictionary = {}
 
 func _ready() -> void:
+	MusicService.play_theme("navigation")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	words = HomeData.text()
 	theme = UITheme.theme()
@@ -703,6 +704,7 @@ func _enter_world(mode: int) -> void:
 	_last_instantiate_ms = float(Time.get_ticks_usec() - instantiate_start) / 1000.0
 	game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_game_host.add_child(game)
+	MusicService.silence()
 	if is_instance_valid(cover):
 		cover.queue_free()
 	if is_instance_valid(_pause_button):
@@ -762,6 +764,7 @@ func _free_game() -> void:
 	game = null
 
 func _exit_world(mode: int) -> void:
+	MusicService.play_theme("navigation")
 	get_tree().paused = false
 	paused = false
 	UIRouter.game_active = false

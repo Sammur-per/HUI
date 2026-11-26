@@ -12,6 +12,7 @@ const SHELL := "res://scenes/app.tscn"
 const SOURCE := Vector2(1672,941)
 const PAPER := Color("#F1E6CE")
 func _ready() -> void:
+	MusicService.play_theme("entrance")
 	get_tree().root.set_meta("hui_current_flow",true)
 	UIRouter.world_back=Callable()
 	UIRouter.quit_requested.connect(_confirm_exit)

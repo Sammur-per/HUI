@@ -13,6 +13,7 @@ WorldState="*res://scripts/core/world_state.gd"
 SaveService="*res://scripts/core/save_service.gd"
 ProfileService="*res://scripts/core/profile_service.gd"
 UIRouter="*res://scripts/ui/ui_router.gd"
+MusicService="*res://scripts/core/music_service.gd"
 
 [display]
 
