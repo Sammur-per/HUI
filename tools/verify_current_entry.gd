@@ -9,8 +9,14 @@ func _run() -> void:
  root.get_node("ProfileService").configure(state,"user://current-integration/profile.json")
  root.get_node("SaveService").configure(state,"user://current-integration/save.json")
  root.get_node("ProfileService").load_profile()
- change_scene_to_file("res://scenes/world_entrance.tscn")
- await scene_changed
+ var viewed:=ConfigFile.new()
+ viewed.set_value("prologue","viewed",true)
+ DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://current-integration"))
+ viewed.save("user://current-integration/prologue.cfg")
+ var scene=load("res://scenes/world_entrance.tscn").instantiate()
+ scene.prologue_state_path="user://current-integration/prologue.cfg"
+ root.add_child(scene)
+ current_scene=scene
  await create_timer(0.6).timeout
  await RenderingServer.frame_post_draw
  if root.get_texture().get_image().save_png("res://build/current-entry.png")!=OK:
@@ -45,5 +51,9 @@ func _run() -> void:
   quit(7)
   return
  await create_timer(0.3).timeout
+ if is_instance_valid(current_scene.prologue):
+  current_scene.prologue.persist_viewed=false
+  current_scene.prologue.finish(true)
+  await process_frame
  print("CURRENT_ENTRY PASS six partial-colour masks; duplicate-click guard; latest navigation direct handoff")
  quit()

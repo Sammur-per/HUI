@@ -3,6 +3,10 @@ var art: TextureRect
 var enter: Button
 var entering := false
 var hit_count := 0
+@export var prologue_state_path := "user://prologue.cfg"
+@export var force_prologue := false
+var prologue: Control
+var _prologue_complete := false
 const SHELL := "res://scenes/app.tscn"
 const SOURCE := Vector2(1672,941)
 const PAPER := Color("#F1E6CE")
@@ -28,13 +32,26 @@ func _ready() -> void:
 	enter.name="EnterMedallion"
 	enter.tooltip_text="入洄"
 	enter.focus_mode=Control.FOCUS_NONE
-	for state in ["normal","hover","pressed","focus"]:
+	for state in ["normal","hover","pressed","focus","disabled"]:
 		enter.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	enter.pressed.connect(_enter)
 	enter.gui_input.connect(_guard_corner)
 	add_child(enter)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	var prologue_script := preload("res://scripts/ui/life_prologue.gd")
+	if force_prologue or not prologue_script.has_viewed(prologue_state_path):
+		enter.disabled=true
+		art.modulate.a=0
+		prologue=prologue_script.new()
+		prologue.state_path=prologue_state_path
+		prologue.setup(self)
+		prologue.completed.connect(func(_skipped: bool) -> void:
+			_prologue_complete=true
+			prologue=null)
+		add_child(prologue)
+	else:
+		_prologue_complete=true
 	print("HUI_CURRENT_ENTRANCE accents=6 icon=water-ripple navigation=current")
 func _guard_corner(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventScreenTouch:
@@ -49,7 +66,7 @@ func _layout() -> void:
 	enter.size=Vector2.ONE*140*ratio
 	enter.position=centre-enter.size*0.5
 func _enter() -> void:
-	if entering:
+	if entering or (is_instance_valid(prologue) and not _prologue_complete):
 		return
 	entering=true
 	hit_count+=1
@@ -77,6 +94,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_enter()
 
 func _confirm_exit() -> void:
+	if is_instance_valid(prologue):
+		prologue.finish(true)
+		return
 	if has_node("ExitSheet"):
 		return
 	var sheet := preload("res://scripts/ui/ui_sheet.gd").new()
