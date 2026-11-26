@@ -323,6 +323,10 @@ func _draw() -> void:
 			draw_circle(p,1.5,Color(GOLD,alpha*0.65))
 	var point_alpha:=_envelope(35.5,38.0,43.5,44.5,t)
 	draw_circle(centre,1.9,Color(GOLD,point_alpha*0.65))
+	# Hide the inherited image's lettering until the live Song-type 洄 has faded.
+	# This local paper medallion releases the original 入洄 without double text.
+	var lettering_cover:=_envelope(43.2,43.5,45.3,46.3,t)
+	draw_circle(target_centre,54.0*ratio,Color(PAPER,lettering_cover))
 
 func advance() -> void:
 	if finished:
