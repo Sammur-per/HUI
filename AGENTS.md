@@ -90,3 +90,4 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 3. 提交信息格式：类型: 一句话，类型取自 feat / fix / docs / test / build / tweak。
 4. 以下文件只由界面负责人（通过本代理）修改：scenes/ui、scripts/ui、data/ui_theme.json、data/ui_text.json、data/ui_features.json。队友只改各自世界目录 data/worlds/<world_id>/。
 5. main 必须始终能运行；界面改动不得让 check.ps1 从 11/11 退步。
+2026-11-26：当前产品UI取舍以docs/CURRENT_UI_REQUIREMENTS.md为准。独立整合分支统一66原图+6处局部微彩、最新导航及水纹图标；旧导航脚本从导出入口移除，仅保留历史/测试夹具。问洄独立窗口保留，未接在线服务。未修改main、旧工作区及知识核实状态。

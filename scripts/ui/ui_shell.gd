@@ -52,7 +52,11 @@ func _ready() -> void:
 	UIRouter.quit_requested.connect(_on_quit_requested)
 	UIRouter.game_back.connect(_handle_game_back)
 	_show_page("world", "")
-	pages["world"]._reveal(pages["world"].landing)
+	if get_tree().root.has_meta("hui_from_entrance"):
+		get_tree().root.remove_meta("hui_from_entrance")
+		pages["world"].open_catalog()
+	else:
+		pages["world"]._reveal(pages["world"].landing)
 	print("HUI_UI_BOOT viewport=", get_viewport_rect().size, " screen=", DisplayServer.screen_get_size(), " renderer=", RenderingServer.get_video_adapter_name(), " debug=", OS.is_debug_build())
 
 # ---------------------------------------------------------------- chrome
@@ -161,11 +165,16 @@ func _wire_page_signals() -> void:
 		UIRouter.world_back = world.back_to_landing
 		world.title_mode_changed.connect(_sync_title_layout)
 		world.settings_requested.connect(func() -> void: UIRouter.open_overlay("settings"))
+		world.entrance_requested.connect(func() -> void:
+			UIRouter.reset_to_world()
+			UIRouter.attached = false
+			get_tree().change_scene_to_file("res://scenes/world_entrance.tscn"))
 		world.open_world.connect(_open_world_detail)
 		world.continue_journey.connect(_continue_journey)
 	var create: Control = pages.get("create")
 	if create != null:
 		create.soon_requested.connect(func() -> void: _open_coming_soon("ai_create"))
+		create.ask_hui_requested.connect(_open_ask_hui)
 	var journal: Control = pages.get("journal")
 	if journal != null:
 		journal.open_journal.connect(_open_journal_reader)
@@ -920,3 +929,20 @@ func _process(delta: float) -> void:
 		current, 1000.0 / maxf(0.1, total / float(_perf_window.size())),
 		sorted[mini(int(float(sorted.size()) * 0.95), sorted.size() - 1)],
 		sorted[sorted.size() - 1], _perf_window.size()])
+
+func _open_ask_hui() -> void:
+	UIRouter.overlay = "ask_hui"
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation",12)
+	body.add_child(UIKit.label("问洄",UITheme.size("world_title",30),true))
+	body.add_child(UIKit.wrap_label("在独立窗口中整理你的问题。在线 AI 服务尚未接入，本页不会发送内容或生成模拟回答。",UITheme.size("body",19)))
+	var input := TextEdit.new()
+	input.placeholder_text="写下你想问洄的问题……"
+	input.custom_minimum_size=Vector2(0,100)
+	body.add_child(input)
+	var status := UIKit.wrap_label("尚未连接在线服务。",UITheme.size("caption",16))
+	body.add_child(status)
+	body.add_child(UIKit.button("发送",UIKit.Variant.SECONDARY,func() -> void:
+		status.text="尚未连接在线服务，问题未发送。"))
+	body.add_child(UIKit.button("关闭",UIKit.Variant.TEXT,func() -> void: _sheet.close()))
+	_sheet.open("ask_hui",func() -> Control: return body,UI_SHEET.Kind.CENTER)

@@ -9,6 +9,7 @@ class WorldPage extends UIPage:
 	signal continue_journey
 	signal title_mode_changed(active: bool)
 	signal settings_requested
+	signal entrance_requested
 
 	var hero: PanelContainer
 	var _hint: Label
@@ -217,6 +218,9 @@ class WorldPage extends UIPage:
 			return true
 		if not catalog_open:
 			return false
+		if get_tree().root.has_meta("hui_current_flow"):
+			entrance_requested.emit()
+			return true
 		catalog_open = false
 		category = "全部"
 		search.text = ""
@@ -364,6 +368,7 @@ class WorldPage extends UIPage:
 # ------------------------------------------------------------------ 创作
 class CreatePage extends UIPage:
 	signal soon_requested
+	signal ask_hui_requested
 
 	func _init() -> void:
 		page_id = "create"
@@ -374,6 +379,7 @@ class CreatePage extends UIPage:
 		head.add_theme_constant_override("separation", 6)
 		head.add_child(UIKit.label("万物皆可成为", UITheme.size("page_title", 34), true))
 		head.add_child(UIKit.label("如果生命不止一种形态……", UITheme.size("body", 16), false, true))
+		head.add_child(UIKit.button("问洄 · 打开独立窗口", UIKit.Variant.SECONDARY, func() -> void: ask_hui_requested.emit()))
 		content.add_child(head)
 
 		var wish := UIKit.card(UITheme.color("paper_light"))

@@ -4,7 +4,7 @@ config_version=5
 
 config/name="洄"
 config/icon="res://assets/ui/brand/app-icon.png"
-run/main_scene="res://scenes/app.tscn"
+run/main_scene="res://scenes/world_entrance.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]

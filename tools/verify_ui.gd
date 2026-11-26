@@ -56,7 +56,7 @@ func _run() -> void:
 	_expect(export_config.load("res://export_presets.cfg") == OK, "Android导出配置可读取")
 	var selected: PackedStringArray = export_config.get_value("preset.0", "export_files")
 	for filename in DirAccess.open("res://scripts/ui").get_files():
-		if filename.ends_with(".gd"):
+		if filename.ends_with(".gd") and filename not in ["app_shell.gd", "home_backdrop.gd", "page_transition.gd"]:
 			_expect("res://scripts/ui/" + filename in selected, "Android必须包含UI脚本: " + filename)
 	var world_page: Control = pages["world"]
 	_expect(not world_page.catalog_open and world_page.landing.visible, "万物启动为光环首屏")
