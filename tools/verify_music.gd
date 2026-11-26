@@ -71,7 +71,7 @@ func _run() -> void:
 	check(not music.players[music._active].stream_paused,"Foreground resumes music")
 	var old_volume:=AudioServer.get_bus_volume_linear(0)
 	AudioServer.set_bus_volume_linear(0,0.2)
-	check(music.players[0].bus=="Master" and music.players[1].bus=="Master" and is_equal_approx(AudioServer.get_bus_volume_linear(0),0.2),"Existing Master volume controls both tracks")
+	check(music.players[0].bus==music.BUS and music.players[1].bus==music.BUS and AudioServer.get_bus_send(AudioServer.get_bus_index(music.BUS))=="Master" and is_equal_approx(AudioServer.get_bus_volume_linear(0),0.2),"Existing Master volume controls both tracks")
 	AudioServer.set_bus_volume_linear(0,old_volume)
 	music.silence(0.15)
 	await create_timer(0.25).timeout
@@ -87,5 +87,19 @@ func _run() -> void:
 	music.players[music._active].seek(247.15)
 	await create_timer(0.4).timeout
 	check(music.players[music._active].playing and music.players[music._active].get_playback_position()<1,"Native loop wraps navigation track")
+	music.toggle_button.pressed.emit()
+	check(not music.enabled and AudioServer.is_bus_mute(AudioServer.get_bus_index(music.BUS)),"Music icon mutes only music bus")
+	var saved:=ConfigFile.new()
+	check(saved.load(music.preference_path)==OK and not saved.get_value("music","enabled",true),"Off preference saved")
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/music-qa/toggle-off.png")
+	music.play_theme("entrance",0.05)
+	check(AudioServer.is_bus_mute(AudioServer.get_bus_index(music.BUS)),"Track change cannot undo mute")
+	music.toggle_button.pressed.emit()
+	check(music.enabled and not AudioServer.is_bus_mute(AudioServer.get_bus_index(music.BUS)),"Music icon restores playback")
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/music-qa/toggle-on.png")
 	print("MUSIC_TEST %s assertions=%d capture_frames=%d peak=%.4f driver=%s"%["PASS" if failures.is_empty() else "FAIL",assertions,samples.size(),peak,AudioServer.get_driver_name()])
 	quit(0 if failures.is_empty() else 1)

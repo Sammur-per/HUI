@@ -1,4 +1,9 @@
 extends Node
+signal enabled_changed(value: bool)
+const BUS := "HuiMusic"
+var enabled := true
+var preference_path := "user://music.cfg"
+var toggle_button: Button
 ## Persistent two-voice music mixer. Uses the existing Master volume preference.
 const TRACKS := {
 	"entrance": preload("res://assets/audio/music/prologue.ogg"),
@@ -14,14 +19,39 @@ var _backgrounded := false
 
 func _ready() -> void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
+	var config:=ConfigFile.new()
+	if config.load(preference_path)==OK:
+		enabled=bool(config.get_value("music","enabled",true))
+	if AudioServer.get_bus_index(BUS)<0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count-1,BUS)
+		AudioServer.set_bus_send(AudioServer.get_bus_index(BUS),"Master")
+	AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS),not enabled)
 	for i in 2:
 		var player:=AudioStreamPlayer.new()
 		player.name="MusicVoice%d"%i
-		player.bus="Master"
+		player.bus=BUS
 		player.process_mode=Node.PROCESS_MODE_ALWAYS
 		player.volume_linear=0.0
 		add_child(player)
 		players.append(player)
+	var layer:=CanvasLayer.new()
+	layer.name="MusicControls"
+	layer.layer=60
+	add_child(layer)
+	toggle_button=preload("res://scripts/ui/music_toggle.gd").new()
+	layer.add_child(toggle_button)
+
+func set_enabled(value: bool) -> void:
+	if enabled==value:
+		return
+	enabled=value
+	AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS),not enabled)
+	var config:=ConfigFile.new()
+	config.set_value("music","enabled",enabled)
+	if config.save(preference_path)!=OK:
+		push_warning("Music preference could not be saved")
+	enabled_changed.emit(enabled)
 
 func play_theme(theme: String,fade_seconds := CROSSFADE) -> void:
 	if not TRACKS.has(theme) or theme==current_theme:
