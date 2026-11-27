@@ -419,8 +419,8 @@ class CreatePage extends UIPage:
 		_example.disabled = WorldEngine.generator.busy
 		for child in _result.get_children():
 			_result.remove_child(child);child.queue_free()
+		_result.add_child(UIKit.label("我的创作",22,true))
 		if not WorldEngine.latest.is_empty():_add_world(WorldEngine.latest)
-		_result.add_child(UIKit.label("我的创作 · 已保存旅程",22,true))
 		for spec in WorldEngine.library():
 			if spec.id != WorldEngine.latest.get("id",""):_add_world(spec)
 
@@ -429,11 +429,26 @@ class CreatePage extends UIPage:
 		info.add_child(UIKit.label(spec.name,24,true))
 		info.add_child(UIKit.wrap_label(spec.identity.wish,18,UITheme.color("ink_soft")))
 		var source := "DeepSeek 生成" if spec.provenance.source == "ai" else "离线示例"
-		info.add_child(UIKit.button("进入 / 继续 · " + source,UIKit.Variant.SECONDARY,func() -> void:enter_generated.emit(spec)))
 		var saved := WorldEngine.load_session(spec)
+		var action := "进入这段生命"
+		if saved != null and saved.completed:action = "翻阅手记"
+		elif saved != null and (saved.elapsed_seconds > 0 or not saved.actions.is_empty()):action = "继续这段生命"
+		info.add_child(UIKit.button(action + " · " + source,UIKit.Variant.SECONDARY,func() -> void:enter_generated.emit(spec)))
+		info.add_child(UIKit.button("编辑愿望 · 再创作",UIKit.Variant.TEXT,func() -> void:_edit_wish(spec)))
+		if not FileAccess.file_exists(WorldEngine.path_for(spec.id)):
+			info.add_child(UIKit.button("保存到我的创作",UIKit.Variant.TEXT,func() -> void:
+				WorldEngine.message = "已保存到本机" if WorldEngine.keep_world(spec) else "保存失败，原文件已保留。"
+				_refresh_generation()))
 		if saved != null and saved.completed:
 			info.add_child(UIKit.button("重新体验 · 保留已有手记",UIKit.Variant.TEXT,func() -> void:replay_generated.emit(spec)))
 		_result.add_child(info)
+
+	func _edit_wish(spec: Dictionary) -> void:
+		_prompt.text = ("我想成为"+spec.identity.object+"，"+spec.identity.wish).left(500)
+		_prompt.grab_focus()
+		_prompt.caret_column = _prompt.text.length()
+		scroll.scroll_vertical = 0
+		_message.text = "修改这句愿望，再点生成。原创作和旅程会保留。"
 
 # ------------------------------------------------------------------ 图鉴
 class CodexPage extends UIPage:

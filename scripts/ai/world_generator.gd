@@ -27,6 +27,7 @@ func generate(prompt: String) -> Dictionary:
 	progress.emit("正在检查可达性、动作和体验目标……")
 	var checked:=WorldSpec.validate(parsed.get("spec"))
 	if not checked.ok:return {"ok":false,"error":"世界校验未通过："+str(checked.errors)}
+	if checked.spec.get("provenance",{}).get("source","") != "ai":return {"ok":false,"error":"在线世界来源未通过验证。"}
 	return {"ok":true,"spec":checked.spec,"cached":bool(parsed.get("cached",false)),"usage":parsed.get("usage",[])}
 
 func offline_example() -> Dictionary:

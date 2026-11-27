@@ -71,11 +71,11 @@ func setup(items: Array) -> void:
 		holder.add_child(hit)
 		column.add_child(holder)
 		_buttons[page] = {"holder": holder, "hit": hit, "icon": icon, "caption": caption}
+	_column.sort_children.connect(func() -> void:call_deferred("_move_indicator",_current))
+	if not resized.is_connected(_layout_nav):resized.connect(_layout_nav)
 	select("world")
 
 func select(page: String) -> void:
-	if page == _current:
-		return
 	_current = page
 	for key in _buttons:
 		var entry: Dictionary = _buttons[key]
@@ -87,6 +87,15 @@ func select(page: String) -> void:
 		if is_instance_valid(caption):
 			caption.add_theme_color_override("font_color",
 				UITheme.color("ink") if active else Color(UITheme.color("ink_soft"), 0.75))
+	call_deferred("_move_indicator",page)
+
+func _layout_nav() -> void:
+	if not is_instance_valid(_column):return
+	_column.position.y = maxf(144,(get_viewport_rect().size.y-5*66)/2)
+	call_deferred("_move_indicator",_current)
+
+func _move_indicator(page: String) -> void:
+	if page != _current:return
 	var target: Dictionary = _buttons.get(page, {})
 	if target.is_empty():
 		return

@@ -12,6 +12,7 @@ func _run() -> void:
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_engine/offline_fox.json"))
 	var session := HUIWorldSession.new()
 	check(session.configure(source),"Session validates")
+	check(engine.keep_world(source) and engine.library().size() == 1,"Unentered creation is kept locally")
 	check(not session.apply_action("berries","forage"),"Distant interaction rejected")
 	check(not session.apply_action("mother","share"),"Food cannot become negative")
 	for goal in source.objectives:
@@ -35,6 +36,7 @@ func _run() -> void:
 	var future := FileAccess.open(engine.path_for(source.id),FileAccess.WRITE)
 	future.store_string('{"version":6}');future.close()
 	check(not engine.save_session(session),"Future save cannot be overwritten")
+	check(not engine.keep_world(source),"Keeping creation cannot bypass future save protection")
 	check(FileAccess.get_file_as_string(engine.path_for(source.id)) == '{"version":6}',"Future file unchanged")
 	DirAccess.rename_absolute(engine.path_for(source.id),engine.path_for(source.id)+".bak.future")
 	check(not engine.save_session(session) and engine.load_session(source) == null,"Future backup protects missing primary")

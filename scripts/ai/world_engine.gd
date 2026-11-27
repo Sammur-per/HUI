@@ -15,10 +15,20 @@ func generate(prompt: String) -> void:
 	var result := await generator.generate(prompt)
 	if result.ok:
 		latest = result.spec
-		message = "DeepSeek 生成完成 · " + ("已缓存" if result.get("cached",false) else "本次实时生成")
+		message = "DeepSeek 生成完成 · " + ("复用已生成内容" if result.get("cached",false) else "本次实时生成")
+		if keep_world(latest):message += " · 已保存到本机"
+		else:message += " · 本机保存失败，请先不要关闭当前页面"
 	else:
 		message = "生成未完成：" + String(result.get("message",result.get("error","未知错误")))
 	generation_changed.emit()
+
+func keep_world(spec: Dictionary) -> bool:
+	var checked := WorldSpec.validate(spec)
+	if not checked.ok:return false
+	var session := load_session(checked.spec)
+	if session == null:return false
+	if FileAccess.file_exists(path_for(checked.spec.id)):return true
+	return save_session(session)
 
 func example() -> void:
 	if generator.busy:return
