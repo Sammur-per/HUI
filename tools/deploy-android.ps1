@@ -46,6 +46,15 @@ try {
     }
     $step = '安装 APK'
     $null = Invoke-CheckedProcess $adb @('-s',$Serial,'install','-r',$apk) $step 120
+    if (-not $Release) {
+        try {
+            $huiHealth = Invoke-RestMethod -Uri 'http://127.0.0.1:8788/health' -TimeoutSec 2
+            if ($huiHealth.ok -and $huiHealth.configured) {
+                $null = Invoke-CheckedProcess $adb @('-s',$Serial,'reverse','tcp:8788','tcp:8788') '连接本机AI服务'
+                Write-Host 'PASS 调试版通过USB连接本机AI服务；密钥仍在Windows服务端。'
+            } else { Write-Host 'INFO 本机AI服务未配置，仍可使用离线示例。' }
+        } catch { Write-Host 'INFO 本机AI服务未连接，仍可使用离线示例。' }
+    }
     $preset = Get-Content (Join-Path $ProjectRoot 'export_presets.cfg') -Raw -Encoding UTF8
     if ($preset -notmatch '(?m)^package/unique_name="([\w.]+)"') { throw '请检查 export_presets.cfg 中的包名。' }
     $package = $Matches[1]

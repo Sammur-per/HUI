@@ -20,7 +20,18 @@ try {
     $passed++
     $step = 'b) GDScript 解析'
     $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--editor','--import') '工程导入' 90 -GodotOutput
-    $scripts = @(Get-ChildItem $ProjectRoot -Filter *.gd -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](\.godot|build|dist|\.git)[\\/]' })
+    # Skip generated directories before descending (Windows PowerShell 5.1 cannot walk long shader-cache paths).
+    $huiFolders = [System.Collections.Generic.Stack[string]]::new()
+    $huiFolders.Push($ProjectRoot)
+    $scripts = @(while ($huiFolders.Count -gt 0) {
+        $huiFolder = $huiFolders.Pop()
+        Get-ChildItem -LiteralPath $huiFolder -Filter *.gd -File
+        foreach ($huiDirectory in Get-ChildItem -LiteralPath $huiFolder -Directory) {
+            if ($huiDirectory.Name -notin @('.godot','build','dist','.git') -and -not ($huiDirectory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                $huiFolders.Push($huiDirectory.FullName)
+            }
+        }
+    })
     $paths = @($scripts | ForEach-Object { 'res://' + $_.FullName.Substring($ProjectRoot.Length + 1).Replace('\', '/') })
     ConvertTo-Json -InputObject $paths | Set-Content -Encoding UTF8 (Join-Path $BuildRoot 'check-script-paths.json')
     $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_scripts.gd')) 'GDScript 工程上下文解析' 60 -GodotOutput
