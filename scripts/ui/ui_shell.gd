@@ -176,6 +176,8 @@ func _wire_page_signals() -> void:
 	if create != null:
 		create.soon_requested.connect(func() -> void: _open_coming_soon("ai_create"))
 		create.ask_hui_requested.connect(_open_ask_hui)
+		create.enter_generated.connect(_enter_generated)
+		create.replay_generated.connect(func(spec: Dictionary) -> void:_enter_generated(spec,true))
 	var journal: Control = pages.get("journal")
 	if journal != null:
 		journal.open_journal.connect(_open_journal_reader)
@@ -571,7 +573,7 @@ func _open_settings() -> void:
 		motion_button.text = "减少动态效果：" + ("开" if UITheme.reduced_motion() else "关"))
 	body.add_child(motion_button)
 	if not is_instance_valid(game):
-		body.add_child(UIKit.button("清除全部数据", UIKit.Variant.TEXT, _confirm_clear_all))
+		body.add_child(UIKit.button("清除内置旅程与档案", UIKit.Variant.TEXT, _confirm_clear_all))
 	else:
 		body.add_child(UIKit.button("返回暂停菜单", UIKit.Variant.TEXT, func() -> void:
 			UIRouter.overlay = "pause"
@@ -794,7 +796,8 @@ func _open_pause() -> void:
 	var title := UIKit.label("暂停", UITheme.size("world_title", 28), true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(title)
-	var progress := UIKit.label("一只狐狸 · 第 %d 幕" % WorldState.get_act(), UITheme.size("caption", 13), false, true)
+	var journey_label: String = game.session.spec.name if game.has_method("save_journey") else "一只狐狸 · 第 %d 幕" % WorldState.get_act()
+	var progress := UIKit.label(journey_label, UITheme.size("caption", 13), false, true)
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(progress)
 	_pause_status = UIKit.wrap_label("返回前会保存当前旅程。", UITheme.size("caption", 13), UITheme.color("ink_soft"))
@@ -805,7 +808,8 @@ func _open_pause() -> void:
 	body.add_child(UIKit.button("设置", UIKit.Variant.SECONDARY, func() -> void:
 		UIRouter.overlay = "settings"
 		_open_settings()))
-	body.add_child(UIKit.button("重新开始", UIKit.Variant.TEXT, _confirm_restart))
+	if not game.has_method("save_journey"):
+		body.add_child(UIKit.button("重新开始", UIKit.Variant.TEXT, _confirm_restart))
 	_sheet.open("pause", func() -> Control: return body, UI_SHEET.Kind.CENTER)
 
 func _resume() -> void:
@@ -816,6 +820,15 @@ func _resume() -> void:
 		get_tree().paused = false
 
 func _return_home() -> void:
+	if is_instance_valid(game) and game.has_method("save_journey"):
+		if not game.save_journey():
+			toast("旅程保存失败，已保留原文件。请继续游戏或重试。")
+			return
+		_sheet.close()
+		_exit_world(HUI_TRANSITION.Mode.EXIT)
+		UIRouter.go("create")
+		pages["create"]._refresh_generation()
+		return
 	if not SaveService.save_game() or (not ProfileService.read_only and not ProfileService.save_profile()):
 		toast(words.save_failed)
 		if is_instance_valid(_pause_status):
@@ -832,11 +845,11 @@ func _confirm_restart() -> void:
 ## 清除全部数据必须两次确认，且明确提示会删除知识卡片与手记。
 func _confirm_clear_all() -> void:
 	_sheet.open("confirm_clear_1", func() -> Control: return _confirm_body(
-		"清除全部数据？", "会删除个人档案、知识卡片、手记与旅程记录，且无法恢复。", "继续", _confirm_clear_all_second), UI_SHEET.Kind.CENTER)
+		"清除内置旅程与档案？", "会清除个人档案、知识卡片、手记和内置旅程。本地创作的世界文件会保留。", "继续", _confirm_clear_all_second), UI_SHEET.Kind.CENTER)
 
 func _confirm_clear_all_second() -> void:
 	_sheet.open("confirm_clear_2", func() -> Control: return _confirm_body(
-		"真的清除？", "这是最后一步确认。清除后，你收集过的一切都不会再回来。", "全部清除", _do_clear_all), UI_SHEET.Kind.CENTER)
+		"真的清除？", "确认清除上述档案内容？本地创作的世界文件不在本次清除范围内。", "确认清除", _do_clear_all), UI_SHEET.Kind.CENTER)
 
 func _confirm_body(title: String, text: String, action_text: String, action: Callable) -> Control:
 	var body := VBoxContainer.new()
@@ -867,7 +880,7 @@ func _do_restart() -> void:
 func _do_clear_all() -> void:
 	var result: Dictionary = ProfileService.clear_all(SaveService.save_path)
 	_sheet.close()
-	toast("已清除全部数据" if String(result.get("status", "")) == "ok" else "清除未完成")
+	toast("已清除内置旅程与档案" if String(result.get("status", "")) == "ok" else "清除未完成")
 	for child in pages["profile"].content.get_children():
 		pages["profile"].content.remove_child(child)
 		child.queue_free()
@@ -911,7 +924,7 @@ func _process(delta: float) -> void:
 	if _last_frame_usec > 0:
 		_perf_window.append(float(tick - _last_frame_usec) / 1000.0)
 	_last_frame_usec = tick
-	if is_instance_valid(game) and not paused and not game.chapter.sequence.active:
+	if is_instance_valid(game) and not paused and (game.has_method("save_journey") or not game.chapter.sequence.active):
 		ProfileService.add_play_seconds(delta)
 	_play_seconds += delta
 	if _perf_window.size() > 600:
@@ -949,3 +962,35 @@ func _open_ask_hui() -> void:
 		status.text="尚未连接在线服务，问题未发送。"))
 	body.add_child(UIKit.button("关闭",UIKit.Variant.TEXT,func() -> void: _sheet.close()))
 	_sheet.open("ask_hui",func() -> Control: return body,UI_SHEET.Kind.CENTER)
+
+func _enter_generated(spec: Dictionary, fresh := false) -> void:
+	if _entering or is_instance_valid(game):return
+	var session := WorldEngine.load_session(spec)
+	if session == null:
+		toast("旅程文件无法读取，原文件已保留。")
+		return
+	if fresh:
+		session = HUIWorldSession.new()
+		if not session.configure(spec):return
+	if session.completed:
+		UIRouter.go("journal")
+		toast("这段生命已洄归，可在手记中重温。")
+		return
+	if not WorldEngine.save_session(session):
+		toast("无法安全保存旅程，暂未进入。")
+		return
+	_free_game()
+	_page_host.visible = false
+	_nav.visible = false
+	game = preload("res://scripts/ai/generated_forest.gd").create(session)
+	game.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_game_host.add_child(game)
+	game.journey_finished.connect(func() -> void:
+		_exit_world(HUI_TRANSITION.Mode.EXIT)
+		show_return("fox"))
+	_pause_button.visible = true
+	_on_resize()
+	UIRouter.game_active = true
+	paused = false
+	get_tree().paused = false
+	MusicService.silence()

@@ -340,3 +340,20 @@ func clear_all(journey_path: String) -> Dictionary:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and dirty and not data.is_empty():
 		save_profile()
+
+# Idempotent record derived from performed actions; existing fact verification is unchanged.
+func record_generated_journey(journal: Dictionary) -> bool:
+	if read_only:return false
+	for existing in data.journals:
+		if existing.id == journal.id:return true
+	var previous := data.duplicate(true)
+	data.journals.append(journal.duplicate(true))
+	for id in journal.discovered_fact_ids:
+		if id in _fact_ids and not collected(id):
+			data.collected_facts.append({"id":id,"first_discovered_at":journal.date})
+	data.stats.journeys_completed = mini(2147483647,int(data.stats.journeys_completed)+1)
+	if not validate(data) or not save_profile():
+		data = previous
+		return false
+	changed.emit()
+	return true

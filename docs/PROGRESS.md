@@ -244,3 +244,6 @@ HUI_UI_PERF page=world fps=60.00 p95_ms=16.67 max_ms=16.67 frames=600   ×7 次
 2026-11-26：新增右下角背景音乐开关与关闭斜线图标、短状态提示、独立偏好保存；HuiMusic发送Master，静音不影响其他音效，切曲不解除静音。WASAPI专项22项通过，Windows开/关截图已复查。
 
 2026-11-27 · World Engine M0：基线c2ed28e与回退标签已建立，feature/hui-world-engine独立开发。完整13/13，实际运行狐狸森林并截图；核实AI/代理目录为空、运行章节仅前三幕、手记缺生产写入。11个指定仓库固定SHA与选定源码已静态审查，GodotShaders按单项授权处理，无运行时依赖安装。见WORLD_ENGINE_M0.md；直接推进M1/M2，不把离线例子称AI生成。
+
+
+2026-11-27 · World Engine M1与M2首个闭环：真实DeepSeek生成通过（两次调用共3268 tokens，含未支持身份拒绝验证）；双端WorldSpec校验、创作页、复用狐狸森林的可操作体验、独立保存继续、有限目标、真实动作手记、既有洄归仪式与保留手记重玩已实现。Python9、Godot协议9、持久化18断言、完整13/13；Windows实际图形闭环截图已复查。Android/线上部署/后续AI事件/全类别世界未验收或未实现。详见WORLD_ENGINE_M1_M2.md。

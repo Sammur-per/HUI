@@ -369,44 +369,71 @@ class WorldPage extends UIPage:
 class CreatePage extends UIPage:
 	signal soon_requested
 	signal ask_hui_requested
+	signal enter_generated(spec: Dictionary)
+	signal replay_generated(spec: Dictionary)
+	var _prompt: LineEdit
+	var _message: Label
+	var _generate: Button
+	var _example: Button
+	var _result: VBoxContainer
 
 	func _init() -> void:
 		page_id = "create"
 		title = UITheme.copy("创作")
 
 	func build() -> void:
-		var head := VBoxContainer.new()
-		head.add_theme_constant_override("separation", 6)
-		head.add_child(UIKit.label("万物皆可成为", UITheme.size("page_title", 34), true))
-		head.add_child(UIKit.label("如果生命不止一种形态……", UITheme.size("body", 16), false, true))
-		head.add_child(UIKit.button("问洄 · 打开独立窗口", UIKit.Variant.SECONDARY, func() -> void: ask_hui_requested.emit()))
-		content.add_child(head)
+		content.add_child(UIKit.label("万物皆可成为",34,true))
+		content.add_child(UIKit.wrap_label("从一句愿望出发。当前可生成狐狸的森林体验；其他生命将逐步开放。",18,UITheme.color("ink_soft")))
+		_prompt = LineEdit.new()
+		_prompt.placeholder_text = "我想成为一只狐狸，带着发现回到母亲身边……"
+		_prompt.max_length = 500
+		_prompt.custom_minimum_size.y = 56
+		_prompt.add_theme_font_size_override("font_size",20)
+		content.add_child(_prompt)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation",12)
+		_generate = UIKit.button("生成这段生命",UIKit.Variant.PRIMARY,_request)
+		_example = UIKit.button("体验离线示例",UIKit.Variant.SECONDARY,func() -> void:WorldEngine.example())
+		row.add_child(_generate)
+		row.add_child(_example)
+		row.add_child(UIKit.button("问洄 · 独立窗口",UIKit.Variant.TEXT,func() -> void:ask_hui_requested.emit()))
+		content.add_child(row)
+		_message = UIKit.wrap_label("",18,UITheme.color("ink"))
+		content.add_child(_message)
+		_result = VBoxContainer.new()
+		_result.add_theme_constant_override("separation",14)
+		content.add_child(_result)
+		WorldEngine.generation_changed.connect(_refresh_generation)
+		_refresh_generation()
 
-		var wish := UIKit.card(UITheme.color("paper_light"))
-		var inner := VBoxContainer.new()
-		inner.add_theme_constant_override("separation", 10)
-		var prompt := HBoxContainer.new()
-		prompt.add_theme_constant_override("separation", 10)
-		prompt.add_child(UIKit.label(UITheme.copy("想成为什么？说一句愿望"), UITheme.size("body", 16) + 2, false))
-		prompt.add_child(UIKit.chip("即将开放", Color(UITheme.color("vermilion"), 0.16)))
-		inner.add_child(prompt)
-		var examples := HBoxContainer.new()
-		examples.add_theme_constant_override("separation", 10)
-		for sample in ["一块肥皂", "一棵树", "一支马克笔"]:
-			examples.add_child(UIKit.button(sample, UIKit.Variant.SECONDARY,
-				func() -> void: soon_requested.emit()))
-		inner.add_child(examples)
-		var margin := MarginContainer.new()
-		for side in ["left", "right", "top", "bottom"]:
-			margin.add_theme_constant_override("margin_" + side, 22)
-		margin.add_child(inner)
-		wish.add_child(margin)
-		content.add_child(wish)
+	func _request() -> void:
+		if _prompt.text.strip_edges().is_empty():
+			_message.text = "请先写下想体验的存在。"
+			return
+		WorldEngine.generate(_prompt.text)
+		_refresh_generation()
 
-		content.add_child(UIKit.label(UITheme.copy("我的创作"), UITheme.size("section", 20), true))
-		var empty := UIKit.empty_state(UITheme.copy("还没有作品"), UITheme.copy("开放后，你的愿望会出现在这里。"))
-		empty.custom_minimum_size = Vector2(0, 180)
-		content.add_child(empty)
+	func _refresh_generation() -> void:
+		_message.text = WorldEngine.message
+		_generate.disabled = WorldEngine.generator.busy
+		_example.disabled = WorldEngine.generator.busy
+		for child in _result.get_children():
+			_result.remove_child(child);child.queue_free()
+		if not WorldEngine.latest.is_empty():_add_world(WorldEngine.latest)
+		_result.add_child(UIKit.label("我的创作 · 已保存旅程",22,true))
+		for spec in WorldEngine.library():
+			if spec.id != WorldEngine.latest.get("id",""):_add_world(spec)
+
+	func _add_world(spec: Dictionary) -> void:
+		var info := VBoxContainer.new()
+		info.add_child(UIKit.label(spec.name,24,true))
+		info.add_child(UIKit.wrap_label(spec.identity.wish,18,UITheme.color("ink_soft")))
+		var source := "DeepSeek 生成" if spec.provenance.source == "ai" else "离线示例"
+		info.add_child(UIKit.button("进入 / 继续 · " + source,UIKit.Variant.SECONDARY,func() -> void:enter_generated.emit(spec)))
+		var saved := WorldEngine.load_session(spec)
+		if saved != null and saved.completed:
+			info.add_child(UIKit.button("重新体验 · 保留已有手记",UIKit.Variant.TEXT,func() -> void:replay_generated.emit(spec)))
+		_result.add_child(info)
 
 # ------------------------------------------------------------------ 图鉴
 class CodexPage extends UIPage:

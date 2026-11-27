@@ -233,3 +233,13 @@ AppRoot计划持有PageHost、Overlay与PageTransition；PageHost切换主页、
 事务开始前先检查两层是否存在更高版本（主档、备份、临时档任一），存在即拒绝清除并保留原文件。事务用 user://.hui_clear_pending 标记：标记存在说明上次清除在提交前中断，启动时先恢复所有 .clearing.<tag> 文件；标记不存在说明提交已完成，残留暂存文件按垃圾清理。清除成功后重新写入默认档案失败时，数据已清除但结果为 profile_recreate_failed，主页提示下次启动重建，不静默覆盖未来版本。
 
 主页按结果给出准确提示：成功、已回滚、回滚不完整、被未来版本拒绝分别对应 clear_done、clear_failed、clear_partial、clear_future。tools/verify_clear.gd 用真实磁盘和操作系统级失败注入（占用文件令重命名失败）覆盖正常清除、逐层失败、中途回滚、未来版本、隔离副本、中断恢复与重启后状态，作为 check.ps1 第 k 项。
+
+## 2026-11-27 · World Engine v1 首个垂直切片
+
+新增 WorldSpec v1（data/world_engine/schema.json 与 contract.json）约束数据而非执行生成代码；Python 与 Godot 两端校验。当前仅注册 forest_fox_v1 的 animal/explore 模板，其他类别虽有协议枚举，尚无可执行模板，不能伪装为狐狸。固定合格地图与可达锚点，AI 可规划名字、描述、目标、规则、实体位置及事件，不声称生成任意美术或完整新地图。
+
+服务端 server/world_server.py 仅监听127.0.0.1:8788，用当前 Windows 账户 DPAPI 凭据调用 DeepSeek；不向 Godot 传密钥。不安装运行时依赖。生成失败不偷偷降级，离线示例必须主动选择。结构失败最多修复一次；同一模型/协议/契约/愿望命中缓存不再次计费。
+
+HUIWorldSession 从合法动作日志重建资源、目标与知识；实际距离约束互动。生成旅程独立保存在 user://world_engine/，不写旧章节 WorldState/SaveService。存档临时验证再提升，保留带时间戳备份，遇到不可读或未来主档禁止覆盖。主档缺失时尝试可读备份；不承诺自动恢复损坏主档。洄归先幂等保存个人档案手记，再保存完成标记，失败可重试。手记当前根据实际动作确定性生成，非 AI 编造事件。既有知识核实状态和正式 Release 门禁保持不变。
+
+当前 Android 客户端不能直接连接 Windows 的127.0.0.1；真机开发可使用经确认的 adb reverse tcp:8788 tcp:8788；正式版仍需部署受保护服务端、身份认证和服务端用量限制，当前本机代理不构成线上后端。

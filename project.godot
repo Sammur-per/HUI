@@ -15,6 +15,8 @@ ProfileService="*res://scripts/core/profile_service.gd"
 UIRouter="*res://scripts/ui/ui_router.gd"
 MusicService="*res://scripts/core/music_service.gd"
 
+WorldEngine="*res://scripts/ai/world_engine.gd"
+
 [display]
 
 window/size/viewport_width=1280
