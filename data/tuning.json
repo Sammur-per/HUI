@@ -141,5 +141,50 @@
     "dialogue_offset_x": -220,
     "dialogue_offset_y": 40,
     "hint_offset_y": -115
+  },
+  "home": {
+    "margin": 48,
+    "header_height": 64,
+    "title_size": 150,
+    "body_font_size": 22,
+    "small_font_size": 18,
+    "button_height": 56,
+    "world_card_width": 276,
+    "world_card_height": 378,
+    "card_gap": 22,
+    "leaf_count": 8,
+    "leaf_speed": 16,
+    "ripple_speed": 0.16,
+    "sample_interval_seconds": 10,
+    "profile_flush_seconds": 10
+  },
+  "cards": {
+    "grid_columns": 2,
+    "card_height": 198,
+    "gap": 20,
+    "detail_width": 680,
+    "detail_height": 418,
+    "flip_seconds": 0.32,
+    "icon_size": 64
+  },
+  "profile_ui": {
+    "content_width": 960,
+    "avatar_size": 64,
+    "stat_height": 106
+  },
+  "pause_ui": {
+    "button_size": 52,
+    "top_margin": 20,
+    "side_margin": 28,
+    "menu_width": 440,
+    "menu_height": 390
+  },
+  "modal_ui": {
+    "width": 560,
+    "height": 330,
+    "padding": 28
+  },
+  "page_transition": {
+    "duration_seconds": 0.6
   }
 }

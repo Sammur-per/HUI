@@ -72,3 +72,22 @@ Android 导出前安装与引擎版本匹配的导出模板，在 Editor Setting
 - screencap本身也可能消耗扑击窗口：窗口截图与成功扑击用两次独立尝试，成功尝试中不要在点击前插入截图。冷启动2秒可能仍在引擎启动页，应等待HUI_READY及实际场景再验收恢复。
 
 - git push返回session_id表示尚未结束，应等退出结果再做下一次推送。本轮首次推送未结束就再次推送引发ref锁冲突；最终核对远端head与本地一致解决，不使用强推。
+
+- Windows上的Python默认文本编码可能为GBK，读取含中文的项目文件时必须显式指定UTF-8（有BOM时用utf-8-sig），写入也明确编码。只修编码后重试，不把解码错误当作文件损坏。
+
+## Godot Creator 开发环境
+
+当前 Agent 使用 Windows 本机 DSH 0.2.2-rc.5 原生文件工具、PowerShell 和 Godot 4.7.2 CLI。会话工作目录必须是本仓库，预设为 godot-creator，显示名 godot creator。
+开始任务先读 docs/design.md、docs/style.md、docs/DESIGN_SYSTEM.md、docs/PROGRESS.md 和 docs/agent-context.md。
+工具入口为 tools/hui-agent.ps1，支持 Check、Run、Verify、Capture。Capture 输出 build/agent-smoke.png，必须用图像工具检查实际画面。
+独立验收场景为 scenes/agent_smoke.tscn。修改场景时同时检查节点、owner、资源路径、碰撞层和信号连接，保存后回读并由引擎导入。
+功能开发必须使用独立分支。推送和 PR 按用户任务授权执行，main 合并须用户明确确认。模型凭据仅在 DSH 官方本机设置中填写。
+
+## 界面工作流约定（2026-11-24 起）
+
+1. 界面大改在功能分支上做（当前 dsh/ui-shell），装到真机验收，确认后再合并；合并前在合并点打标签 ui-before-<任务名>。
+2. 小改可直接提交 main：data/ui_theme.json、tuning.json、ui_text.json 里的数值与文案，以及不改变结构的布局微调；前提是 check.ps1 全部 PASS 且已在真机看过。
+3. 提交信息格式：类型: 一句话，类型取自 feat / fix / docs / test / build / tweak。
+4. 以下文件只由界面负责人（通过本代理）修改：scenes/ui、scripts/ui、data/ui_theme.json、data/ui_text.json、data/ui_features.json。队友只改各自世界目录 data/worlds/<world_id>/。
+5. main 必须始终能运行；界面改动不得让 check.ps1 从 11/11 退步。
+2026-11-26：当前产品UI取舍以docs/CURRENT_UI_REQUIREMENTS.md为准。独立整合分支统一66原图+6处局部微彩、最新导航及水纹图标；旧导航脚本从导出入口移除，仅保留历史/测试夹具。问洄独立窗口保留，未接在线服务。未修改main、旧工作区及知识核实状态。

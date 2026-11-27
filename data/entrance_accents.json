@@ -1,0 +1,74 @@
+{
+  "source_size": [
+    1672,
+    941
+  ],
+  "accents": [
+    {
+      "id": "whale_tail",
+      "centre": [
+        669,
+        117
+      ],
+      "radius": [
+        46,
+        28
+      ]
+    },
+    {
+      "id": "saturn_band",
+      "centre": [
+        1107,
+        170
+      ],
+      "radius": [
+        37,
+        18
+      ]
+    },
+    {
+      "id": "portrait_ribbon",
+      "centre": [
+        637,
+        294
+      ],
+      "radius": [
+        19,
+        28
+      ]
+    },
+    {
+      "id": "ginkgo_tip",
+      "centre": [
+        1054,
+        319
+      ],
+      "radius": [
+        24,
+        29
+      ]
+    },
+    {
+      "id": "butterfly_wing",
+      "centre": [
+        751,
+        548
+      ],
+      "radius": [
+        23,
+        20
+      ]
+    },
+    {
+      "id": "iris_petals",
+      "centre": [
+        954,
+        710
+      ],
+      "radius": [
+        26,
+        24
+      ]
+    }
+  ]
+}

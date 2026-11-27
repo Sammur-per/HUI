@@ -117,7 +117,10 @@ func _test_bad_saves() -> void:
 	var valid: Dictionary = state.snapshot()
 	var invalid := valid.duplicate(true)
 	invalid.erase("food_count")
-	for text in ["{ broken", "[]", "{}", JSON.stringify({"version": 99, "state": valid}), JSON.stringify({"version": true, "state": valid}), JSON.stringify({"version": 1, "state": invalid})]:
+	for text in ["{ broken", "[]", "{}", JSON.stringify({"version": true, "state": valid}), JSON.stringify({"version": 1, "state": invalid})]:
+		# Exercise corruption without a valid recovery backup.
+		if FileAccess.file_exists(saves.save_path + ".bak"):
+			DirAccess.remove_absolute(saves.save_path + ".bak")
 		_write(text)
 		_expect(not saves.load_game(), "bad save returns fallback")
 		_expect(state.get_act() == 1 and state.snapshot().food_count == 0 and state.get_event_log().is_empty(), "bad save creates clean new game")
@@ -126,8 +129,8 @@ func _test_bad_saves() -> void:
 	for name in DirAccess.get_files_at(folder):
 		if ".corrupt." in name:
 			quarantined += 1
-	_expect(quarantined == 6, "bad originals preserved")
-	print("M2_TEST PASS corrupted JSON, unknown version and bad fields fall back safely")
+	_expect(quarantined == 5, "bad originals preserved")
+	print("M2_TEST PASS corrupted JSON and bad fields fall back safely; future versions covered in M6")
 
 func _test_transaction() -> void:
 	var original := FileAccess.get_file_as_string(saves.save_path)

@@ -1,4 +1,5 @@
-﻿# 可从任何工作目录执行；无需 Android SDK 或 JDK。
+﻿param([switch]$Release)
+# 可从任何工作目录执行；无需 Android SDK 或 JDK。
 . (Join-Path $PSScriptRoot 'common.ps1')
 $step = '读取 Godot 配置'
 $passed = 0
@@ -19,7 +20,18 @@ try {
     $passed++
     $step = 'b) GDScript 解析'
     $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--editor','--import') '工程导入' 90 -GodotOutput
-    $scripts = @(Get-ChildItem $ProjectRoot -Filter *.gd -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](\.godot|build|dist|\.git)[\\/]' })
+    # Skip generated directories before descending (Windows PowerShell 5.1 cannot walk long shader-cache paths).
+    $huiFolders = [System.Collections.Generic.Stack[string]]::new()
+    $huiFolders.Push($ProjectRoot)
+    $scripts = @(while ($huiFolders.Count -gt 0) {
+        $huiFolder = $huiFolders.Pop()
+        Get-ChildItem -LiteralPath $huiFolder -Filter *.gd -File
+        foreach ($huiDirectory in Get-ChildItem -LiteralPath $huiFolder -Directory) {
+            if ($huiDirectory.Name -notin @('.godot','build','dist','.git') -and -not ($huiDirectory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                $huiFolders.Push($huiDirectory.FullName)
+            }
+        }
+    })
     $paths = @($scripts | ForEach-Object { 'res://' + $_.FullName.Substring($ProjectRoot.Length + 1).Replace('\', '/') })
     ConvertTo-Json -InputObject $paths | Set-Content -Encoding UTF8 (Join-Path $BuildRoot 'check-script-paths.json')
     $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_scripts.gd')) 'GDScript 工程上下文解析' 60 -GodotOutput
@@ -63,11 +75,43 @@ try {
     if ($act3Result -notmatch 'M5_TEST PASS assertions=') { throw 'M5 测试未输出成功标记，请查看 build 日志。' }
     Write-Host 'PASS i) M5 数据格式与第三幕（捕猎时序、重试、四分支、存档迁移与路线）'
     $passed++
-    Write-Host 'PASS 汇总：9/9 检查通过'
+    $step = 'j) M6 主页数据、个人档案与导航'
+    $homeResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_m6.gd'),'--quit-after','6000') 'M6 无头档案验证' 60 -GodotOutput
+    if ($homeResult -notmatch 'M6_TEST PASS assertions=') { throw 'M6 测试未输出成功标记，请查看 build 日志。' }
+    Write-Host 'PASS j) M6（世界/卡片格式、档案迁移、重开隔离、坏档、导航与卡片）'
+    $passed++
+    $step = 'k) 本地数据清除事务与真实磁盘回滚'
+    $clearResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_clear.gd'),'--quit-after','3000') '清除事务真盘验证' 60 -GodotOutput
+    if ($clearResult -notmatch 'CLEAR_TEST PASS assertions=') { throw '清除事务测试未输出成功标记，请查看 build 日志。' }
+     Write-Host 'PASS k) 清除事务（正常清除、逐层失败、回滚、未来版本、隔离副本、重启）'
+     $passed++
+     $step = 'l) 界面外壳（路由、返回键、弹层、入口状态）'
+     $uiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_ui.gd'),'--quit-after','30000') '界面外壳无头验证' 60 -GodotOutput
+     if ($uiResult -notmatch 'UI_TEST PASS assertions=') { throw '界面外壳测试未输出成功标记，请查看 build 日志。' }
+      Write-Host 'PASS l) 界面外壳（五页预加载、路由栈、返回键顺序、弹层、soon 入口、连点稳定）'
+      $passed++
+      $step = 'm) 世界目录数据化（meta.json、货架扫描、夹具世界）'
+      $worldResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--fixed-fps','60','--script',(Join-Path $PSScriptRoot 'verify_worlds.gd'),'--quit-after','1000') '世界目录无头验证' 30 -GodotOutput
+      if ($worldResult -notmatch 'WORLD_TEST PASS assertions=') { throw '世界目录测试未输出成功标记，请查看 build 日志。' }
+      Write-Host 'PASS m) 世界目录（meta 校验、旧 id 归一、夹具世界入货架不改代码）'
+      $passed++
+    $step = 'n) World Engine 协议、独立存档与动态体验'
+    foreach ($huiTest in @(@('verify_world_engine.gd','WORLD_ENGINE_TEST'),@('verify_world_session.gd','ENGINE_SESSION_TEST'),@('verify_dynamic_experience.gd','DYNAMIC_TEST'))) {
+        $huiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot $huiTest[0])) $huiTest[1] 30 -GodotOutput
+        if ($huiResult -notmatch ($huiTest[1] + ' PASS assertions=')) { throw "$($huiTest[1]) 未通过" }
+    }
+    Write-Host 'PASS n) World Engine（协议、旧档迁移、备份保护、动态事件、选择去重与频率限制）'
+    $passed++
+    if ($Release) {
+        $step = '正式包知识来源审核'
+        $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_release.gd')) 'Release 知识检查' 30 -GodotOutput
+        Write-Host 'PASS Release：全部知识有来源且已人工核对'
+    }
+    Write-Host 'PASS 汇总：14/14 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/9 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/14 已通过，后续检查已停止"
     exit 1
 }
 

@@ -120,3 +120,30 @@ M4补充时check.ps1为8/8 PASS（M5起为9/9）。最初两条知识尚未核�
 长按顶部Debug按钮开新游戏，再连续体验前两幕；短按切到第3幕只用于局部调试，不会补造前两幕的选择或事件。靠近野兔自动出现两个选项，移动仍有效，走远会收起尚未确认的选项。按Space嗅，洞旁松开移动后按E伏下，约3秒后按钮变「扑」，再按E捕获；窗口错过可重试，移动会取消伏下。手机使用原来的嗅与交互按钮。
 
 参数集中data/tuning.json的act3：wait_seconds（等待）、pounce_window_seconds（扑击窗口）、vole_satiety_gain（饱腹）、guided_offset/unguided_offset（洞位差）、两组scent_radius/scent_strength、hare_alert_interval/hare_alert_seconds（警惕节奏）。位置与路径在data/acts/act3.json。调整洞位后必须重新检查水岸碰撞与树冠遮挡。版本5会自动补齐第3幕进度，不回填事件或发现。
+
+## M6 清除事务与存档保护验收
+
+check.ps1 现为 11 项，全部通过显示 11/11。第 k 项运行 tools/verify_clear.gd，用真实磁盘验证「清除全部数据」的事务行为，预期输出 CLEAR_TEST PASS assertions=131。
+
+失败注入方式：在测试中打开目标文件句柄并保持不关闭，Windows 会拒绝对该文件的重命名与删除，于是暂存阶段失败。测试随后断言注入确实生效、两层数据按字节恢复、没有暂存残留。不要改成 mock 或跳过断言来让测试通过。
+
+单独运行：
+
+    . ./tools/config.local.ps1
+    $GodotPath --headless --path . --fixed-fps 60 --script tools/verify_clear.gd --quit-after 3000
+
+判定约定：清除成功后旅程主档、.bak、.tmp 消失，旧备份改名为 save.json.bak.preserved.<timestamp> 保留；旅程隔离副本 save.json.corrupt.<timestamp> 保留；个人档案族整体移除并写入默认档案。清除前若任一层存在更高版本，操作被拒绝且不删除任何文件。提交前中断由 user://.hui_clear_pending 标记在下次启动时恢复。
+
+图形证据：build/pr10-clear-before.png、pr10-clear-settings.png、pr10-clear-confirm-final.png、pr10-clear-after.png，仓库内副本位于 docs/screenshots/。
+## 新增一个世界（U2 起）
+
+1. 复制占位目录：`data/worlds/permanganate/` → `data/worlds/<你的世界 id>/`（目录名必须与 meta.json 的 `id` 完全一致）。
+2. 只改这个目录里的 `meta.json`：
+   - 必填：`id`、`name`、`subtitle`、`tag`（动物/物质/物件）、`theme`（#RRGGBB）、`duration_minutes`（1–240）、`status`、`facts_total`、`entry_scene`
+   - `status` 取值：`preparing`（占位，入口场景留空）、`playable`（必须填 `entry_scene` 且文件存在）、`soon`
+   - 可选：`cover`（封面资源路径，空字符串表示用主题色 + 名字首字占位）、`legacy_ids`（旧存档用过的 id）
+3. 场景文件放你自己的目录，`entry_scene` 指向它即可。
+4. **不要改**任何共享文件（`data/ui_text.json`、`data/ui_theme.json`、`data/ui_features.json`、`scripts/ui/*`）。
+5. 跑 `tools/check.ps1`：第 m) 步会校验必填字段、id 与目录名一致、入口场景存在、id 不重复。
+6. 货架自动出现你的世界，无需任何人改代码；从 `preparing` 调到 `playable` 只需改你目录里的一个字段。
+世界的玩家可见名称按最新约定采用直观的“量词＋对象”，如“一只狐狸”“一粒高锰酸钾”；不要恢复成文学式主标题。目录ID与旧存档映射保持稳定。tag使用品牌类别（动物篇/物质篇/植物篇/物件篇/自然篇/宇宙篇/人文篇），万物搜索按这些本地元数据生成筛选结果。

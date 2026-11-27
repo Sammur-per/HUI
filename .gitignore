@@ -16,3 +16,6 @@ hui-cloudbase-preview.zip
 
 /build/
 /tools/config.local.ps1
+
+# Local AI world cache (never credentials or generated player content in Git)
+/server/.cache/

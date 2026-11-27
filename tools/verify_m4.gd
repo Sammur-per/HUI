@@ -208,6 +208,9 @@ func _test_migration() -> void:
 	_expect(file.version == 5, "migration persists current version")
 	var invalid := legacy.duplicate(true)
 	invalid.act_progress["unexpected"] = {}
+	# Test invalid migration without a valid backup masking the failure.
+	if FileAccess.file_exists(saves.save_path + ".bak"):
+		DirAccess.remove_absolute(saves.save_path + ".bak")
 	_write(2, invalid)
 	_expect(not saves.load_game() and state.get_act() == 1, "invalid version two falls back safely")
 

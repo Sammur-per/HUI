@@ -2,15 +2,20 @@ config_version=5
 
 [application]
 
-config/name="洄 HUI"
-config/icon="res://assets/icon.png"
-run/main_scene="res://scenes/main.tscn"
+config/name="洄"
+config/icon="res://assets/ui/brand/app-icon.png"
+run/main_scene="res://scenes/world_entrance.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
 WorldState="*res://scripts/core/world_state.gd"
 SaveService="*res://scripts/core/save_service.gd"
+ProfileService="*res://scripts/core/profile_service.gd"
+UIRouter="*res://scripts/ui/ui_router.gd"
+MusicService="*res://scripts/core/music_service.gd"
+
+WorldEngine="*res://scripts/ai/world_engine.gd"
 
 [display]
 
