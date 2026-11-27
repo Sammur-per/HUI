@@ -62,7 +62,7 @@ func save_session(session: HUIWorldSession) -> bool:
 	var temp := path + ".tmp"
 	var file := FileAccess.open(temp,FileAccess.WRITE)
 	if file == null:return false
-	file.store_string(JSON.stringify(session.snapshot()))
+	file.store_string(JSON.stringify(session.snapshot(),"",true,true))
 	file.flush()
 	var error := file.get_error()
 	file.close()
@@ -91,6 +91,14 @@ func finish(session: HUIWorldSession) -> bool:
 	for entity in session.spec.entities:names[entity.id] = entity.name
 	var labels := {"observe":"观察了", "forage":"采集了", "share":"分享了食物给", "rest":"在此休憩："}
 	for action in session.actions:lines.append(labels[action.action] + names[action.target] + "。")
+	var places: Array[String] = []
+	for visit in session.visits:
+		for region in session.spec.regions:
+			if region.id == visit.region:places.append(region.name)
+	if not places.is_empty():lines.append("走过：" + "、".join(places) + "。")
+	for record in session.event_history:
+		for choice in record.event.choices:
+			if choice.id == record.choice:lines.append("在「"+record.event.title+"」的片刻，选择了「"+choice.label+"」。")
 	var journal := {"id":session.session_id,"world_id":"autumn_forest","date":Time.get_datetime_string_from_system(true) + "Z","title":session.spec.name + " · 一次归来","body":"\n".join(lines),"closing_line":"万物各有其生，而归途皆为洄。","discovered_fact_ids":session.facts.duplicate()}
 	if not ProfileService.record_generated_journey(journal):return false
 	session.completed = true
@@ -104,7 +112,7 @@ func _future_family(id: String) -> bool:
 		var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(storage_dir.path_join(file)))
 		if value is Dictionary:
 			var version: Variant = value.get("version",0)
-			if (version is int or version is float) and version > 1:return true
+			if (version is int or version is float) and version > HUIWorldSession.VERSION:return true
 			var schema: Variant = value.get("spec",{}).get("schema_version",0) if value.get("spec") is Dictionary else 0
 			if (schema is int or schema is float) and schema > 1:return true
 	return false

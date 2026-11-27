@@ -33,3 +33,24 @@ func offline_example() -> Dictionary:
 	# Explicit opt-in only; the UI must label this as a local example.
 	var spec: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_engine/offline_fox.json"))
 	return WorldSpec.validate(spec)
+
+func follow_up(spec: Dictionary, experience: Dictionary) -> Dictionary:
+	if busy:return {"ok":false,"error":"请求正在进行。"}
+	busy = true
+	var request := HTTPRequest.new()
+	request.timeout = 100
+	request.body_size_limit = 65536
+	add_child(request)
+	var error := request.request(endpoint+"/api/worlds/event",["Content-Type: application/json"],HTTPClient.METHOD_POST,JSON.stringify({"spec":spec,"experience":experience}))
+	if error != OK:
+		request.queue_free();busy = false
+		return {"ok":false,"error":"未连接林间事件服务，可以继续探索。"}
+	var response: Array = await request.request_completed
+	request.queue_free()
+	busy = false
+	if response[0] != HTTPRequest.RESULT_SUCCESS:return {"ok":false,"error":"林间事件暂未送达，可以继续探索。"}
+	var value: Variant = JSON.parse_string((response[3] as PackedByteArray).get_string_from_utf8())
+	if not value is Dictionary or not value.get("ok",false):return {"ok":false,"error":"林间事件服务暂不可用，可以继续探索。","error_code":str(value.get("error","invalid_response")) if value is Dictionary else "invalid_response"}
+	var checked := HUIExperienceSpec.validate(value.get("event"),spec)
+	if not checked.ok:return {"ok":false,"error":"林间事件未通过检查，原旅程保持不变。"}
+	return {"ok":true,"event":checked.event,"usage":value.get("usage",[]),"cached":value.get("cached",false)}

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from world_spec import ROOT, CONTRACT, InvalidSpec, validate
+from experience_spec import REGISTRY, validate_context, validate_event
 
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
 CACHE = ROOT / "server/.cache"
@@ -98,6 +99,65 @@ def generate(prompt):
         raise RuntimeError("generation_failed")
     finally:LOCK.release()
 
+EVENT_REQUESTS = {}
+
+def _provider_json(messages):
+    key=load_key()
+    if not key:raise RuntimeError("credentials_missing")
+    payload={"model":MODEL,"messages":messages,"response_format":{"type":"json_object"},"thinking":{"type":"disabled"},"max_tokens":1200,"temperature":0.55}
+    request=urllib.request.Request("https://api.deepseek.com/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+    try:
+        with urllib.request.urlopen(request,timeout=45) as response:raw=response.read(65537)
+        if len(raw)>65536:raise RuntimeError("response_too_large")
+        answer=parse_json(raw)
+        usage={k:v for k,v in answer.get("usage",{}).items() if k in ("prompt_tokens","completion_tokens","total_tokens") and type(v) is int}
+        return answer["choices"][0]["message"]["content"],usage,str(answer.get("id",""))[:160],str(answer.get("model",MODEL))[:100]
+    except urllib.error.HTTPError as error:raise RuntimeError("provider_http_"+str(error.code)) from None
+    except (urllib.error.URLError,TimeoutError):raise RuntimeError("provider_unavailable") from None
+
+def generate_event(body, provider=None):
+    spec,context,summary=validate_context(body)
+    stable={"model":MODEL,"spec":spec,"session_id":context["session_id"],"sequence":context["sequence"],"actions":context["actions"],"visits":context["visited_regions"],"events":context["events"]}
+    signature=hashlib.sha256(("experience-v1-2-grounded"+json.dumps(stable,sort_keys=True,ensure_ascii=False)).encode()).hexdigest()
+    file=CACHE/("event_"+signature+".json")
+    if file.is_file():
+        result=parse_json(file.read_text(encoding="utf-8"));validate_event(result["event"],spec)
+        result["cached"]=True;result["usage"]=[];return result
+    if not LOCK.acquire(blocking=False):raise RuntimeError("generation_busy")
+    try:
+        now=time.monotonic();session=context["session_id"]
+        count,last=EVENT_REQUESTS.get(session,(0,-1000))
+        if count>=3 or now-last<30:raise RuntimeError("event_rate_limited")
+        if len(EVENT_REQUESTS)>1000:
+            for old in [k for k,v in EVENT_REQUESTS.items() if now-v[1]>1800]:EVENT_REQUESTS.pop(old,None)
+        EVENT_REQUESTS[session]=(count+1,now)
+        template={"schema_version":1,"id":"forest_moment","beat":"mother_watches","title":REGISTRY["beats"]["mother_watches"]["title"],"message":REGISTRY["beats"]["mother_watches"]["message"],"environment":{"weather":"still","light":"day"},"npc":{"entity":spec["return"]["entity"],"behavior":"watch"},"choices":[{"id":"listen","label":"停下倾听","energy_delta":1},{"id":"continue","label":"继续探索","energy_delta":0}]}
+        template["choices"]=[dict(id=id,**REGISTRY["choices"][id]) for id in ("listen","continue")]
+        system=("Select one executable HUI forest follow-up beat from REGISTRY based on actual experience, JSON only. "
+                "Ground the response in ACTUAL_EXPERIENCE only. Never claim an unperformed choice, unseen discovery or invented player achievement. "
+                "Offer two optional present-tense choices. No knowledge claims, new goals, food changes, code, paths, commands or extra fields. "
+                "Copy title/message exactly from the selected beat. Copy each choice label and energy_delta exactly from REGISTRY. Do not write free narrative. Environment weather must match the beat; light day/dusk. "
+                "NPC must exist: mother watch/rest, squirrel dig/listen, berry rest. Energy effects integer -2..3. "
+                "Use exact TEMPLATE structure including beat; no provenance.\nREGISTRY="+json.dumps(REGISTRY,ensure_ascii=False)+"\nTEMPLATE="+json.dumps(template,ensure_ascii=False)+"\nENTITIES="+json.dumps(spec["entities"],ensure_ascii=False))
+        messages=[{"role":"system","content":system},{"role":"user","content":"ACTUAL_EXPERIENCE="+json.dumps(summary,ensure_ascii=False)}]
+        usage=[];complete=provider or _provider_json
+        for attempt in range(2):
+            content,tokens,request_id,model=complete(messages)
+            usage.append(tokens)
+            try:
+                event=validate_event(parse_json(content),spec)
+            except (InvalidSpec,ValueError,TypeError,KeyError):
+                if attempt==1:raise RuntimeError("invalid_ai_event") from None
+                messages.extend([{"role":"assistant","content":content[:5000]},{"role":"user","content":"Repair JSON to exactly match the finite TEMPLATE contract. No new fields or effects."}]);continue
+            event["id"]="event_"+signature[:20]
+            event["provenance"]={"source":"ai","model":model,"request_id":request_id}
+            result={"ok":True,"event":event,"cached":False,"usage":usage}
+            CACHE.mkdir(exist_ok=True)
+            temp=file.with_suffix(".tmp");temp.write_text(json.dumps(result,ensure_ascii=False),encoding="utf-8");os.replace(temp,file)
+            return result
+        raise RuntimeError("event_generation_failed")
+    finally:LOCK.release()
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*_args):pass  # Never log prompts, headers or credentials.
     def send(self,status,data):
@@ -112,13 +172,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send(404,{"ok":False})
     def do_POST(self):
         if not self.trusted():self.send(403,{"ok":False});return
-        if self.path!="/api/worlds/generate":self.send(404,{"ok":False});return
+        if self.path not in ("/api/worlds/generate","/api/worlds/event"):self.send(404,{"ok":False});return
         try:
             count=int(self.headers.get("Content-Length","0"))
-            if not 0<count<=8192:raise InvalidSpec("Request too large")
+            if not 0<count<=(65536 if self.path=="/api/worlds/event" else 8192):raise InvalidSpec("Request too large")
             body=parse_json(self.rfile.read(count))
-            if not isinstance(body,dict) or set(body)!={"prompt"}:raise InvalidSpec("Invalid request")
-            result=generate(body["prompt"]);self.send(200,result)
+            if self.path=="/api/worlds/event":
+                result=generate_event(body)
+            else:
+                if not isinstance(body,dict) or set(body)!={"prompt"}:raise InvalidSpec("Invalid request")
+                result=generate(body["prompt"])
+            self.send(200,result)
         except (InvalidSpec,ValueError,TypeError):self.send(400,{"ok":False,"error":"invalid_request"})
         except RuntimeError as error:self.send(503,{"ok":False,"error":str(error)})
         except Exception:self.send(502,{"ok":False,"error":"invalid_provider_response"})

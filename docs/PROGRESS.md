@@ -247,3 +247,6 @@ HUI_UI_PERF page=world fps=60.00 p95_ms=16.67 max_ms=16.67 frames=600   ×7 次
 
 
 2026-11-27 · World Engine M1与M2首个闭环：真实DeepSeek生成通过（两次调用共3268 tokens，含未支持身份拒绝验证）；双端WorldSpec校验、创作页、复用狐狸森林的可操作体验、独立保存继续、有限目标、真实动作手记、既有洄归仪式与保留手记重玩已实现。Python9、Godot协议9、持久化18断言、完整13/13；Windows实际图形闭环截图已复查。Android/线上部署/后续AI事件/全类别世界未验收或未实现。详见WORLD_ENGINE_M1_M2.md。
+
+
+2026-11-27 · World Engine M3：真实行为触发DeepSeek后续事件，注册事件原语约束叙述/NPC/天气/选项，拒绝模型补写未经历路线；非模态纸页、实际停步、母狐/松鼠反应、轻风和黄昏、v2旅程恢复、访问地点与选择入手记。后端19项、Native53断言、完整14/14，Windows真实在线与独立重放/环境截图通过。人类/物件/植物/自然现象及Android/线上服务仍未完成。详见WORLD_ENGINE_M3.md。

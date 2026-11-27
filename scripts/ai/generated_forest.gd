@@ -8,7 +8,13 @@ var _nearest := ""
 var _elapsed := 0.0
 var _autosave := 0.0
 var _fires: Dictionary = {}
-var _last_notice := ""
+var _hud_paper: PanelContainer
+var _event_paper: PanelContainer
+var _dynamic: HUIDynamicExperience
+var _listen_button: Button
+var _world_tint: CanvasModulate
+var _wind_leaves: Array[Sprite2D] = []
+var _choice_pause_until := 0.0
 var _visuals: Dictionary = {}
 const ACTION_NAMES := {"forage":"采集", "observe":"观察", "share":"分享食物", "rest":"休憩"}
 
@@ -48,6 +54,13 @@ func _ready() -> void:
 	for entity in session.spec.entities:_add_entity(entity)
 	_build_hud()
 	_refresh_status()
+	_build_environment()
+	_dynamic = HUIDynamicExperience.new()
+	_dynamic.session = session
+	_dynamic.event_ready.connect(_present_event)
+	_dynamic.status_changed.connect(func(message: String) -> void:_hint.text = message)
+	add_child(_dynamic)
+	if not session.pending_event().is_empty():_present_event(session.pending_event())
 	set_process(true)
 	print("HUI_GENERATED_READY source=",session.spec.provenance.source," entities=",session.spec.entities.size())
 
@@ -56,10 +69,10 @@ func _add_entity(entity: Dictionary) -> void:
 	match entity.type:
 		"mother":
 			visual = ScriptedMother.new()
-			visual.configure(76.0)
+			visual.configure(130.0)
 		"squirrel":
 			visual = SquirrelVisual.new()
-			visual.configure({"squirrel_height":48.0,"dig_cycle_seconds":3.2,"soil_particles":5,"rustle_leaves_per_patch":0,"rustle_amplitude":1.0},Vector2.ZERO,[])
+			visual.configure({"squirrel_height":72.0,"dig_cycle_seconds":3.2,"soil_particles":5,"rustle_leaves_per_patch":0,"rustle_amplitude":1.0},Vector2.ZERO,[])
 		"berry":
 			visual = BerryBush.new()
 			visual.configure({"position":[0,0]})
@@ -71,7 +84,7 @@ func _add_entity(entity: Dictionary) -> void:
 	label.add_theme_font_override("font",UITheme.title_font())
 	label.add_theme_font_size_override("font_size",16)
 	label.add_theme_color_override("font_color",Color("#415346"))
-	label.position = Vector2(-70,-112)
+	label.position = Vector2(-70,-150 if entity.type == "mother" else -100 if entity.type == "squirrel" else -80)
 	label.size.x = 140
 	label.clip_text = true
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -89,7 +102,11 @@ func _build_hud() -> void:
 	box.add_child(_status)
 	_hint = UIKit.wrap_label(session.spec.identity.wish,17,UITheme.color("ink"))
 	box.add_child(_hint)
+	_listen_button = UIKit.button("听听此刻",UIKit.Variant.SECONDARY,func() -> void:_dynamic.request_next())
+	_listen_button.visible = session.spec.provenance.source == "ai"
+	box.add_child(_listen_button)
 	var paper := UIKit.card(Color(UITheme.color("paper_light"),0.92))
+	_hud_paper = paper
 	paper.position = Vector2(get_viewport_rect().size.x - 458,84)
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var margin := MarginContainer.new()
@@ -109,6 +126,11 @@ func _build_hud() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):return
 	session.position = player.position
+	session.advance(delta)
+	player.set_physics_process(session.elapsed_seconds >= _choice_pause_until)
+	_update_environment(delta)
+	_dynamic.tick()
+	_listen_button.disabled = _dynamic.busy or session.ai_attempts >= 3 or session.elapsed_seconds < 12 or session.elapsed_seconds-session.last_ai_at < 30 or session.goals_done() or not session.pending_event().is_empty()
 	_elapsed += delta
 	_autosave += delta
 	if _autosave >= 20.0:
@@ -161,8 +183,7 @@ func perform(target: String, action: String) -> bool:
 	for event in session.spec.events:
 		if event.trigger == "after_action" and not _fires.has(event.id):
 			_fires[event.id] = 1;_hint.text = event.message
-	if _visuals[target] is BerryBush:
-		_visuals[target].set_remaining(maxi(0,3-session.count_for(target,action)))
+	_update_berry_visuals()
 	_refresh_status()
 	if not WorldEngine.save_session(session):_hint.text = "互动已完成，但保存失败。请暂停后重试。"
 	return true
@@ -180,3 +201,103 @@ func _return_entity() -> Dictionary:
 	for entity in session.spec.entities:
 		if entity.id == session.spec["return"].entity:return entity
 	return {}
+
+func _present_event(event: Dictionary) -> void:
+	if is_instance_valid(_event_paper):_event_paper.queue_free()
+	_hud_paper.hide()
+	_event_paper = UIKit.card(UITheme.color("paper_light"))
+	_event_paper.position = Vector2(get_viewport_rect().size.x-458,84)
+	var margin := MarginContainer.new()
+	for side in ["left","right","top","bottom"]:margin.add_theme_constant_override("margin_"+side,14)
+	var column := VBoxContainer.new()
+	column.custom_minimum_size.x = 420
+	column.add_theme_constant_override("separation",10)
+	column.add_child(UIKit.label(event.title,26,true))
+	column.add_child(UIKit.label("林间回应 · DeepSeek" if event.provenance.source == "ai" else "林间片刻 · 本地规则",14,false,true))
+	var reading := ScrollContainer.new()
+	reading.custom_minimum_size = Vector2(420,clampf(ceilf(event.message.length()/22.0)*25.0,50.0,112.0))
+	reading.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var words := UIKit.wrap_label(event.message,18,UITheme.color("ink"))
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reading.add_child(words)
+	column.add_child(reading)
+	for choice in event.choices:
+		var selected: String = choice.id
+		var button := UIKit.button(choice.label,UIKit.Variant.SECONDARY,func() -> void:_choose_event(event.id,selected))
+		button.clip_text = true
+		button.tooltip_text = choice.label
+		column.add_child(button)
+	column.add_child(UIKit.button("收起纸页",UIKit.Variant.TEXT,func() -> void:_choose_event(event.id,"__dismissed")))
+	margin.add_child(column)
+	_event_paper.add_child(margin)
+	$HUD.add_child(_event_paper)
+	get_viewport().size_changed.connect(func() -> void:
+		if is_instance_valid(_event_paper):_event_paper.position = Vector2(get_viewport_rect().size.x-458,84),CONNECT_ONE_SHOT)
+
+func _choose_event(event_id: String, choice: String) -> void:
+	if not session.choose_event(event_id,choice):return
+	if choice in ["listen","rest","watch"]:
+		player.interrupt_input()
+		player.velocity = Vector2.ZERO
+		player.visual.animate(player.facing,0.0,0.0)
+		_choice_pause_until = session.elapsed_seconds + (1.6 if choice == "rest" else 0.8)
+		player.set_physics_process(false)
+	if is_instance_valid(_event_paper):_event_paper.hide()
+	_hud_paper.show()
+	_hint.text = "这片刻也已留在旅途中。" if choice != "__dismissed" else session.spec.identity.wish
+	_refresh_status()
+	if not WorldEngine.save_session(session):_hint.text = "选择已记录，但保存失败，请暂停后重试。"
+
+func _build_environment() -> void:
+	_world_tint = CanvasModulate.new()
+	add_child(_world_tint)
+	_world_tint.color = Color("#F3DDC4") if _environment().light == "dusk" else Color.WHITE
+	var texture: Texture2D = load("res://assets/ui/prologue/leaf.png")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(session.spec.environment.seed)+61
+	for index in 12:
+		var leaf := Sprite2D.new()
+		leaf.texture = texture
+		leaf.scale = Vector2.ONE*18.0/texture.get_height()
+		leaf.position = Vector2(rng.randf_range(50,map_size.x-50),rng.randf_range(50,map_size.y-50))
+		leaf.set_meta("origin",leaf.position)
+		leaf.modulate.a = 0.0
+		add_child(leaf)
+		_wind_leaves.append(leaf)
+	_update_berry_visuals()
+
+func _environment() -> Dictionary:
+	var state := {"weather":"breeze" if session.elapsed_seconds >= 45 else "still","light":"dusk" if session.elapsed_seconds >= 180 else "day"}
+	for record in session.event_history:
+		state = record.event.environment.duplicate()
+	if session.elapsed_seconds >= 180:state.light = "dusk"
+	return state
+
+func _update_environment(delta: float) -> void:
+	var state := _environment()
+	var tint := Color("#F3DDC4") if state.light == "dusk" else Color.WHITE
+	_world_tint.color = _world_tint.color.lerp(tint,minf(1.0,delta*0.35))
+	for index in _wind_leaves.size():
+		var leaf := _wind_leaves[index]
+		var origin: Vector2 = leaf.get_meta("origin")
+		leaf.modulate.a = move_toward(leaf.modulate.a,0.22 if state.weather == "breeze" else 0.0,delta*0.15)
+		leaf.position = Vector2(fposmod(origin.x + session.elapsed_seconds*13.0,map_size.x),origin.y+sin(session.elapsed_seconds*0.8+index)*4.0)
+		leaf.rotation = sin(session.elapsed_seconds*0.4+index)*0.3
+	var behavior := {}
+	for record in session.event_history:
+		behavior[record.event.npc.entity] = record.event.npc.behavior
+	for entity in session.spec.entities:
+		var visual: Node2D = _visuals[entity.id]
+		var close := player.position.distance_to(visual.position) <= 150.0
+		if visual is ScriptedMother:
+			visual.pose(player.position-visual.position if (close or behavior.has(entity.id)) and behavior.get(entity.id,"watch") == "watch" else Vector2.DOWN,false,delta)
+		elif visual is SquirrelVisual:
+			visual.mode = "idle" if behavior.get(entity.id,"") == "listen" or close else "dig"
+
+func _update_berry_visuals() -> void:
+	for entity in session.spec.entities:
+		if not _visuals[entity.id] is BerryBush:continue
+		var remaining := 0
+		for rule in session.spec.rules:
+			if rule.target == entity.id and rule.action == "forage":remaining += int(rule.max_uses)-session.count_for(entity.id,"forage")
+		_visuals[entity.id].set_remaining(mini(3,maxi(0,remaining)))

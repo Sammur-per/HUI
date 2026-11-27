@@ -6,7 +6,11 @@ const CONTRACT_PATH := "res://data/world_engine/contract.json"
 static func _shape(value: Variant,schema: Dictionary,at: String,errors: Array[String]) -> void:
 	if errors.size()>12:return
 	if schema.has("const") and value!=schema["const"]:errors.append(at+": constant mismatch");return
-	if schema.has("enum") and value not in schema["enum"]:errors.append(at+": unsupported value");return
+	if schema.has("enum"):
+		var allowed := false
+		for option in schema["enum"]:
+			if value == option:allowed = true;break
+		if not allowed:errors.append(at+": unsupported value");return
 	match String(schema.get("type","")):
 		"object":
 			if not value is Dictionary:errors.append(at+": expected object");return
@@ -91,7 +95,21 @@ static func validate(value: Variant) -> Dictionary:
 	for fact in spec.knowledge:
 		if fact.fact_id not in contract.fact_ids or not entities.has(fact.target):errors.append("Unknown knowledge reference")
 	if spec.has("provenance") and spec.provenance.get("source","") not in ["ai","offline_example"]:errors.append("Invalid generation source")
-	return {"ok":errors.is_empty(),"errors":errors,"spec":spec.duplicate(true) if errors.is_empty() else {}}
+	return {"ok":errors.is_empty(),"errors":errors,"spec":canonical(spec,schema) if errors.is_empty() else {}}
 
 static func contract() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(CONTRACT_PATH))
+
+# Godot's JSON reader returns floats. Convert only fields already validated as integers.
+static func canonical(value: Variant,schema: Dictionary) -> Variant:
+	if schema.get("type","") == "integer":return int(value)
+	if value is Dictionary:
+		var output: Dictionary = value.duplicate(true)
+		for key in output:
+			if schema.get("properties",{}).has(key):output[key] = canonical(output[key],schema.properties[key])
+		return output
+	if value is Array:
+		var output: Array = []
+		for item in value:output.append(canonical(item,schema.get("items",{})))
+		return output
+	return value

@@ -84,16 +84,23 @@ try {
       if ($worldResult -notmatch 'WORLD_TEST PASS assertions=') { throw '世界目录测试未输出成功标记，请查看 build 日志。' }
       Write-Host 'PASS m) 世界目录（meta 校验、旧 id 归一、夹具世界入货架不改代码）'
       $passed++
+    $step = 'n) World Engine 协议、独立存档与动态体验'
+    foreach ($huiTest in @(@('verify_world_engine.gd','WORLD_ENGINE_TEST'),@('verify_world_session.gd','ENGINE_SESSION_TEST'),@('verify_dynamic_experience.gd','DYNAMIC_TEST'))) {
+        $huiResult = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot $huiTest[0])) $huiTest[1] 30 -GodotOutput
+        if ($huiResult -notmatch ($huiTest[1] + ' PASS assertions=')) { throw "$($huiTest[1]) 未通过" }
+    }
+    Write-Host 'PASS n) World Engine（协议、旧档迁移、备份保护、动态事件、选择去重与频率限制）'
+    $passed++
     if ($Release) {
         $step = '正式包知识来源审核'
         $null = Invoke-CheckedProcess $config.Godot @('--headless','--path',$ProjectRoot,'--script',(Join-Path $PSScriptRoot 'check_release.gd')) 'Release 知识检查' 30 -GodotOutput
         Write-Host 'PASS Release：全部知识有来源且已人工核对'
     }
-    Write-Host 'PASS 汇总：13/13 检查通过'
+    Write-Host 'PASS 汇总：14/14 检查通过'
     exit 0
 } catch {
     Write-Host "FAIL $step`n$_"
-    Write-Host "FAIL 汇总：$passed/13 已通过，后续检查已停止"
+    Write-Host "FAIL 汇总：$passed/14 已通过，后续检查已停止"
     exit 1
 }
 

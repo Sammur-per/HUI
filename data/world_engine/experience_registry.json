@@ -1,0 +1,64 @@
+{
+  "beats": {
+    "squirrel_listens": {
+      "title": "林间倾听",
+      "message": "松鼠停下挖掘，抬起头望向林间。",
+      "npc_type": "squirrel",
+      "behavior": "listen",
+      "weather": "still"
+    },
+    "squirrel_digs": {
+      "title": "落叶与新土",
+      "message": "松鼠继续拨弄脚边的泥土。",
+      "npc_type": "squirrel",
+      "behavior": "dig",
+      "weather": "still"
+    },
+    "mother_watches": {
+      "title": "窝边的目光",
+      "message": "母狐抬起头，向你所在的方向望来。",
+      "npc_type": "mother",
+      "behavior": "watch",
+      "weather": "still"
+    },
+    "mother_rests": {
+      "title": "窝边稍歇",
+      "message": "母狐安静地留在窝边，陪着渐缓的时光。",
+      "npc_type": "mother",
+      "behavior": "rest",
+      "weather": "still"
+    },
+    "wind_moves": {
+      "title": "风过林间",
+      "message": "一阵轻风掠过，枯叶在纸色的林地上缓缓打了个旋。",
+      "npc_type": "any",
+      "behavior": "any",
+      "weather": "breeze"
+    },
+    "forest_still": {
+      "title": "林间静下来",
+      "message": "风渐渐缓和，脚边的叶片也慢慢安静下来。",
+      "npc_type": "any",
+      "behavior": "any",
+      "weather": "still"
+    }
+  },
+  "choices": {
+    "listen": {
+      "label": "停下倾听",
+      "energy_delta": 1
+    },
+    "continue": {
+      "label": "继续探索",
+      "energy_delta": 0
+    },
+    "rest": {
+      "label": "稍作停留",
+      "energy_delta": 3
+    },
+    "watch": {
+      "label": "留意身边",
+      "energy_delta": 0
+    }
+  }
+}
