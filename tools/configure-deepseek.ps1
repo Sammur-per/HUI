@@ -1,4 +1,19 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿param([switch]$CheckOnly)
+$ErrorActionPreference = 'Stop'
+# Use this PowerShell installation's modules, not inherited module search paths.
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1') -ErrorAction Stop
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Management\Microsoft.PowerShell.Management.psd1') -ErrorAction Stop
+if ($CheckOnly) {
+    $huiProbe = ConvertTo-SecureString 'HUI-local-encryption-check' -AsPlainText -Force
+    try {
+        $huiProbeEncrypted = ConvertFrom-SecureString $huiProbe
+        $huiProbeRestored = ConvertTo-SecureString $huiProbeEncrypted
+        $huiProbeRestored.Dispose()
+        Write-Host 'HUI_CREDENTIAL_PREFLIGHT_OK'
+    } finally { $huiProbe.Dispose() }
+    return
+}
+$Host.UI.RawUI.WindowTitle = '洄 HUI · DeepSeek 密钥配置'
 Write-Host 'HUI DeepSeek：本机安全配置' -ForegroundColor Cyan
 Write-Host 'API Key 只在此窗口输入，请勿发到聊天中。输入时不会显示内容。'
 $huiSecureKey = Read-Host '请输入 DeepSeek API Key' -AsSecureString
