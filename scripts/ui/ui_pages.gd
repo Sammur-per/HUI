@@ -371,84 +371,159 @@ class CreatePage extends UIPage:
 	signal ask_hui_requested
 	signal enter_generated(spec: Dictionary)
 	signal replay_generated(spec: Dictionary)
+	signal menu_requested(spec: Dictionary)
 	var _prompt: LineEdit
 	var _message: Label
 	var _generate: Button
-	var _example: Button
-	var _result: VBoxContainer
+	var _result: GridContainer
+	var _empty: Control
 
 	func _init() -> void:
 		page_id = "create"
-		title = UITheme.copy("创作")
+		title = "创生"
 
 	func build() -> void:
-		content.add_child(UIKit.label("万物皆可成为",34,true))
-		content.add_child(UIKit.wrap_label("从一句愿望出发。当前可生成狐狸的森林体验；其他生命将逐步开放。",18,UITheme.color("ink_soft")))
+		content.add_theme_constant_override("separation",18)
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override("separation",12)
+		var heading := UIKit.label("创生",40,true)
+		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(heading)
+		var ripple := preload("res://scripts/ui/brand_ripple.gd").new()
+		ripple.custom_minimum_size = Vector2(100,58)
+		ripple.modulate.a = 0.20
+		head.add_child(ripple)
+		head.add_child(UIKit.button("问洄",UIKit.Variant.TEXT,func() -> void:ask_hui_requested.emit()))
+		var more := UIKit.button("···",UIKit.Variant.TEXT,func() -> void:menu_requested.emit({}))
+		more.custom_minimum_size = Vector2(48,48)
+		more.tooltip_text = "更多"
+		head.add_child(more)
+		content.add_child(head)
+		var input_row := HBoxContainer.new()
+		input_row.add_theme_constant_override("separation",14)
 		_prompt = LineEdit.new()
-		_prompt.placeholder_text = "我想成为一只狐狸，带着发现回到母亲身边……"
+		_prompt.placeholder_text = "这一次，你想成为……"
 		_prompt.max_length = 500
-		_prompt.custom_minimum_size.y = 56
-		_prompt.add_theme_font_size_override("font_size",20)
-		content.add_child(_prompt)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation",12)
-		_generate = UIKit.button("生成这段生命",UIKit.Variant.PRIMARY,_request)
-		_example = UIKit.button("体验离线示例",UIKit.Variant.SECONDARY,func() -> void:WorldEngine.example())
-		row.add_child(_generate)
-		row.add_child(_example)
-		row.add_child(UIKit.button("问洄 · 独立窗口",UIKit.Variant.TEXT,func() -> void:ask_hui_requested.emit()))
-		content.add_child(row)
-		_message = UIKit.wrap_label("",18,UITheme.color("ink"))
-		content.add_child(_message)
-		_result = VBoxContainer.new()
-		_result.add_theme_constant_override("separation",14)
+		_prompt.custom_minimum_size.y = 64
+		_prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_prompt.add_theme_font_size_override("font_size",22)
+		_prompt.text_submitted.connect(func(_text: String) -> void:_request())
+		input_row.add_child(_prompt)
+		_generate = UIKit.button("生成体验",UIKit.Variant.PRIMARY,_request)
+		_generate.custom_minimum_size = Vector2(164,64)
+		input_row.add_child(_generate)
+		content.add_child(input_row)
+		var feedback := HBoxContainer.new()
+		feedback.add_theme_constant_override("separation",20)
+		feedback.add_child(UIKit.label("现支持：狐狸",14,false,true))
+		_message = UIKit.label("",16,false)
+		_message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		feedback.add_child(_message)
+		content.add_child(feedback)
+		content.add_child(UIKit.label("我的创作",24,true))
+		_result = GridContainer.new()
+		_result.columns = 2
+		_result.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_result.add_theme_constant_override("h_separation",16)
+		_result.add_theme_constant_override("v_separation",16)
 		content.add_child(_result)
+		_empty = UIKit.empty_state("愿望还未落纸","")
+		_empty.custom_minimum_size.y = 120
+		content.add_child(_empty)
+		get_viewport().size_changed.connect(_fit_cards)
 		WorldEngine.generation_changed.connect(_refresh_generation)
 		_refresh_generation()
 
+	func _fit_cards() -> void:
+		if is_instance_valid(_result):_result.columns = 2 if content.custom_minimum_size.x >= 850 else 1
+
 	func _request() -> void:
+		if WorldEngine.generator.busy:return
 		if _prompt.text.strip_edges().is_empty():
-			_message.text = "请先写下想体验的存在。"
+			_message.text = "先写下一句愿望。"
+			_prompt.grab_focus()
 			return
+		_prompt.release_focus()
+		DisplayServer.virtual_keyboard_hide()
 		WorldEngine.generate(_prompt.text)
 		_refresh_generation()
 
 	func _refresh_generation() -> void:
-		_message.text = WorldEngine.message
 		_generate.disabled = WorldEngine.generator.busy
-		_example.disabled = WorldEngine.generator.busy
+		_generate.text = "生成中…" if _generate.disabled else "生成体验"
+		var message: String = WorldEngine.message
+		_message.text = ""
+		if _generate.disabled:_message.text = "正在生成……"
+		elif "保存失败" in message:_message.text = "暂未保存，请重试。"
+		elif message.begins_with("生成未完成"):
+			_message.text = "这次没能生成，请稍后重试。"
+			if "unsupported_identity" in message or "仅支持" in message or "无法将" in message:_message.text = "这种体验还在准备中。"
+		elif "生成完成" in message:_message.text = "体验已准备好"
+		elif not WorldEngine.latest.is_empty() and WorldEngine.latest.provenance.source == "offline_example":_message.text = "示例已准备好"
 		for child in _result.get_children():
 			_result.remove_child(child);child.queue_free()
-		_result.add_child(UIKit.label("我的创作",22,true))
 		if not WorldEngine.latest.is_empty():_add_world(WorldEngine.latest)
 		for spec in WorldEngine.library():
 			if spec.id != WorldEngine.latest.get("id",""):_add_world(spec)
+		_empty.visible = _result.get_child_count() == 0
+		_fit_cards()
 
 	func _add_world(spec: Dictionary) -> void:
-		var info := VBoxContainer.new()
-		info.add_child(UIKit.label(spec.name,24,true))
-		info.add_child(UIKit.wrap_label(spec.identity.wish,18,UITheme.color("ink_soft")))
-		var source := "DeepSeek 生成" if spec.provenance.source == "ai" else "离线示例"
 		var saved := WorldEngine.load_session(spec)
-		var action := "进入这段生命"
-		if saved != null and saved.completed:action = "翻阅手记"
-		elif saved != null and (saved.elapsed_seconds > 0 or not saved.actions.is_empty()):action = "继续这段生命"
-		info.add_child(UIKit.button(action + " · " + source,UIKit.Variant.SECONDARY,func() -> void:enter_generated.emit(spec)))
-		info.add_child(UIKit.button("编辑愿望 · 再创作",UIKit.Variant.TEXT,func() -> void:_edit_wish(spec)))
-		if not FileAccess.file_exists(WorldEngine.path_for(spec.id)):
-			info.add_child(UIKit.button("保存到我的创作",UIKit.Variant.TEXT,func() -> void:
-				WorldEngine.message = "已保存到本机" if WorldEngine.keep_world(spec) else "保存失败，原文件已保留。"
-				_refresh_generation()))
-		if saved != null and saved.completed:
-			info.add_child(UIKit.button("重新体验 · 保留已有手记",UIKit.Variant.TEXT,func() -> void:replay_generated.emit(spec)))
-		_result.add_child(info)
+		var state := "未开始"
+		var action := "进入 →"
+		if saved != null and saved.completed:state = "已洄归";action = "手记 →"
+		elif saved != null and (saved.elapsed_seconds > 0 or not saved.actions.is_empty()):state = "进行中";action = "继续 →"
+		if spec.provenance.source == "offline_example":state = "示例 · " + state
+		var card := Button.new()
+		card.custom_minimum_size = Vector2(0,164)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.focus_mode = Control.FOCUS_ALL
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for name in ["normal","hover","pressed","focus"]:
+			card.add_theme_stylebox_override(name,UITheme.flat_box(UITheme.color("selected") if name == "pressed" else UITheme.color("paper_light"),"lg",1,UITheme.color("moss") if name in ["hover","focus"] else UITheme.color("line")))
+		card.pressed.connect(func() -> void:enter_generated.emit(spec))
+		var margin := MarginContainer.new()
+		margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for side in ["left","right","top","bottom"]:margin.add_theme_constant_override("margin_"+side,16)
+		margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var row := HBoxContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation",16)
+		var cover := preload("res://scripts/ui/world_cover.gd").new()
+		cover.entry = {"id":"fox"}
+		cover.custom_minimum_size = Vector2(108,124)
+		row.add_child(cover)
+		var text := VBoxContainer.new()
+		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.add_theme_constant_override("separation",8)
+		var name_label := UIKit.label(spec.name,26,true)
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		text.add_child(name_label)
+		text.add_child(UIKit.label(state,14,false,true))
+		var spacer := Control.new()
+		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		text.add_child(spacer)
+		text.add_child(UIKit.label(action,17,true))
+		row.add_child(text)
+		var menu := UIKit.button("···",UIKit.Variant.TEXT,func() -> void:menu_requested.emit(spec))
+		menu.custom_minimum_size = Vector2(48,48)
+		menu.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		menu.tooltip_text = "体验详情与更多"
+		row.add_child(menu)
+		margin.add_child(row)
+		card.add_child(margin)
+		_result.add_child(card)
 
 	func _edit_wish(spec: Dictionary) -> void:
 		_prompt.text = ("我想成为"+spec.identity.object+"，"+spec.identity.wish).left(500)
 		_prompt.grab_focus()
 		_prompt.caret_column = _prompt.text.length()
 		scroll.scroll_vertical = 0
-		_message.text = "修改这句愿望，再点生成。原创作和旅程会保留。"
+		_message.text = "编辑后，点击生成体验。"
 
 # ------------------------------------------------------------------ 图鉴
 class CodexPage extends UIPage:

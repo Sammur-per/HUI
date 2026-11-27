@@ -176,6 +176,7 @@ func _wire_page_signals() -> void:
 	if create != null:
 		create.soon_requested.connect(func() -> void: _open_coming_soon("ai_create"))
 		create.ask_hui_requested.connect(_open_ask_hui)
+		create.menu_requested.connect(_open_creation_menu)
 		create.enter_generated.connect(_enter_generated)
 		create.replay_generated.connect(func(spec: Dictionary) -> void:_enter_generated(spec,true))
 	var journal: Control = pages.get("journal")
@@ -949,19 +950,40 @@ func _process(delta: float) -> void:
 func _open_ask_hui() -> void:
 	UIRouter.overlay = "ask_hui"
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation",12)
-	body.add_child(UIKit.label("问洄",UITheme.size("world_title",30),true))
-	body.add_child(UIKit.wrap_label("在独立窗口中整理你的问题。在线 AI 服务尚未接入，本页不会发送内容或生成模拟回答。",UITheme.size("body",19)))
-	var input := TextEdit.new()
-	input.placeholder_text="写下你想问洄的问题……"
-	input.custom_minimum_size=Vector2(0,100)
-	body.add_child(input)
-	var status := UIKit.wrap_label("尚未连接在线服务。",UITheme.size("caption",16))
-	body.add_child(status)
-	body.add_child(UIKit.button("发送",UIKit.Variant.SECONDARY,func() -> void:
-		status.text="尚未连接在线服务，问题未发送。"))
-	body.add_child(UIKit.button("关闭",UIKit.Variant.TEXT,func() -> void: _sheet.close()))
-	_sheet.open("ask_hui",func() -> Control: return body,UI_SHEET.Kind.CENTER)
+	body.add_theme_constant_override("separation",16)
+	body.add_child(UIKit.label("问洄",30,true))
+	body.add_child(UIKit.wrap_label("陪你整理愿望。对话功能还在准备中。",18))
+	body.add_child(UIKit.button("关闭",UIKit.Variant.TEXT,func() -> void:_sheet.close()))
+	_sheet.open("ask_hui",func() -> Control:return body,UI_SHEET.Kind.CENTER)
+
+func _open_creation_menu(spec: Dictionary) -> void:
+	UIRouter.overlay = "creation_menu"
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation",14)
+	body.add_child(UIKit.label(spec.get("name","创生"),28,true))
+	if spec.is_empty():
+		var example := UIKit.button("体验示例",UIKit.Variant.SECONDARY,func() -> void:
+			WorldEngine.example()
+			_sheet.close())
+		example.disabled = WorldEngine.generator.busy
+		body.add_child(example)
+	else:
+		body.add_child(UIKit.label("来源：示例" if spec.provenance.source == "offline_example" else "来源：AI 创作",14,false,true))
+		body.add_child(UIKit.wrap_label(spec.identity.wish,17))
+		body.add_child(UIKit.button("再创作",UIKit.Variant.SECONDARY,func() -> void:
+			_sheet.close()
+			pages["create"]._edit_wish(spec)))
+		var saved := WorldEngine.load_session(spec)
+		if saved != null and saved.completed:
+			body.add_child(UIKit.button("重新体验",UIKit.Variant.SECONDARY,func() -> void:
+				_sheet.close()
+				_enter_generated(spec,true)))
+		if not FileAccess.file_exists(WorldEngine.path_for(spec.id)):
+			body.add_child(UIKit.button("保存创作",UIKit.Variant.SECONDARY,func() -> void:
+				toast("已保存" if WorldEngine.keep_world(spec) else "保存失败，原文件已保留。")
+				pages["create"]._refresh_generation()
+				_sheet.close()))
+	_sheet.open("creation_menu",func() -> Control:return body,UI_SHEET.Kind.CENTER)
 
 func _enter_generated(spec: Dictionary, fresh := false) -> void:
 	if _entering or is_instance_valid(game):return
