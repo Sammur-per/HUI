@@ -6,7 +6,11 @@
 
 AI 原生 · 沉浸式生命体验与知识探索
 
-[在线体验](https://play.nian-ai.cn) · [项目文档](docs/) · [源代码](scripts/)
+![Godot](https://img.shields.io/badge/Godot-4.x-507D91?style=flat-square&logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-294B60?style=flat-square) ![Python](https://img.shields.io/badge/Python-628D87?style=flat-square&logo=python&logoColor=white) ![Web](https://img.shields.io/badge/Web-0B3447?style=flat-square)
+
+[![在线体验](https://img.shields.io/badge/在线体验-进入洄-397C78?style=for-the-badge)](https://play.nian-ai.cn)
+
+[项目文档](docs/) · [源代码](scripts/)
 
 </div>
 
@@ -14,7 +18,7 @@ AI 原生 · 沉浸式生命体验与知识探索
 
 ## 01 / 关于洄 · About
 
-让知识从被阅读，走向被经历。
+> **让知识从被阅读，走向被经历。**
 
 洄是一款以另一种存在的视角探索世界的交互体验项目。我们希望将自然科学、人文知识与自由探索相连接，让好奇心成为认识世界的起点。
 
