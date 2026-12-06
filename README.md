@@ -1,10 +1,8 @@
+<p align="center">
+  <img src="222.jpg" alt="洄 HUI · 历万物之生，见天地之广" width="100%">
+</p>
+
 <div align="center">
-
-# 洄 HUI
-
-**历万物之生，见天地之广**
-
-AI 原生 · 沉浸式生命体验与知识探索
 
 ![Godot](https://img.shields.io/badge/Godot-4.x-507D91?style=flat-square&logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-294B60?style=flat-square) ![Python](https://img.shields.io/badge/Python-628D87?style=flat-square&logo=python&logoColor=white) ![Web](https://img.shields.io/badge/Web-0B3447?style=flat-square)
 
