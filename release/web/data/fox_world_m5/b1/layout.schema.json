@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-B1 layout V1.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "variant",
+    "direction",
+    "title",
+    "map_size",
+    "spawn",
+    "camera_focus",
+    "main_path",
+    "stream_curve",
+    "stream_source_size",
+    "stream_cross_scale",
+    "zones",
+    "placements",
+    "blockers",
+    "scope",
+    "other_regions_open",
+    "ai_callable"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "a",
+        "b"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "C_open_to_deep"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "map_size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "spawn": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "camera_focus": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "main_path": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 4,
+      "maxItems": 32
+    },
+    "stream_curve": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 4,
+      "maxItems": 16
+    },
+    "stream_source_size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "stream_cross_scale": {
+      "type": "number",
+      "enum": [
+        300
+      ]
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name_zh",
+          "center",
+          "bounds",
+          "character"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "center": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "character": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_instance_id",
+          "asset_id",
+          "asset_sha256",
+          "position",
+          "display_height",
+          "rotation_degrees",
+          "layer",
+          "collision",
+          "opacity"
+        ],
+        "properties": {
+          "entity_instance_id": {
+            "type": "string",
+            "pattern": "^creek\\.b1_[a-z_]+_[0-9]{2}$"
+          },
+          "asset_id": {
+            "type": "string",
+            "pattern": "^hui\\.[a-z0-9_.]+\\.v1$"
+          },
+          "asset_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "display_height": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 300
+          },
+          "rotation_degrees": {
+            "type": "number",
+            "minimum": -8,
+            "maximum": 8
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "ground",
+              "ysort",
+              "background",
+              "configuration"
+            ]
+          },
+          "collision": {
+            "type": "string",
+            "enum": [
+              "none",
+              "tree_ground_circle",
+              "rock_ground_capsule"
+            ]
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 64,
+      "maxItems": 64
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 32
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "independent_composition_review"
+      ]
+    },
+    "other_regions_open": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "ai_callable": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    }
+  },
+  "additionalProperties": false
+}

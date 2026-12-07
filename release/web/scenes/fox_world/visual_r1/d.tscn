@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fox_world/visual_r1/forest.gd" id="1"]
+
+[node name="b2r1_creek_forest" type="Node2D"]
+script = ExtResource("1")
+edition = "D"
+save_folder = "visual_r1"

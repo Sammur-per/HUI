@@ -71,7 +71,7 @@ Godot 4.7.2 通过 Compatibility 渲染器输出单线程 WebAssembly。Nginx �
 <a id="repository"></a>
 ## 快速开始与源码 · Repository
 
-用对应版本的 Godot 打开仓库根目录的 project.godot，按 F5 启动主场景。场景位于 scenes/，游戏逻辑位于 scripts/，世界配置与素材分别位于 data/ 和 assets/。仓库开发约定见[开发工作流](docs/dev-workflow.md)。当前线上候选与仓库源码仍在整合。
+当前公网试玩使用 Godot 4.7.2。参赛版本的游戏脚本、场景、数据、Web 导出预设与构建说明见[线上版本源码](release/web/README.md)。仓库根目录保留另一条开发线，协作约定见[开发工作流](docs/dev-workflow.md)。
 
 ## 开发路线与团队 · Roadmap & Credits
 

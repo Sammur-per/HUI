@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "message",
+    "environment",
+    "npc",
+    "choices",
+    "beat"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "weather",
+        "light"
+      ],
+      "properties": {
+        "weather": {
+          "type": "string",
+          "enum": [
+            "still",
+            "breeze"
+          ]
+        },
+        "light": {
+          "type": "string",
+          "enum": [
+            "day",
+            "dusk"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "npc": {
+      "type": "object",
+      "required": [
+        "entity",
+        "behavior"
+      ],
+      "properties": {
+        "entity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "behavior": {
+          "type": "string",
+          "enum": [
+            "watch",
+            "rest",
+            "dig",
+            "listen"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "energy_delta"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "listen",
+              "continue",
+              "rest",
+              "watch"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          },
+          "energy_delta": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 3
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "model",
+        "request_id"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "offline_rule"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "request_id": {
+          "type": "string",
+          "maxLength": 160
+        }
+      },
+      "additionalProperties": false
+    },
+    "beat": {
+      "type": "string",
+      "enum": [
+        "squirrel_listens",
+        "squirrel_digs",
+        "mother_watches",
+        "mother_rests",
+        "wind_moves",
+        "forest_still"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,107 @@
+{
+ "trail.litter_guest": {
+  "region": "trail",
+  "at": [
+   -1760,
+   -615
+  ],
+  "species": "刺猬",
+  "poses": [
+   "hedgehog_feed",
+   "hedgehog_rest"
+  ],
+  "height": 33,
+  "behavior": "pause",
+  "view": "deadwood"
+ },
+ "flower_glade.bells_guest": {
+  "region": "flower_glade",
+  "at": [
+   -1406,
+   721
+  ],
+  "species": "蝴蝶",
+  "poses": [
+   "butterfly_closed",
+   "butterfly_open"
+  ],
+  "height": 22,
+  "behavior": "flutter",
+  "view": "bells"
+ },
+ "flower_glade.pollen_guest": {
+  "region": "flower_glade",
+  "at": [
+   -1003,
+   584
+  ],
+  "species": "蜜蜂",
+  "poses": [
+   "bee_flower",
+   "bee_fly"
+  ],
+  "height": 15,
+  "behavior": "hover",
+  "view": "bells"
+ },
+ "bird_wood.branch_guest": {
+  "region": "bird_wood",
+  "at": [
+   1096,
+   -950
+  ],
+  "species": "山雀",
+  "poses": [
+   "tit_perch",
+   "tit_side"
+  ],
+  "height": 39,
+  "behavior": "turn",
+  "view": "perch"
+ },
+ "creek.reed_guest": {
+  "region": "creek",
+  "at": [
+   1510,
+   865
+  ],
+  "species": "蜻蜓",
+  "poses": [
+   "dragonfly_grass",
+   "dragonfly_side"
+  ],
+  "height": 26,
+  "behavior": "skim",
+  "view": "rushes"
+ },
+ "ancient_grove.root_forager": {
+  "region": "ancient_grove",
+  "at": [
+   3508,
+   -786
+  ],
+  "species": "松鼠",
+  "poses": [
+   "squirrel_feed",
+   "squirrel_feed_side"
+  ],
+  "height": 37,
+  "behavior": "pause",
+  "view": "deadwood"
+ },
+ "bird_wood.east_trunk": {
+  "region": "bird_wood",
+  "at": [
+   1655,
+   -710
+  ],
+  "species": "啄木鸟",
+  "poses": [
+   "woodpecker_perch",
+   "woodpecker_peck"
+  ],
+  "height": 40,
+  "behavior": "turn",
+  "view": "perch"
+ }
+}

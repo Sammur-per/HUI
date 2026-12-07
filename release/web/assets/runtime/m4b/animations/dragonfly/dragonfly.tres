@@ -1,0 +1,7 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://assets/runtime/m4b/animations/dragonfly/dragonfly_fly.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/m4b/animations/dragonfly/dragonfly_grass.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/runtime/m4b/animations/dragonfly/dragonfly_side.png" id="3"]
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("2")} ], "loop": true, "name": &"idle", "speed": 3.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("1")} , {"duration": 1.0, "texture": ExtResource("3")} ], "loop": true, "name": &"fly", "speed": 9}]

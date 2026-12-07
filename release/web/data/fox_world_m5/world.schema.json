@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A world v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "world_id",
+    "world_type",
+    "content_version",
+    "scope",
+    "playable",
+    "ai_enabled",
+    "initial_region_id",
+    "world_seed",
+    "region_ids",
+    "connections",
+    "entities",
+    "verified_knowledge_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "world_id": {
+      "type": "string",
+      "enum": [
+        "autumn_forest"
+      ]
+    },
+    "world_type": {
+      "type": "string",
+      "enum": [
+        "fox_forest"
+      ]
+    },
+    "content_version": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "foundation_only"
+      ]
+    },
+    "playable": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "ai_enabled": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "initial_region_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,40}$"
+    },
+    "world_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "region_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,40}$"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_region",
+          "to_region",
+          "bidirectional"
+        ],
+        "properties": {
+          "from_region": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "to_region": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "bidirectional": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 12
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_instance_id",
+          "region_id",
+          "position",
+          "behavior_profile_id"
+        ],
+        "properties": {
+          "entity_instance_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+          },
+          "region_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "behavior_profile_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "verified_knowledge_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,40}$"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "additionalProperties": false
+}

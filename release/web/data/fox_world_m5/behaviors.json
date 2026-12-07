@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "profile_id": "squirrel_basic",
+      "asset_id": "hui.m4b.animation.squirrel.v1",
+      "states": [
+        "idle",
+        "alert",
+        "rest"
+      ],
+      "awareness_radius": 160,
+      "retreat_distance": 100,
+      "update_hz": 5,
+      "implementation": "parameters_only"
+    }
+  ]
+}

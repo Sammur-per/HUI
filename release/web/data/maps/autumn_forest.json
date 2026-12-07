@@ -1,0 +1,509 @@
+{
+  "id": "autumn_forest",
+  "size": [
+    2560,
+    1440
+  ],
+  "spawn": [
+    260,
+    420
+  ],
+  "decoration_seed": 1122,
+  "obstacles": [
+    {
+      "type": "tree",
+      "position": [
+        180,
+        240
+      ],
+      "radius": 65,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        340,
+        310
+      ],
+      "radius": 72,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        150,
+        550
+      ],
+      "radius": 62,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        390,
+        670
+      ],
+      "radius": 75,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        240,
+        930
+      ],
+      "radius": 70,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        170,
+        1240
+      ],
+      "radius": 68,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        440,
+        1340
+      ],
+      "radius": 76,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        650,
+        1210
+      ],
+      "radius": 64,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        840,
+        1350
+      ],
+      "radius": 75,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        1050,
+        1240
+      ],
+      "radius": 65,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        1240,
+        1340
+      ],
+      "radius": 76,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        1460,
+        1240
+      ],
+      "radius": 68,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        1710,
+        1340
+      ],
+      "radius": 72,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        1980,
+        1270
+      ],
+      "radius": 65,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        2240,
+        1320
+      ],
+      "radius": 70,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        2430,
+        1190
+      ],
+      "radius": 60,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        2440,
+        900
+      ],
+      "radius": 68,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        2470,
+        610
+      ],
+      "radius": 62,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        2420,
+        240
+      ],
+      "radius": 75,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        2200,
+        160
+      ],
+      "radius": 65,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        1900,
+        230
+      ],
+      "radius": 72,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        1700,
+        150
+      ],
+      "radius": 64,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        1470,
+        220
+      ],
+      "radius": 75,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        1190,
+        170
+      ],
+      "radius": 70,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        930,
+        240
+      ],
+      "radius": 66,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        710,
+        150
+      ],
+      "radius": 72,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        510,
+        200
+      ],
+      "radius": 68,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        660,
+        470
+      ],
+      "radius": 68,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        910,
+        560
+      ],
+      "radius": 72,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        1040,
+        470
+      ],
+      "radius": 60,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        530,
+        920
+      ],
+      "radius": 68,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        820,
+        1020
+      ],
+      "radius": 72,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        1160,
+        900
+      ],
+      "radius": 66,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        1460,
+        1060
+      ],
+      "radius": 75,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        1660,
+        850
+      ],
+      "radius": 60,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        1780,
+        1030
+      ],
+      "radius": 72,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        2310,
+        700
+      ],
+      "radius": 60,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        2290,
+        1030
+      ],
+      "radius": 70,
+      "variant": 1
+    },
+    {
+      "type": "tree",
+      "position": [
+        1320,
+        420
+      ],
+      "radius": 66,
+      "variant": 2
+    },
+    {
+      "type": "tree",
+      "position": [
+        1530,
+        560
+      ],
+      "radius": 70,
+      "variant": 3
+    },
+    {
+      "type": "tree",
+      "position": [
+        1830,
+        510
+      ],
+      "radius": 62,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "position": [
+        370,
+        1120
+      ],
+      "radius": 60,
+      "variant": 1
+    },
+    {
+      "type": "rock",
+      "position": [
+        510,
+        470
+      ],
+      "radius": 35,
+      "variant": 0
+    },
+    {
+      "type": "rock",
+      "position": [
+        1050,
+        720
+      ],
+      "radius": 43,
+      "variant": 1
+    },
+    {
+      "type": "rock",
+      "position": [
+        340,
+        850
+      ],
+      "radius": 36,
+      "variant": 2
+    },
+    {
+      "type": "rock",
+      "position": [
+        970,
+        1110
+      ],
+      "radius": 48,
+      "variant": 3
+    },
+    {
+      "type": "rock",
+      "position": [
+        1510,
+        820
+      ],
+      "radius": 40,
+      "variant": 0
+    },
+    {
+      "type": "rock",
+      "position": [
+        1780,
+        350
+      ],
+      "radius": 45,
+      "variant": 1
+    },
+    {
+      "type": "rock",
+      "position": [
+        2410,
+        450
+      ],
+      "radius": 40,
+      "variant": 2
+    },
+    {
+      "type": "rock",
+      "position": [
+        1280,
+        1120
+      ],
+      "radius": 32,
+      "variant": 3
+    },
+    {
+      "type": "rock",
+      "position": [
+        730,
+        730
+      ],
+      "radius": 34,
+      "variant": 0
+    },
+    {
+      "type": "water",
+      "position": [
+        2120,
+        400
+      ],
+      "radius": 145,
+      "variant": 0
+    },
+    {
+      "type": "water",
+      "position": [
+        2110,
+        590
+      ],
+      "radius": 130,
+      "variant": 1
+    },
+    {
+      "type": "water",
+      "position": [
+        2070,
+        760
+      ],
+      "radius": 125,
+      "variant": 2
+    },
+    {
+      "type": "water",
+      "position": [
+        2090,
+        920
+      ],
+      "radius": 120,
+      "variant": 3
+    }
+  ]
+}

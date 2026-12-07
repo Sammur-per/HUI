@@ -1,0 +1,31 @@
+{
+  "worlds": [
+    {
+      "id": "autumn_forest",
+      "name": "幼狐",
+      "subtitle": "天黑之前，带一点吃的回去",
+      "duration_seconds": 480,
+      "playable": true,
+      "entry_scene": "res://scenes/main.tscn",
+      "icon_id": "paw"
+    },
+    {
+      "id": "marker",
+      "name": "马克笔",
+      "subtitle": "还在路上",
+      "duration_seconds": null,
+      "playable": false,
+      "entry_scene": null,
+      "icon_id": "marker"
+    },
+    {
+      "id": "tree",
+      "name": "一棵树",
+      "subtitle": "还在路上",
+      "duration_seconds": null,
+      "playable": false,
+      "entry_scene": null,
+      "icon_id": "tree"
+    }
+  ]
+}

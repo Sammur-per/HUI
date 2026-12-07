@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A audio v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "environments"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "environment_id",
+          "beds",
+          "events",
+          "implementation"
+        ],
+        "properties": {
+          "environment_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "beds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "entity_instance_id",
+                "asset_id",
+                "volume_linear",
+                "loop"
+              ],
+              "properties": {
+                "entity_instance_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+                },
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^hui\\.[a-z0-9_.]+\\.v1$"
+                },
+                "volume_linear": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "loop": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "event_id",
+                "entity_instance_id",
+                "asset_id",
+                "repeat_policy"
+              ],
+              "properties": {
+                "event_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,40}$"
+                },
+                "entity_instance_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+                },
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^hui\\.[a-z0-9_.]+\\.v1$"
+                },
+                "repeat_policy": {
+                  "type": "string",
+                  "enum": [
+                    "once_per_session",
+                    "explicit_trigger"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 16
+          },
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "configuration_only"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "additionalProperties": false
+}

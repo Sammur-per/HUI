@@ -27,7 +27,7 @@ try {
         $huiFolder = $huiFolders.Pop()
         Get-ChildItem -LiteralPath $huiFolder -Filter *.gd -File
         foreach ($huiDirectory in Get-ChildItem -LiteralPath $huiFolder -Directory) {
-            if ($huiDirectory.Name -notin @('.godot','build','dist','.git') -and -not ($huiDirectory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            if (-not (Test-Path -LiteralPath (Join-Path $huiDirectory.FullName '.gdignore')) -and $huiDirectory.Name -notin @('.godot','build','dist','.git') -and -not ($huiDirectory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 $huiFolders.Push($huiDirectory.FullName)
             }
         }

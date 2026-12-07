@@ -1,0 +1,47 @@
+{
+ "den.root_shelter": [
+  "creek.shrub_leaves",
+  -3780,
+  -820
+ ],
+ "trail.wind_break": [
+  "creek.wind_gap",
+  -1770,
+  -710
+ ],
+ "flower_glade.hedge": [
+  "creek.shrub_leaves",
+  -1400,
+  650
+ ],
+ "bird_wood.north_perch": [
+  "creek.canopy_call",
+  1096,
+  -950
+ ],
+ "bird_wood.east_perch": [
+  "creek.canopy_call",
+  1680,
+  -635
+ ],
+ "ancient_grove.leaf_litter": [
+  "creek.shrub_leaves",
+  3460,
+  -785
+ ],
+ "rock_slope.saddle": [
+  "creek.wind_gap",
+  4020,
+  605
+ ],
+ "flower_glade.grass_wind": [
+  "creek.wind_gap",
+  -1034,
+  812
+ ],
+ "trail.dry_leaves": [
+  "creek.shrub_leaves",
+  -1760,
+  -615
+ ]
+}

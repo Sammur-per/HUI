@@ -1,0 +1,37 @@
+config_version=5
+
+[application]
+
+config/name="洄 HUI"
+config/icon="res://assets/ui/brand/app-icon.png"
+run/main_scene="res://scenes/app.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+MusicService="*res://scripts/core/music_service.gd"
+
+WorldState="*res://scripts/core/world_state.gd"
+SaveService="*res://scripts/core/save_service.gd"
+ProfileService="*res://scripts/core/profile_service.gd"
+
+[display]
+
+window/subwindows/embed_subwindows=true
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.945098, 0.901961, 0.807843, 1)
+textures/vram_compression/import_etc2_astc=true
+
+[gui]
+
+theme/custom_font="res://assets/ui/fonts/NotoSerifSC.ttf"

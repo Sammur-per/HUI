@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A regions v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "regions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "region_id",
+          "name_zh",
+          "bounds",
+          "build_status",
+          "entity_ids",
+          "audio_environment_id"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "build_status": {
+            "type": "string",
+            "enum": [
+              "configuration_only"
+            ]
+          },
+          "entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "audio_environment_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 7,
+      "maxItems": 7
+    }
+  },
+  "additionalProperties": false
+}

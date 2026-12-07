@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "id": "fox_forest_example",
+  "name": "一只狐狸",
+  "template": "forest_fox_v1",
+  "category": "animal",
+  "mode": "explore",
+  "identity": {
+    "object": "一只狐狸",
+    "description": "秋末森林中的幼狐。",
+    "wish": "带着自己的发现和一份食物，回到母亲身边。"
+  },
+  "environment": {
+    "asset": "autumn_forest",
+    "size": [
+      2560,
+      1440
+    ],
+    "spawn": "home",
+    "seed": 1122
+  },
+  "regions": [
+    {
+      "id": "home",
+      "name": "窝边",
+      "anchor": "home",
+      "links": [
+        "clearing",
+        "grove"
+      ]
+    },
+    {
+      "id": "clearing",
+      "name": "林间空地",
+      "anchor": "place_1",
+      "links": [
+        "home"
+      ]
+    },
+    {
+      "id": "grove",
+      "name": "松鼠的小径",
+      "anchor": "place_2",
+      "links": [
+        "home"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "mother",
+      "type": "mother",
+      "name": "母狐",
+      "description": "她在窝边等候。",
+      "region": "home",
+      "actions": [
+        "share",
+        "rest"
+      ]
+    },
+    {
+      "id": "berries",
+      "type": "berry",
+      "name": "浆果丛",
+      "description": "落叶间留着几颗成熟的浆果。",
+      "region": "clearing",
+      "actions": [
+        "forage"
+      ]
+    },
+    {
+      "id": "squirrel",
+      "type": "squirrel",
+      "name": "松鼠",
+      "description": "它将松果藏入枯叶之下。",
+      "region": "grove",
+      "actions": [
+        "observe"
+      ]
+    }
+  ],
+  "resources": {
+    "energy": 70,
+    "food": 0
+  },
+  "rules": [
+    {
+      "target": "berries",
+      "action": "forage",
+      "energy_delta": -2,
+      "food_delta": 1,
+      "max_uses": 2
+    },
+    {
+      "target": "squirrel",
+      "action": "observe",
+      "energy_delta": -1,
+      "food_delta": 0,
+      "max_uses": 1
+    },
+    {
+      "target": "mother",
+      "action": "share",
+      "energy_delta": -1,
+      "food_delta": -1,
+      "max_uses": 1
+    },
+    {
+      "target": "mother",
+      "action": "rest",
+      "energy_delta": 10,
+      "food_delta": 0,
+      "max_uses": 5
+    }
+  ],
+  "events": [
+    {
+      "id": "wind_in_leaves",
+      "trigger": "interval",
+      "message": "风把树叶翻过一面，林中仍有细小的声响。",
+      "cooldown": 25,
+      "max_fires": 2
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "fox_scent",
+      "target": "berries"
+    },
+    {
+      "fact_id": "squirrel_cache",
+      "target": "squirrel"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "find_food",
+      "label": "找到一份食物",
+      "target": "berries",
+      "action": "forage",
+      "count": 1
+    },
+    {
+      "id": "notice_another",
+      "label": "观察松鼠",
+      "target": "squirrel",
+      "action": "observe",
+      "count": 1
+    },
+    {
+      "id": "bring_home",
+      "label": "把食物带给母亲",
+      "target": "mother",
+      "action": "share",
+      "count": 1
+    }
+  ],
+  "return": {
+    "entity": "mother",
+    "requires": [
+      "find_food",
+      "notice_another",
+      "bring_home"
+    ]
+  },
+  "assets": {
+    "player": "fox",
+    "ground": "autumn_forest",
+    "music": "none"
+  },
+  "provenance": {
+    "source": "offline_example",
+    "model": "none",
+    "label": "离线示例，非实时AI生成"
+  }
+}

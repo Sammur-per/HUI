@@ -1,0 +1,37 @@
+{
+  "mode": "builtin image_gen",
+  "reference": "User-supplied 66.jpg; reference rights not independently verified",
+  "base_prompt": "Use case illustration-story. Production isolated transparent sprite for HUI philosophical game prologue, stylistically matching the attached classical natural-history notebook illustration. Exquisite nineteenth-century fine steel-nib engraving in warm grey-brown ink #9C896D, extremely delicate dense contour and cross-hatching, sophisticated realistic organic anatomy, not an icon, not flat clipart, not crude minimal linework. Mostly monochrome, no coloured background, no text, no frame, NO cast shadow, genuinely transparent canvas. Complete subject with generous margin. ",
+  "prompts": [
+    [
+      "figure",
+      "A quiet anonymous human viewed entirely from the back, full body standing still, timeless simple draped linen garments, no visible face, no specified ethnicity, age or gender, balanced neutral silhouette and relaxed hands. Elegant detailed cloth folds and subtle engraved shading. No scenery or ground."
+    ],
+    [
+      "leaf",
+      "One complete exquisite ginkgo leaf with a fine curved stem, intricate fan-shaped venation, fine engraved botanical specimen. Diagonally oriented stem towards lower left, blade upper right. Monochrome warm ink, a tiny hint of pale sage ONLY near the stem. No other objects."
+    ],
+    [
+      "bird",
+      "One complete graceful swallow-like bird in gently gliding side view, wings broadly extended, detailed individual feathers, subtle engraved crosshatching, delicate natural anatomy. Flying toward right. Monochrome warm ink. Nothing else."
+    ],
+    [
+      "tree",
+      "One complete ancient ginkgo tree, expansive asymmetrical spreading branches, fine textured bark, many delicate individually engraved fan-shaped leaves, roots visible but no soil slab. Wide majestic botanical engraving, extremely elegant fine detailed lines, plentiful open spaces between branches. A very few small leaf tips muted old gold, everything else monochrome ink. Entire canopy, trunk and roots inside frame."
+    ]
+  ],
+  "new_assets": {
+    "figure": "exec-1f17ff2c-9e00-4cef-9880-d5eb43173372.png",
+    "leaf": "exec-7f983f7f-2903-4dfa-acc2-05a0bab5d4eb.png",
+    "bird": "exec-cad67407-6ba9-43fa-bb8c-e4e9ddb2fbf3.png",
+    "tree": "exec-034fbc22-77e6-4a92-bc73-172fb2390e84.png"
+  },
+  "reused_generated_assets": {
+    "outer-objects": "exec-4f420ea7-5cb0-4006-9a45-c000ca65dce5.png",
+    "middle-objects": "exec-51163d2d-7e1b-44b8-b596-f22ddb36fc69.png",
+    "inner-objects": "exec-280081b4-59d0-4a06-b070-0dc5906ddc01.png"
+  },
+  "processing": "Original PNGs copied unchanged; runtime AtlasTexture regions and ink shader. No raster postprocessing.",
+  "font": "Existing NotoSerifSC; existing OFL license retained.",
+  "rights_status": "No new commercial-license or knowledge-verification claims made."
+}

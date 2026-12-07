@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "templates": {
+    "forest_fox_v1": {
+      "category": "animal",
+      "mode": "explore",
+      "environment": "autumn_forest",
+      "size": [
+        2560,
+        1440
+      ],
+      "anchors": {
+        "home": [
+          260,
+          420
+        ],
+        "place_1": [
+          416,
+          512
+        ],
+        "place_2": [
+          256,
+          608
+        ],
+        "place_3": [
+          96,
+          320
+        ],
+        "place_4": [
+          288,
+          224
+        ],
+        "place_5": [
+          448,
+          320
+        ],
+        "place_6": [
+          64,
+          512
+        ],
+        "place_7": [
+          128,
+          128
+        ]
+      }
+    }
+  },
+  "categories": [
+    "animal",
+    "human",
+    "object",
+    "plant",
+    "phenomenon"
+  ],
+  "modes": [
+    "explore",
+    "relations",
+    "evolution"
+  ],
+  "entity_types": [
+    "berry",
+    "mother",
+    "squirrel"
+  ],
+  "actions": [
+    "observe",
+    "forage",
+    "share",
+    "rest"
+  ],
+  "assets": {
+    "player": [
+      "fox"
+    ],
+    "ground": [
+      "autumn_forest"
+    ],
+    "music": [
+      "none"
+    ]
+  },
+  "fact_ids": [
+    "fox_scent",
+    "squirrel_cache",
+    "hare_eyes",
+    "fox_hearing"
+  ]
+}

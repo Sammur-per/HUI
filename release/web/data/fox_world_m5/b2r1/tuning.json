@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "path_spacing_px": 18,
+  "path_cell_px": 16,
+  "teleport_reject_px": 48,
+  "sense_radius_px": 230,
+  "sense_tick_seconds": 0.1,
+  "long_press_seconds": 0.35,
+  "observe_distance_px": 115,
+  "approach_distance_px": 90,
+  "sniff_distance_px": 95,
+  "listen_distance_px": 125,
+  "touch_water_distance_px": 65,
+  "stationary_speed_px": 12,
+  "dwell_seconds": 0.6,
+  "auto_save_seconds": 15,
+  "knowledge_entries": [],
+  "knowledge_policy": "No existing locally human-verified facts. Reject production completion; tests may inject isolated fixtures only.",
+  "authorization": "User M5-B2-R1 permits local playable use of existing layout/resource bindings; no AI/global registry promotion"
+}

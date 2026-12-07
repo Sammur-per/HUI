@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "format",
+    "checksum",
+    "state_json"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        3
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "hui-b2r1-json-f64-1"
+      ]
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state_json": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

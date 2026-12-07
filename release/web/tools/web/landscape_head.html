@@ -1,0 +1,25 @@
+<style>
+#hui-turn{display:none;position:fixed;inset:0;z-index:99999;background:#f4ead5;color:#443f32;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;font:16px/1.65 system-ui,sans-serif}
+#hui-turn button{border:1px solid #8c8264;border-radius:2em;background:#464e39;color:#fff7e4;font:inherit;padding:.55em 2em}
+@media (orientation:portrait) and (any-pointer:coarse){#hui-turn{display:flex}}
+</style>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+ const panel=document.createElement("section");
+ panel.id="hui-turn";panel.setAttribute("aria-label","横屏体验");
+ panel.innerHTML='<button type="button">横屏体验</button><p aria-live="polite">将手机横过来，进入森林。</p>';
+ document.body.append(panel);
+ const button=panel.querySelector("button"),note=panel.querySelector("p");
+ button.onclick=async()=>{
+  button.disabled=true;
+  try{
+   if(!document.fullscreenElement && document.documentElement.requestFullscreen)
+    await document.documentElement.requestFullscreen();
+   await screen.orientation.lock("landscape");
+   note.textContent="请横持手机，继续体验。";
+  }catch{
+   note.textContent="请开启手机自动旋转，再将手机横过来。iPhone 请关闭竖排方向锁定。";
+  }finally{button.disabled=false;}
+ };
+});
+</script>

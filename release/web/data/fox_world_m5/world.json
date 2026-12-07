@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "world_id": "autumn_forest",
+  "world_type": "fox_forest",
+  "content_version": "m5a.1",
+  "scope": "foundation_only",
+  "playable": false,
+  "ai_enabled": false,
+  "initial_region_id": "creek",
+  "world_seed": 1122,
+  "region_ids": [
+    "den",
+    "trail",
+    "flower_glade",
+    "bird_wood",
+    "ancient_grove",
+    "creek",
+    "rock_slope"
+  ],
+  "connections": [
+    {
+      "from_region": "den",
+      "to_region": "trail",
+      "bidirectional": true
+    },
+    {
+      "from_region": "trail",
+      "to_region": "flower_glade",
+      "bidirectional": true
+    },
+    {
+      "from_region": "flower_glade",
+      "to_region": "creek",
+      "bidirectional": true
+    },
+    {
+      "from_region": "creek",
+      "to_region": "rock_slope",
+      "bidirectional": true
+    },
+    {
+      "from_region": "rock_slope",
+      "to_region": "ancient_grove",
+      "bidirectional": true
+    },
+    {
+      "from_region": "ancient_grove",
+      "to_region": "bird_wood",
+      "bidirectional": true
+    },
+    {
+      "from_region": "bird_wood",
+      "to_region": "trail",
+      "bidirectional": true
+    }
+  ],
+  "entities": [
+    {
+      "entity_instance_id": "creek.fox_probe",
+      "region_id": "creek",
+      "position": [
+        240,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.fox_cache_probe",
+      "region_id": "creek",
+      "position": [
+        360,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.white_flower",
+      "region_id": "creek",
+      "position": [
+        480,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.rock",
+      "region_id": "creek",
+      "position": [
+        600,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.tree_a",
+      "region_id": "creek",
+      "position": [
+        720,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.tree_b",
+      "region_id": "creek",
+      "position": [
+        840,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.tree_c",
+      "region_id": "creek",
+      "position": [
+        960,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.stream",
+      "region_id": "creek",
+      "position": [
+        1080,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.squirrel_probe",
+      "region_id": "creek",
+      "position": [
+        1200,
+        400
+      ],
+      "behavior_profile_id": "squirrel_basic"
+    },
+    {
+      "entity_instance_id": "creek.wind",
+      "region_id": "creek",
+      "position": [
+        1320,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.forest_audio",
+      "region_id": "creek",
+      "position": [
+        1440,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.creek_audio",
+      "region_id": "creek",
+      "position": [
+        1560,
+        400
+      ],
+      "behavior_profile_id": null
+    },
+    {
+      "entity_instance_id": "creek.awakening_audio",
+      "region_id": "creek",
+      "position": [
+        1680,
+        400
+      ],
+      "behavior_profile_id": null
+    }
+  ],
+  "verified_knowledge_ids": []
+}

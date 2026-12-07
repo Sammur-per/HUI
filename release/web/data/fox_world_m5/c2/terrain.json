@@ -1,0 +1,49 @@
+{
+ "world_pixel_step": 8,
+ "rooms": {
+  "den": [
+   445,
+   310
+  ],
+  "trail": [
+   770,
+   500
+  ],
+  "flower_glade": [
+   990,
+   645
+  ],
+  "bird_wood": [
+   980,
+   558
+  ],
+  "ancient_grove": [
+   880,
+   545
+  ],
+  "creek": [
+   1150,
+   600
+  ],
+  "rock_slope": [
+   820,
+   530
+  ]
+ },
+ "passage_widths": [
+  360,
+  560,
+  640,
+  520,
+  410,
+  530,
+  490,
+  320
+ ],
+ "deck": {
+  "left": 1460,
+  "right": 2060,
+  "center_y": 630,
+  "half_width": 40
+ }
+}

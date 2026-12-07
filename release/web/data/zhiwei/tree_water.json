@@ -1,0 +1,99 @@
+{
+  "knowledge_id": "tree.water_path",
+  "content_version": 1,
+  "entity_id": "habitat.ancient_grove.b1_ancient_01.9922.9904",
+  "object_name": "古树",
+  "mode": "L2",
+  "review_status": "human_verified",
+  "review_basis": "2026-12-04 对照 USGS 蒸腾图解及 USDA 树干结构说明，逐项限制为通用树木结构。 Iris 于 2026-12-04 明确批准四项限定事实。",
+  "title": "循着水，读一棵树",
+  "basic": "从地下的根，到迎风的叶，沿途寻找水经过的结构。",
+  "deep": "剖面与局部线条示意组织位置及运动方向；画面没有测量这棵树的流速。",
+  "sources": [
+    {
+      "name": "USGS · 水从哪里进入空气",
+      "url": "https://www.usgs.gov/media/images/evapotranspiration-sum-plant-transpiration-and-evaporation"
+    },
+    {
+      "name": "USDA Forest Service · 树的结构",
+      "url": "https://www.fs.usda.gov/learn/trees/anatomy-of-tree"
+    }
+  ],
+  "structures": [
+    {
+      "id": "roots",
+      "name": "根系",
+      "at": [
+        0.48,
+        0.87
+      ],
+      "basic": "土壤中的水从根进入树体。",
+      "deep": "画中的粗根帮助你定位地下根系。水的吸收发生在地下，不能仅凭裸露的根判断吸水量。",
+      "source": 0
+    },
+    {
+      "id": "bark",
+      "name": "外树皮",
+      "at": [
+        0.39,
+        0.74
+      ],
+      "basic": "外树皮保护着里面的组织。",
+      "deep": "沿裂隙看树干的外表。向内的组织承担着与外树皮不同的功能。",
+      "source": 1
+    },
+    {
+      "id": "wood",
+      "name": "边材 · 木质部",
+      "at": [
+        0.43,
+        0.67
+      ],
+      "basic": "树干靠外侧的边材中，有把水输往枝叶的木质部。",
+      "deep": "切面中着色的外侧木质区域表示边材。沿它向上，观察水进入枝叶的方向。",
+      "source": 1
+    },
+    {
+      "id": "leaves",
+      "name": "枝叶",
+      "at": [
+        0.66,
+        0.26
+      ],
+      "basic": "水到达叶片后，其中一部分以水蒸气的形式，经气孔进入空气。",
+      "deep": "蒸腾通常看不见。叶端的虚线只标示水蒸气离开的方向。",
+      "source": 0
+    }
+  ],
+  "phenomenon": {
+    "id": "transpiration",
+    "duration": 5,
+    "order": [
+      "roots",
+      "wood",
+      "leaves"
+    ]
+  },
+  "completion": {
+    "observe": [
+      "roots",
+      "wood",
+      "leaves"
+    ],
+    "watch": "transpiration"
+  },
+  "questions": [
+    [
+      "水从哪里进入古树？",
+      "roots"
+    ],
+    [
+      "树干哪里在输水？",
+      "wood"
+    ],
+    [
+      "叶片怎样散失水分？",
+      "leaves"
+    ]
+  ]
+}

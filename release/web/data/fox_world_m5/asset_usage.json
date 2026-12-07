@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "scope": "m5a_foundation_only",
+  "ai_callable": false,
+  "bindings": [
+    {
+      "entity_instance_id": "creek.fox_probe",
+      "asset_id": "hui.m4b.animation.fox.v1",
+      "display_height": 90,
+      "allowed_actions": [
+        "idle",
+        "walk",
+        "sniff",
+        "listen",
+        "rest"
+      ],
+      "fallback_action": "idle",
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "483edba711c428d42b05211395a666a25b63e95132e6173e97ef98413168a8ff",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.fox_cache_probe",
+      "asset_id": "hui.m4b.animation.fox.v1",
+      "display_height": 90,
+      "allowed_actions": [
+        "idle"
+      ],
+      "fallback_action": "idle",
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "483edba711c428d42b05211395a666a25b63e95132e6173e97ef98413168a8ff",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.white_flower",
+      "asset_id": "hui.m4b.x01.white_flowers.v1",
+      "display_height": 55,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "fb44af32719f2bd6efce3cdf93fa8f5c5fecb4bae081c0a032424048fb64f97d",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.rock",
+      "asset_id": "hui.m4b.x01.large_rock.v1",
+      "display_height": 65,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "ground_footprint_fixture",
+        "profile": "rock_ground_capsule"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "ef9956091485eb44a01aac3be3505c83c3fb65a1e7ae151d86c7230358ac2460",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.tree_a",
+      "asset_id": "hui.m4b.tree.ancient.a.v1",
+      "display_height": 160,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "ground_footprint_fixture",
+        "profile": "tree_ground_circle"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "9d54b22eaa2571e17a5d4f2988e7ae235514f178a64515666a2819db6d3aed21",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.tree_b",
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "display_height": 160,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "ground_footprint_fixture",
+        "profile": "tree_ground_circle"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.tree_c",
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "display_height": 160,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "ground_footprint_fixture",
+        "profile": "tree_ground_circle"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.stream",
+      "asset_id": "hui.m4b.stream.r3.v1",
+      "display_height": 300,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "54d275583535cfe11eb6eeb95c6779a31aac2d8e3ae89b1813488cd5842fc257",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.squirrel_probe",
+      "asset_id": "hui.m4b.animation.squirrel.v1",
+      "display_height": 60,
+      "allowed_actions": [
+        "idle",
+        "alert",
+        "rest"
+      ],
+      "fallback_action": "idle",
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "a1f3468dc012dbc1e20ef0af7722f7799a89dbabe09be8a349914e331e07c38f",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.wind",
+      "asset_id": "hui.m4b.effect.wind.v1",
+      "display_height": 0,
+      "allowed_actions": [
+        "inspect"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "9ee50052d40df55345fadfdf61b2363471002cb6794ba0f6513cee0ce6a7abd7",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.forest_audio",
+      "asset_id": "hui.m4b.audio.nature.forest_wind.v1",
+      "display_height": 0,
+      "allowed_actions": [
+        "preview"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "420c8fa5bf5acc0f267195867e2f965ae8ef2a2fcf9f5118e9eea9f906d253d8",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.creek_audio",
+      "asset_id": "hui.m4b.audio.nature.creek_flow.v1",
+      "display_height": 0,
+      "allowed_actions": [
+        "preview"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "6ac74963a43fc28c236d5c35867f0852cefad514d7a69bba1c5ddf566404cd11",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    },
+    {
+      "entity_instance_id": "creek.awakening_audio",
+      "asset_id": "hui.m4b.audio.original.01_chujue.v1",
+      "display_height": 0,
+      "allowed_actions": [
+        "preview"
+      ],
+      "fallback_action": null,
+      "collision_usage": {
+        "purpose": "none",
+        "profile": "none"
+      },
+      "scene_usage": "foundation_validation",
+      "review_basis": {
+        "asset_sha256": "b85a304a7b5585c8119d2a7d7ab35fb7764d937ff63a8dc11b5ed31258f812e5",
+        "evidence": [
+          "asset_library/reports/m4b/source_permission.md",
+          "docs/fox_world_m5/design.md"
+        ],
+        "scope": "M5-A authorization; foundation preview only; no production approval"
+      }
+    }
+  ]
+}

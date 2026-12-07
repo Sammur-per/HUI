@@ -1,0 +1,190 @@
+{
+  "player": {
+    "move_speed": 128.0,
+    "collision_radius": 13.0,
+    "sprint_speed_multiplier": 1.6,
+    "sprint_accel_time": 0.12,
+    "sprint_decel_time": 0.12
+  },
+  "joystick": {
+    "radius": 76.0,
+    "knob_radius": 29.0,
+    "deadzone": 0.14,
+    "margin": 88.0
+  },
+  "sprint": {
+    "sprint_button_size": 120.0,
+    "sprint_button_margin": 88.0
+  },
+  "camera": {
+    "smoothing_speed": 5.0,
+    "zoom": 1.0
+  },
+  "fox": {
+    "height": 102.0,
+    "walk_frequency": 10.0,
+    "bob_height": 2.5,
+    "sway_degrees": 3.0
+  },
+  "time": {
+    "transition_seconds": 1.5,
+    "tints": [
+      "#FFF0DC",
+      "#FFF9ED",
+      "#FFFFFF",
+      "#FFD1AA",
+      "#C7DDF9"
+    ]
+  },
+  "performance": {
+    "target_fps": 60,
+    "sample_interval_seconds": 10.0
+  },
+  "act1": {
+    "berry_satiety_gain": 8,
+    "mother_height": 130,
+    "mother_speed": 108,
+    "mother_trigger_radius": 110,
+    "mother_fade_distance": 130,
+    "tutorial_delay": 3,
+    "continuation_seconds": 4,
+    "interaction_debounce": 0.5,
+    "debug_restart_hold": 1.2
+  },
+  "text": {
+    "intro_fade_seconds": 0.45,
+    "advance_guard_seconds": 0.3,
+    "intro_font_size": 30,
+    "dialogue_font_size": 24,
+    "dialogue_fade_seconds": 0.4,
+    "dialogue_hold_seconds": 3
+  },
+  "scent": {
+    "duration_seconds": 6,
+    "cooldown_seconds": 2,
+    "fade_seconds": 1.2,
+    "max_particles": 48,
+    "flow_speed": 125,
+    "darken_strength": 0.13
+  },
+  "act1_ui": {
+    "sniff_size": 88,
+    "sniff_offset_x": -10,
+    "sniff_offset_y": -154,
+    "interact_width": 182,
+    "interact_height": 56,
+    "interact_offset_x": -176,
+    "interact_offset_y": -154,
+    "hint_offset_y": -222
+  },
+  "act2": {
+    "squirrel_height": 72,
+    "squirrel_trigger_radius": 120,
+    "dig_cycle_seconds": 1.1,
+    "soil_particles": 12,
+    "rustle_leaves_per_patch": 5,
+    "rustle_amplitude": 2.5,
+    "acorn_scent_radius": 320,
+    "entry_hint_seconds": 6,
+    "take_reaction_seconds": 3,
+    "save_retry_seconds": 2
+  },
+  "choice": {
+    "button_width": 182,
+    "button_height": 64,
+    "button_gap": 10,
+    "offset_x": 0,
+    "offset_y": 0
+  },
+  "discovery": {
+    "width": 560,
+    "min_height": 96,
+    "font_size": 20,
+    "badge_font_size": 16,
+    "badge_width": 64,
+    "padding": 16,
+    "margin_right": 48,
+    "top": 92,
+    "fade_in_seconds": 0.25,
+    "hold_seconds": 4,
+    "fade_out_seconds": 0.6
+  },
+  "act3": {
+    "hare_height": 90,
+    "hare_trigger_radius": 96,
+    "hare_alert_interval": 12,
+    "hare_alert_seconds": 3,
+    "ear_cycle_seconds": 1.1,
+    "wait_seconds": 3,
+    "pounce_window_seconds": 1.2,
+    "vole_satiety_gain": 16,
+    "guided_offset": [
+      0,
+      0
+    ],
+    "unguided_offset": [
+      320,
+      460
+    ],
+    "guided_scent_radius": 420,
+    "unguided_scent_radius": 220,
+    "guided_scent_strength": 1.0,
+    "unguided_scent_strength": 0.65,
+    "exit_radius": 560,
+    "exit_hold_seconds": 1.5,
+    "entry_hint_seconds": 6,
+    "continuation_seconds": 4,
+    "save_retry_seconds": 2,
+    "crouch_scale_y": 0.72,
+    "pounce_seconds": 0.28,
+    "pounce_height": 12,
+    "dialogue_offset_x": -220,
+    "dialogue_offset_y": 40,
+    "hint_offset_y": -115
+  },
+  "home": {
+    "margin": 48,
+    "header_height": 64,
+    "title_size": 150,
+    "body_font_size": 22,
+    "small_font_size": 18,
+    "button_height": 56,
+    "world_card_width": 276,
+    "world_card_height": 378,
+    "card_gap": 22,
+    "leaf_count": 8,
+    "leaf_speed": 16,
+    "ripple_speed": 0.16,
+    "sample_interval_seconds": 10,
+    "profile_flush_seconds": 10
+  },
+  "cards": {
+    "grid_columns": 2,
+    "card_height": 198,
+    "gap": 20,
+    "detail_width": 680,
+    "detail_height": 418,
+    "flip_seconds": 0.32,
+    "icon_size": 64
+  },
+  "profile_ui": {
+    "content_width": 960,
+    "avatar_size": 64,
+    "stat_height": 106
+  },
+  "pause_ui": {
+    "button_size": 52,
+    "top_margin": 20,
+    "side_margin": 28,
+    "menu_width": 440,
+    "menu_height": 390
+  },
+  "modal_ui": {
+    "width": 560,
+    "height": 330,
+    "padding": 28
+  },
+  "page_transition": {
+    "duration_seconds": 0.6
+  }
+}

@@ -1,0 +1,1388 @@
+{
+  "source": "assets/ui/brand/world-entrance-66.jpg",
+  "source_sha256": "ab416ae4737bf3ac3f5ecd3193714de51d7523957b09b5faf24b45b99887dc40",
+  "source_size": [
+    1672,
+    941
+  ],
+  "center": [
+    832.5,
+    474.5
+  ],
+  "measured_ellipses": [
+    {
+      "center": [
+        832.4051513671875,
+        474.58514404296875
+      ],
+      "diameters": [
+        913.6580200195312,
+        939.0910034179688
+      ],
+      "angle": 92.76385498046875,
+      "samples": 1066
+    },
+    {
+      "center": [
+        832.481201171875,
+        475.18310546875
+      ],
+      "diameters": [
+        593.7042236328125,
+        619.8861694335938
+      ],
+      "angle": 89.17804718017578,
+      "samples": 1591
+    },
+    {
+      "center": [
+        832.5543212890625,
+        473.2569580078125
+      ],
+      "diameters": [
+        329.12298583984375,
+        341.14959716796875
+      ],
+      "angle": 97.43721771240234,
+      "samples": 1768
+    },
+    {
+      "center": [
+        833.3736572265625,
+        475.9583740234375
+      ],
+      "diameters": [
+        140.23873901367188,
+        144.20187377929688
+      ],
+      "angle": 90.46509552001953,
+      "samples": 1796
+    }
+  ],
+  "canvas_size": 1024,
+  "radii": {
+    "outer": 464,
+    "middle": 305,
+    "inner": 172
+  },
+  "safe_bands": {
+    "outer": [
+      320,
+      451
+    ],
+    "middle": [
+      184,
+      291
+    ],
+    "inner": [
+      84,
+      158
+    ]
+  },
+  "objects": [
+    {
+      "id": "book",
+      "ring": "inner",
+      "position": [
+        -36.064,
+        -108.791
+      ],
+      "source_bounds": [
+        732,
+        332,
+        836,
+        415
+      ],
+      "scale": 0.72816,
+      "radial_min": 87.116,
+      "radial_max": 148.704,
+      "colour": "",
+      "angle_shift_degrees": 7.31
+    },
+    {
+      "id": "cup",
+      "ring": "inner",
+      "position": [
+        70.882,
+        -98.939
+      ],
+      "source_bounds": [
+        856,
+        348,
+        938,
+        400
+      ],
+      "scale": 1.0,
+      "radial_min": 87.551,
+      "radial_max": 154.343,
+      "colour": "",
+      "angle_shift_degrees": 2.927
+    },
+    {
+      "id": "feather",
+      "ring": "inner",
+      "position": [
+        -115.763,
+        -62.684
+      ],
+      "source_bounds": [
+        685,
+        384,
+        728,
+        475
+      ],
+      "scale": 1.0,
+      "radial_min": 121.784,
+      "radial_max": 151.964,
+      "colour": "",
+      "angle_shift_degrees": 8.781
+    },
+    {
+      "id": "key",
+      "ring": "inner",
+      "position": [
+        -114.534,
+        26.018
+      ],
+      "source_bounds": [
+        688,
+        442,
+        755,
+        530
+      ],
+      "scale": 0.87725,
+      "radial_min": 87.113,
+      "radial_max": 154.696,
+      "colour": "",
+      "angle_shift_degrees": 353.116
+    },
+    {
+      "id": "butterfly",
+      "ring": "inner",
+      "position": [
+        -74.856,
+        94.162
+      ],
+      "source_bounds": [
+        716,
+        524,
+        790,
+        584
+      ],
+      "scale": 0.97023,
+      "radial_min": 89.198,
+      "radial_max": 154.032,
+      "colour": "blue",
+      "angle_shift_degrees": 353.484
+    },
+    {
+      "id": "bottle",
+      "ring": "inner",
+      "position": [
+        -15.703,
+        120.692
+      ],
+      "source_bounds": [
+        782,
+        558,
+        831,
+        629
+      ],
+      "scale": 0.94134,
+      "radial_min": 88.937,
+      "radial_max": 154.229,
+      "colour": "",
+      "angle_shift_degrees": 355.088
+    },
+    {
+      "id": "crane",
+      "ring": "inner",
+      "position": [
+        75.349,
+        95.582
+      ],
+      "source_bounds": [
+        859,
+        533,
+        949,
+        606
+      ],
+      "scale": 0.95567,
+      "radial_min": 88.767,
+      "radial_max": 154.139,
+      "colour": "",
+      "angle_shift_degrees": 358.717
+    },
+    {
+      "id": "shell",
+      "ring": "inner",
+      "position": [
+        118.906,
+        31.972
+      ],
+      "source_bounds": [
+        920,
+        472,
+        990,
+        548
+      ],
+      "scale": 0.85973,
+      "radial_min": 88.815,
+      "radial_max": 153.366,
+      "colour": "",
+      "angle_shift_degrees": 358.889
+    },
+    {
+      "id": "crystal",
+      "ring": "inner",
+      "position": [
+        118.87,
+        -49.609
+      ],
+      "source_bounds": [
+        927,
+        392,
+        990,
+        443
+      ],
+      "scale": 1.0,
+      "radial_min": 96.237,
+      "radial_max": 154.155,
+      "colour": "",
+      "angle_shift_degrees": 1.688
+    },
+    {
+      "id": "woman_left",
+      "ring": "middle",
+      "position": [
+        -144.068,
+        -193.479
+      ],
+      "source_bounds": [
+        582,
+        236,
+        744,
+        418
+      ],
+      "scale": 0.58925,
+      "radial_min": 187.429,
+      "radial_max": 286.516,
+      "colour": "purple",
+      "angle_shift_degrees": 3.328
+    },
+    {
+      "id": "bird",
+      "ring": "middle",
+      "position": [
+        -55.727,
+        -224.477
+      ],
+      "source_bounds": [
+        743,
+        216,
+        818,
+        280
+      ],
+      "scale": 1.0,
+      "radial_min": 203.858,
+      "radial_max": 272.895,
+      "colour": "",
+      "angle_shift_degrees": 1.058
+    },
+    {
+      "id": "plant",
+      "ring": "middle",
+      "position": [
+        18.889,
+        -228.025
+      ],
+      "source_bounds": [
+        826,
+        218,
+        885,
+        287
+      ],
+      "scale": 1.0,
+      "radial_min": 194.526,
+      "radial_max": 266.768,
+      "colour": "",
+      "angle_shift_degrees": 359.735
+    },
+    {
+      "id": "man",
+      "ring": "middle",
+      "position": [
+        108.64,
+        -209.798
+      ],
+      "source_bounds": [
+        907,
+        218,
+        1012,
+        385
+      ],
+      "scale": 0.71713,
+      "radial_min": 187.406,
+      "radial_max": 287.583,
+      "colour": "",
+      "angle_shift_degrees": 357.376
+    },
+    {
+      "id": "ginkgo",
+      "ring": "middle",
+      "position": [
+        203.686,
+        -155.287
+      ],
+      "source_bounds": [
+        1001,
+        281,
+        1079,
+        342
+      ],
+      "scale": 1.0,
+      "radial_min": 228.941,
+      "radial_max": 286.204,
+      "colour": "gold",
+      "angle_shift_degrees": 0.679
+    },
+    {
+      "id": "herb",
+      "ring": "middle",
+      "position": [
+        227.06,
+        -65.28
+      ],
+      "source_bounds": [
+        1006,
+        364,
+        1095,
+        432
+      ],
+      "scale": 0.97023,
+      "radial_min": 187.045,
+      "radial_max": 286.636,
+      "colour": "",
+      "angle_shift_degrees": 359.96
+    },
+    {
+      "id": "woman_right",
+      "ring": "middle",
+      "position": [
+        232.04,
+        44.443
+      ],
+      "source_bounds": [
+        990,
+        432,
+        1137,
+        638
+      ],
+      "scale": 0.5923,
+      "radial_min": 188.745,
+      "radial_max": 286.367,
+      "colour": "",
+      "angle_shift_degrees": 356.843
+    },
+    {
+      "id": "traveller",
+      "ring": "middle",
+      "position": [
+        -233.767,
+        1.877
+      ],
+      "source_bounds": [
+        530,
+        421,
+        680,
+        644
+      ],
+      "scale": 0.68216,
+      "radial_min": 189.201,
+      "radial_max": 287.455,
+      "colour": "",
+      "angle_shift_degrees": 14.54
+    },
+    {
+      "id": "chip",
+      "ring": "middle",
+      "position": [
+        -217.918,
+        -119.8
+      ],
+      "source_bounds": [
+        552,
+        384,
+        609,
+        429
+      ],
+      "scale": 1.0,
+      "radial_min": 214.294,
+      "radial_max": 278.281,
+      "colour": "",
+      "angle_shift_degrees": 10.8
+    },
+    {
+      "id": "fox",
+      "ring": "middle",
+      "position": [
+        -170.571,
+        159.862
+      ],
+      "source_bounds": [
+        644,
+        592,
+        777,
+        744
+      ],
+      "scale": 0.82162,
+      "radial_min": 193.853,
+      "radial_max": 287.664,
+      "colour": "",
+      "angle_shift_degrees": 6.856
+    },
+    {
+      "id": "cat",
+      "ring": "middle",
+      "position": [
+        -54.117,
+        232.528
+      ],
+      "source_bounds": [
+        722,
+        647,
+        837,
+        711
+      ],
+      "scale": 1.0,
+      "radial_min": 200.528,
+      "radial_max": 268.541,
+      "colour": "",
+      "angle_shift_degrees": 353.101
+    },
+    {
+      "id": "camera",
+      "ring": "middle",
+      "position": [
+        52.706,
+        245.569
+      ],
+      "source_bounds": [
+        806,
+        701,
+        900,
+        766
+      ],
+      "scale": 1.0,
+      "radial_min": 219.992,
+      "radial_max": 286.602,
+      "colour": "",
+      "angle_shift_degrees": 349.887
+    },
+    {
+      "id": "iris",
+      "ring": "middle",
+      "position": [
+        152.896,
+        189.782
+      ],
+      "source_bounds": [
+        916,
+        615,
+        1020,
+        741
+      ],
+      "scale": 0.87282,
+      "radial_min": 189.878,
+      "radial_max": 287.373,
+      "colour": "purple",
+      "angle_shift_degrees": 354.144
+    },
+    {
+      "id": "mushrooms",
+      "ring": "middle",
+      "position": [
+        205.297,
+        121.863
+      ],
+      "source_bounds": [
+        1012,
+        599,
+        1111,
+        695
+      ],
+      "scale": 0.72805,
+      "radial_min": 190.271,
+      "radial_max": 286.799,
+      "colour": "",
+      "angle_shift_degrees": 351.693
+    },
+    {
+      "id": "headphones",
+      "ring": "outer",
+      "position": [
+        339.231,
+        -193.195
+      ],
+      "source_bounds": [
+        1139,
+        285,
+        1248,
+        395
+      ],
+      "scale": 0.87208,
+      "radial_min": 340.264,
+      "radial_max": 441.604,
+      "colour": "",
+      "angle_shift_degrees": 353.338
+    },
+    {
+      "id": "lantern",
+      "ring": "outer",
+      "position": [
+        392.748,
+        -117.456
+      ],
+      "source_bounds": [
+        1226,
+        376,
+        1282,
+        465
+      ],
+      "scale": 0.88529,
+      "radial_min": 377.386,
+      "radial_max": 443.962,
+      "colour": "",
+      "angle_shift_degrees": 353.35
+    },
+    {
+      "id": "whale",
+      "ring": "outer",
+      "position": [
+        -114.585,
+        -369.783
+      ],
+      "source_bounds": [
+        562,
+        30,
+        924,
+        219
+      ],
+      "scale": 0.57405,
+      "radial_min": 330.597,
+      "radial_max": 439.776,
+      "colour": "blue",
+      "angle_shift_degrees": 0.783
+    },
+    {
+      "id": "satellite",
+      "ring": "outer",
+      "position": [
+        -246.578,
+        -306.848
+      ],
+      "source_bounds": [
+        377,
+        96,
+        544,
+        199
+      ],
+      "scale": 0.70572,
+      "radial_min": 335.754,
+      "radial_max": 438.75,
+      "colour": "blue",
+      "angle_shift_degrees": 4.215
+    },
+    {
+      "id": "moon",
+      "ring": "outer",
+      "position": [
+        40.321,
+        -391.575
+      ],
+      "source_bounds": [
+        913,
+        37,
+        1005,
+        151
+      ],
+      "scale": 0.88529,
+      "radial_min": 343.571,
+      "radial_max": 442.279,
+      "colour": "",
+      "angle_shift_degrees": 355.879
+    },
+    {
+      "id": "saturn",
+      "ring": "outer",
+      "position": [
+        144.863,
+        -369.522
+      ],
+      "source_bounds": [
+        982,
+        80,
+        1140,
+        206
+      ],
+      "scale": 0.84605,
+      "radial_min": 336.39,
+      "radial_max": 443.254,
+      "colour": "",
+      "angle_shift_degrees": 354.407
+    },
+    {
+      "id": "small_planet",
+      "ring": "outer",
+      "position": [
+        227.064,
+        -349.104
+      ],
+      "source_bounds": [
+        1168,
+        112,
+        1220,
+        159
+      ],
+      "scale": 0.88529,
+      "radial_min": 396.304,
+      "radial_max": 441.594,
+      "colour": "",
+      "angle_shift_degrees": 351.041
+    },
+    {
+      "id": "pomegranate",
+      "ring": "outer",
+      "position": [
+        -311.202,
+        -207.61
+      ],
+      "source_bounds": [
+        442,
+        183,
+        611,
+        317
+      ],
+      "scale": 0.7727,
+      "radial_min": 328.033,
+      "radial_max": 436.813,
+      "colour": "",
+      "angle_shift_degrees": 4.708
+    },
+    {
+      "id": "temple",
+      "ring": "outer",
+      "position": [
+        -357.699,
+        -139.314
+      ],
+      "source_bounds": [
+        391,
+        296,
+        544,
+        400
+      ],
+      "scale": 0.62592,
+      "radial_min": 328.493,
+      "radial_max": 430.406,
+      "colour": "",
+      "angle_shift_degrees": 5.28
+    },
+    {
+      "id": "mountains",
+      "ring": "outer",
+      "position": [
+        -380.352,
+        -72.117
+      ],
+      "source_bounds": [
+        371,
+        372,
+        539,
+        471
+      ],
+      "scale": 0.63487,
+      "radial_min": 333.099,
+      "radial_max": 438.866,
+      "colour": "",
+      "angle_shift_degrees": 7.736
+    },
+    {
+      "id": "snowflake",
+      "ring": "outer",
+      "position": [
+        -415.991,
+        -19.578
+      ],
+      "source_bounds": [
+        386,
+        488,
+        440,
+        533
+      ],
+      "scale": 0.88529,
+      "radial_min": 393.048,
+      "radial_max": 440.784,
+      "colour": "",
+      "angle_shift_degrees": 7.695
+    },
+    {
+      "id": "microscope",
+      "ring": "outer",
+      "position": [
+        -375.977,
+        59.223
+      ],
+      "source_bounds": [
+        408,
+        494,
+        515,
+        615
+      ],
+      "scale": 0.88529,
+      "radial_min": 340.388,
+      "radial_max": 433.977,
+      "colour": "",
+      "angle_shift_degrees": 11.048
+    },
+    {
+      "id": "computer",
+      "ring": "outer",
+      "position": [
+        -347.799,
+        184.37
+      ],
+      "source_bounds": [
+        424,
+        610,
+        591,
+        719
+      ],
+      "scale": 0.88529,
+      "radial_min": 343.67,
+      "radial_max": 447.997,
+      "colour": "",
+      "angle_shift_degrees": 10.072
+    },
+    {
+      "id": "controller",
+      "ring": "outer",
+      "position": [
+        -261.426,
+        258.403
+      ],
+      "source_bounds": [
+        527,
+        697,
+        622,
+        755
+      ],
+      "scale": 0.88529,
+      "radial_min": 329.078,
+      "radial_max": 413.278,
+      "colour": "",
+      "angle_shift_degrees": 7.333
+    },
+    {
+      "id": "train",
+      "ring": "outer",
+      "position": [
+        -174.372,
+        371.001
+      ],
+      "source_bounds": [
+        499,
+        755,
+        714,
+        832
+      ],
+      "scale": 0.88529,
+      "radial_min": 378.19,
+      "radial_max": 444.153,
+      "colour": "",
+      "angle_shift_degrees": 2.174
+    },
+    {
+      "id": "phone",
+      "ring": "outer",
+      "position": [
+        -45.646,
+        371.302
+      ],
+      "source_bounds": [
+        696,
+        776,
+        773,
+        875
+      ],
+      "scale": 0.88529,
+      "radial_min": 330.465,
+      "radial_max": 416.893,
+      "colour": "",
+      "angle_shift_degrees": 354.009
+    },
+    {
+      "id": "polyhedron",
+      "ring": "outer",
+      "position": [
+        13.729,
+        380.365
+      ],
+      "source_bounds": [
+        792,
+        816,
+        848,
+        871
+      ],
+      "scale": 0.88529,
+      "radial_min": 356.099,
+      "radial_max": 404.03,
+      "colour": "",
+      "angle_shift_degrees": 354.933
+    },
+    {
+      "id": "dna",
+      "ring": "outer",
+      "position": [
+        77.204,
+        379.353
+      ],
+      "source_bounds": [
+        854,
+        777,
+        924,
+        895
+      ],
+      "scale": 0.88529,
+      "radial_min": 333.182,
+      "radial_max": 440.554,
+      "colour": "",
+      "angle_shift_degrees": 356.497
+    },
+    {
+      "id": "telescope",
+      "ring": "outer",
+      "position": [
+        156.115,
+        350.692
+      ],
+      "source_bounds": [
+        912,
+        746,
+        1020,
+        871
+      ],
+      "scale": 0.71646,
+      "radial_min": 332.726,
+      "radial_max": 439.257,
+      "colour": "",
+      "angle_shift_degrees": 1.003
+    },
+    {
+      "id": "globe",
+      "ring": "outer",
+      "position": [
+        254.153,
+        296.325
+      ],
+      "source_bounds": [
+        1016,
+        714,
+        1148,
+        827
+      ],
+      "scale": 0.7497,
+      "radial_min": 331.456,
+      "radial_max": 440.521,
+      "colour": "",
+      "angle_shift_degrees": 2.381
+    },
+    {
+      "id": "windmills",
+      "ring": "outer",
+      "position": [
+        349.084,
+        159.679
+      ],
+      "source_bounds": [
+        1121,
+        617,
+        1223,
+        734
+      ],
+      "scale": 0.88087,
+      "radial_min": 342.104,
+      "radial_max": 439.386,
+      "colour": "",
+      "angle_shift_degrees": 354.58
+    },
+    {
+      "id": "distant_mountains",
+      "ring": "outer",
+      "position": [
+        286.409,
+        208.985
+      ],
+      "source_bounds": [
+        1064,
+        675,
+        1134,
+        714
+      ],
+      "scale": 0.88529,
+      "radial_min": 331.43,
+      "radial_max": 387.823,
+      "colour": "",
+      "angle_shift_degrees": 6.117
+    },
+    {
+      "id": "yurt",
+      "ring": "outer",
+      "position": [
+        377.075,
+        51.777
+      ],
+      "source_bounds": [
+        1133,
+        539,
+        1274,
+        616
+      ],
+      "scale": 0.75731,
+      "radial_min": 328.488,
+      "radial_max": 436.712,
+      "colour": "",
+      "angle_shift_degrees": 352.819
+    },
+    {
+      "id": "flower_branch",
+      "ring": "outer",
+      "position": [
+        382.956,
+        -26.486
+      ],
+      "source_bounds": [
+        1144,
+        447,
+        1296,
+        558
+      ],
+      "scale": 0.71646,
+      "radial_min": 328.515,
+      "radial_max": 440.164,
+      "colour": "",
+      "angle_shift_degrees": 355.044
+    },
+    {
+      "id": "city",
+      "ring": "outer",
+      "position": [
+        277.998,
+        -292.342
+      ],
+      "source_bounds": [
+        1085,
+        185,
+        1233,
+        295
+      ],
+      "scale": 0.7966,
+      "radial_min": 333.465,
+      "radial_max": 438.217,
+      "colour": "",
+      "angle_shift_degrees": 353.559
+    }
+  ],
+  "local_objects": [
+    {
+      "id": "iris",
+      "ring": "middle",
+      "position": [
+        152.896,
+        189.782
+      ],
+      "source_bounds": [
+        916,
+        615,
+        1020,
+        741
+      ],
+      "scale": 0.87282,
+      "radial_min": 189.878,
+      "radial_max": 287.373,
+      "colour": "purple",
+      "angle_shift_degrees": 354.144
+    },
+    {
+      "id": "butterfly",
+      "ring": "inner",
+      "position": [
+        -74.856,
+        94.162
+      ],
+      "source_bounds": [
+        716,
+        524,
+        790,
+        584
+      ],
+      "scale": 0.97023,
+      "radial_min": 89.198,
+      "radial_max": 154.032,
+      "colour": "blue",
+      "angle_shift_degrees": 353.484
+    },
+    {
+      "id": "feather",
+      "ring": "inner",
+      "position": [
+        -115.763,
+        -62.684
+      ],
+      "source_bounds": [
+        685,
+        384,
+        728,
+        475
+      ],
+      "scale": 1.0,
+      "radial_min": 121.784,
+      "radial_max": 151.964,
+      "colour": "",
+      "angle_shift_degrees": 8.781
+    }
+  ],
+  "ambient": [
+    {
+      "id": "star-00.png",
+      "kind": "star",
+      "position": [
+        180.5,
+        165.5
+      ],
+      "phase": 0.0
+    },
+    {
+      "id": "star-01.png",
+      "kind": "star",
+      "position": [
+        1481.5,
+        157.5
+      ],
+      "phase": 1.713
+    },
+    {
+      "id": "star-02.png",
+      "kind": "star",
+      "position": [
+        218.5,
+        474.5
+      ],
+      "phase": 3.426
+    },
+    {
+      "id": "star-03.png",
+      "kind": "star",
+      "position": [
+        1454.5,
+        474.5
+      ],
+      "phase": 5.139
+    },
+    {
+      "id": "star-04.png",
+      "kind": "star",
+      "position": [
+        451.5,
+        808.5
+      ],
+      "phase": 6.852
+    },
+    {
+      "id": "star-05.png",
+      "kind": "star",
+      "position": [
+        1235.5,
+        800.5
+      ],
+      "phase": 8.565
+    },
+    {
+      "id": "star-06.png",
+      "kind": "star",
+      "position": [
+        834.5,
+        19.0
+      ],
+      "phase": 10.278
+    },
+    {
+      "id": "star-07.png",
+      "kind": "star",
+      "position": [
+        834.5,
+        916.5
+      ],
+      "phase": 11.991
+    },
+    {
+      "id": "moon-00.png",
+      "kind": "moon",
+      "position": [
+        327.5,
+        373.5
+      ],
+      "phase": 0.0
+    },
+    {
+      "id": "moon-01.png",
+      "kind": "moon",
+      "position": [
+        318.5,
+        413.5
+      ],
+      "phase": 1.713
+    },
+    {
+      "id": "moon-02.png",
+      "kind": "moon",
+      "position": [
+        309.5,
+        453.5
+      ],
+      "phase": 3.426
+    },
+    {
+      "id": "moon-03.png",
+      "kind": "moon",
+      "position": [
+        307.5,
+        495.5
+      ],
+      "phase": 5.139
+    },
+    {
+      "id": "moon-04.png",
+      "kind": "moon",
+      "position": [
+        313.5,
+        536.5
+      ],
+      "phase": 6.852
+    },
+    {
+      "id": "moon-05.png",
+      "kind": "moon",
+      "position": [
+        327.5,
+        578.5
+      ],
+      "phase": 8.565
+    },
+    {
+      "id": "moon-06.png",
+      "kind": "moon",
+      "position": [
+        1340.5,
+        371.5
+      ],
+      "phase": 10.278
+    },
+    {
+      "id": "moon-07.png",
+      "kind": "moon",
+      "position": [
+        1352.5,
+        412.5
+      ],
+      "phase": 11.991
+    },
+    {
+      "id": "moon-08.png",
+      "kind": "moon",
+      "position": [
+        1358.5,
+        454.5
+      ],
+      "phase": 13.704
+    },
+    {
+      "id": "moon-09.png",
+      "kind": "moon",
+      "position": [
+        1358.5,
+        496.5
+      ],
+      "phase": 15.417
+    },
+    {
+      "id": "moon-10.png",
+      "kind": "moon",
+      "position": [
+        1349.5,
+        536.5
+      ],
+      "phase": 17.13
+    },
+    {
+      "id": "moon-11.png",
+      "kind": "moon",
+      "position": [
+        1339.5,
+        577.5
+      ],
+      "phase": 18.843
+    },
+    {
+      "id": "dot-00.png",
+      "kind": "dot",
+      "position": [
+        244.5,
+        81.5
+      ],
+      "phase": 0.0
+    },
+    {
+      "id": "dot-01.png",
+      "kind": "dot",
+      "position": [
+        219.5,
+        127.5
+      ],
+      "phase": 1.713
+    },
+    {
+      "id": "dot-02.png",
+      "kind": "dot",
+      "position": [
+        283.5,
+        96.5
+      ],
+      "phase": 3.426
+    },
+    {
+      "id": "dot-03.png",
+      "kind": "dot",
+      "position": [
+        325.5,
+        74.5
+      ],
+      "phase": 5.139
+    },
+    {
+      "id": "dot-04.png",
+      "kind": "dot",
+      "position": [
+        1337.5,
+        80.5
+      ],
+      "phase": 6.852
+    },
+    {
+      "id": "dot-05.png",
+      "kind": "dot",
+      "position": [
+        1365.5,
+        91.5
+      ],
+      "phase": 8.565
+    },
+    {
+      "id": "dot-06.png",
+      "kind": "dot",
+      "position": [
+        1429.5,
+        71.5
+      ],
+      "phase": 10.278
+    },
+    {
+      "id": "dot-07.png",
+      "kind": "dot",
+      "position": [
+        198.5,
+        743.5
+      ],
+      "phase": 11.991
+    },
+    {
+      "id": "dot-08.png",
+      "kind": "dot",
+      "position": [
+        220.5,
+        767.5
+      ],
+      "phase": 13.704
+    },
+    {
+      "id": "dot-09.png",
+      "kind": "dot",
+      "position": [
+        216.5,
+        794.5
+      ],
+      "phase": 15.417
+    },
+    {
+      "id": "dot-10.png",
+      "kind": "dot",
+      "position": [
+        195.5,
+        807.5
+      ],
+      "phase": 17.13
+    },
+    {
+      "id": "dot-11.png",
+      "kind": "dot",
+      "position": [
+        258.5,
+        841.5
+      ],
+      "phase": 18.843
+    },
+    {
+      "id": "dot-12.png",
+      "kind": "dot",
+      "position": [
+        1394.5,
+        822.5
+      ],
+      "phase": 20.556
+    },
+    {
+      "id": "dot-13.png",
+      "kind": "dot",
+      "position": [
+        1427.5,
+        800.5
+      ],
+      "phase": 22.269
+    },
+    {
+      "id": "dot-14.png",
+      "kind": "dot",
+      "position": [
+        1457.5,
+        751.5
+      ],
+      "phase": 23.982
+    },
+    {
+      "id": "dot-15.png",
+      "kind": "dot",
+      "position": [
+        1428.5,
+        848.5
+      ],
+      "phase": 25.695
+    }
+  ],
+  "periods": [
+    150,
+    110,
+    80
+  ],
+  "opacity": "Offline PNG unblending; stable ink separate from colour washes; no Canvas shader",
+  "dependencies": "Existing Pillow, numpy, OpenCV; no new packages"
+}

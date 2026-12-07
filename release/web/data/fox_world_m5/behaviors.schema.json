@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A behaviors v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profiles"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "profile_id",
+          "asset_id",
+          "states",
+          "awareness_radius",
+          "retreat_distance",
+          "update_hz",
+          "implementation"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "asset_id": {
+            "type": "string",
+            "pattern": "^hui\\.[a-z0-9_.]+\\.v1$"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,40}$"
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "awareness_radius": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "retreat_distance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "update_hz": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "parameters_only"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,100 @@
+{
+  "squirrel_position": [
+    430,
+    340
+  ],
+  "acorn_id": "squirrel_acorn",
+  "scent_id": "acorn_scent",
+  "dialogue_id": "squirrel_mutter",
+  "next_act": 3,
+  "approach_path": [
+    [
+      1900,
+      1150
+    ],
+    [
+      1700,
+      1150
+    ],
+    [
+      1570,
+      990
+    ],
+    [
+      1360,
+      990
+    ],
+    [
+      1120,
+      1040
+    ],
+    [
+      900,
+      940
+    ],
+    [
+      710,
+      900
+    ],
+    [
+      620,
+      700
+    ],
+    [
+      420,
+      540
+    ],
+    [
+      430,
+      430
+    ],
+    [
+      430,
+      340
+    ]
+  ],
+  "rustle_points": [
+    [
+      1120,
+      1040
+    ],
+    [
+      620,
+      700
+    ],
+    [
+      430,
+      430
+    ]
+  ],
+  "choices": [
+    {
+      "id": "take",
+      "text": "拿走一颗",
+      "food_count_delta": 1,
+      "left_acorn_for_squirrel": false,
+      "event_id": "took_acorn",
+      "reaction": "smooth_soil"
+    },
+    {
+      "id": "leave",
+      "text": "留给它",
+      "food_count_delta": 0,
+      "left_acorn_for_squirrel": true,
+      "event_id": "left_acorn",
+      "reaction": "thanks",
+      "dialogue_id": "squirrel_thanks"
+    }
+  ],
+  "text": {
+    "entry_hint": "林子里有沙沙的声音",
+    "continuation": "（第三幕待续）",
+    "events": {
+      "met_squirrel": "遇见了一只正在埋松果的松鼠。",
+      "smelled_acorn": "嗅到了新土里松果的气味。",
+      "took_acorn": "从新土里拿走了一颗松果。",
+      "left_acorn": "把松果留给了松鼠。",
+      "act2_done": "离开松鼠忙碌的那片林间。"
+    }
+  }
+}

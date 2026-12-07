@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "regions": [
+    {
+      "region_id": "den",
+      "name_zh": "林间初醒",
+      "bounds": [
+        -5120,
+        -1440,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "trail",
+      "name_zh": "小径",
+      "bounds": [
+        -2560,
+        -1440,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "flower_glade",
+      "name_zh": "花间空地",
+      "bounds": [
+        -2560,
+        0,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "bird_wood",
+      "name_zh": "百鸟林",
+      "bounds": [
+        0,
+        -1440,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "ancient_grove",
+      "name_zh": "古树",
+      "bounds": [
+        2560,
+        -1440,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "creek",
+      "name_zh": "清溪",
+      "bounds": [
+        0,
+        0,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [
+        "creek.fox_probe",
+        "creek.fox_cache_probe",
+        "creek.white_flower",
+        "creek.rock",
+        "creek.tree_a",
+        "creek.tree_b",
+        "creek.tree_c",
+        "creek.stream",
+        "creek.squirrel_probe",
+        "creek.wind",
+        "creek.forest_audio",
+        "creek.creek_audio",
+        "creek.awakening_audio"
+      ],
+      "audio_environment_id": "forest_creek"
+    },
+    {
+      "region_id": "rock_slope",
+      "name_zh": "岩坡",
+      "bounds": [
+        2560,
+        0,
+        2560,
+        1440
+      ],
+      "build_status": "configuration_only",
+      "entity_ids": [],
+      "audio_environment_id": "forest_creek"
+    }
+  ]
+}

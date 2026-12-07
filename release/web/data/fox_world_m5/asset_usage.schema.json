@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A asset_usage v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scope",
+    "ai_callable",
+    "bindings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "m5a_foundation_only"
+      ]
+    },
+    "ai_callable": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_instance_id",
+          "asset_id",
+          "display_height",
+          "allowed_actions",
+          "fallback_action",
+          "collision_usage",
+          "scene_usage",
+          "review_basis"
+        ],
+        "properties": {
+          "entity_instance_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+          },
+          "asset_id": {
+            "type": "string",
+            "pattern": "^hui\\.[a-z0-9_.]+\\.v1$"
+          },
+          "display_height": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "allowed_actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,40}$"
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "fallback_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "collision_usage": {
+            "type": "object",
+            "required": [
+              "purpose",
+              "profile"
+            ],
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "ground_footprint_fixture"
+                ]
+              },
+              "profile": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "rock_ground_capsule",
+                  "tree_ground_circle"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "scene_usage": {
+            "type": "string",
+            "enum": [
+              "foundation_validation"
+            ]
+          },
+          "review_basis": {
+            "type": "object",
+            "required": [
+              "asset_sha256",
+              "evidence",
+              "scope"
+            ],
+            "properties": {
+              "asset_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "M5-A authorization; foundation preview only; no production approval"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26",
+  "processing": "ffmpeg / existing imageio_ffmpeg binary; Ogg Vorbis q5, 48000Hz stereo; -5dB; 150ms opening / 350ms ending fade; no source overwrite",
+  "tracks": [
+    {
+      "source": "序章配乐.flac",
+      "source_sha256": "92e2905ade19291f073744acd3e94e47b4c5d56c8c405e97d66efbff962cf95d",
+      "output": "prologue.ogg",
+      "start": 0,
+      "end": 238.2
+    },
+    {
+      "source": "导航页主题曲.flac",
+      "source_sha256": "f9bb4f391f35dd4fdd37da0f4829de61da8449d01f93667f2e4074a42e1e6607",
+      "output": "navigation.ogg",
+      "start": 0,
+      "end": 247.3
+    }
+  ],
+  "source": "User-supplied FLAC files; no additional rights claims",
+  "loop": "Native Ogg loop; natural musical ending retained; 1.8s crossfade between contexts"
+}

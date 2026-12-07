@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "grant_id": "hui.m5b1r.isolated_sample.20261130",
+  "authorization": "user_explicit_isolated_sample_only",
+  "evidence": "docs/fox_world_m5/b1r/sample/authorization.md",
+  "request_document": "docs/fox_world_m5/b1r/proposal/binding_requests.json",
+  "max_instances": 128,
+  "ancient_height_range": [
+    390,
+    560
+  ],
+  "ordinary_tree_radius_range": [
+    14,
+    24
+  ],
+  "formal_runtime_promotion": false,
+  "ai_callable": false,
+  "assets": [
+    {
+      "asset_id": "hui.m4b.animation.fox.v1",
+      "asset_sha256": "483edba711c428d42b05211395a666a25b63e95132e6173e97ef98413168a8ff",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.audio.nature.creek_flow.v1",
+      "asset_sha256": "6ac74963a43fc28c236d5c35867f0852cefad514d7a69bba1c5ddf566404cd11",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.audio.nature.forest_wind.v1",
+      "asset_sha256": "420c8fa5bf5acc0f267195867e2f965ae8ef2a2fcf9f5118e9eea9f906d253d8",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.audio.original.01_chujue.v1",
+      "asset_sha256": "b85a304a7b5585c8119d2a7d7ab35fb7764d937ff63a8dc11b5ed31258f812e5",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.stream.r3.v1",
+      "asset_sha256": "54d275583535cfe11eb6eeb95c6779a31aac2d8e3ae89b1813488cd5842fc257",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.terrain.procedural.soil.v1",
+      "asset_sha256": "d6ad97be9fac04459431272b660ba8cd2849fe45b5870aaffcde8a4c452231e3",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.tree.ancient.a.v1",
+      "asset_sha256": "9d54b22eaa2571e17a5d4f2988e7ae235514f178a64515666a2819db6d3aed21",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.berries.v1",
+      "asset_sha256": "b3fd87946b82f69cae56b67363610e32a6cc028302622fe4c37ef90ac47b9bf3",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.fallen_log.v1",
+      "asset_sha256": "6de3e8b925523e6bf42de834f9f570d8179c3147f1b8ed90450d74c1a6e8a6de",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.large_rock.v1",
+      "asset_sha256": "ef9956091485eb44a01aac3be3505c83c3fb65a1e7ae151d86c7230358ac2460",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.leaf_scatter.v1",
+      "asset_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.moss_rock.v1",
+      "asset_sha256": "27da8dd06456c3630d5241c0eb458e67a840318f5a9ae14fa971e7b59687a683",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.oak.v1",
+      "asset_sha256": "7d868c253d6a4a3918350171ce1d40d8b807d6c2d91af0f1bffed5f0b2fcb2e1",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.pebble.v1",
+      "asset_sha256": "ba61c0dd0cb8e2bed264e628be5dc6fcc526cfa432b9f15cfdf3277f6806ebb4",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.pinecone.v1",
+      "asset_sha256": "a51fdf1b312080f5a8df43b0a5d058fff1d0ab4d1db7a588a58082a9ae62fb62",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.purple_flowers.v1",
+      "asset_sha256": "4b1c691bd44a328336a5bbadc00608774cea695e30ebdea86924d27e7b2d07af",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.sapling.v1",
+      "asset_sha256": "ca8ba43e6d46723b4a5e3a32572f0b28520eada3296c7a04beec4ff3f9be95eb",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x01.small_rocks.v1",
+      "asset_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x01.white_flowers.v1",
+      "asset_sha256": "fb44af32719f2bd6efce3cdf93fa8f5c5fecb4bae081c0a032424048fb64f97d",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "asset_id": "hui.m4b.x03.chanterelle.v1",
+      "asset_sha256": "da5c5b36c5834ac1a4a456f70bf896a3b5b8fb44fd50f00d83c8854f55683f15",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x03.dry_leaves.v1",
+      "asset_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_4.v1",
+      "asset_sha256": "e9c246520bb392d12400102f3ad22910809db77a4e1c0f84975ba7eabe85271f",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_7.v1",
+      "asset_sha256": "875bed64498a2921eefa5aec234e4697190f6cc3c6adce894097943cdb454b17",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_9.v1",
+      "asset_sha256": "0b412c9204176ae78253de22cd76a835aad50c7fc232dc698ef3002ba2190aca",
+      "request_ref": "proposal_18_ids"
+    }
+  ]
+}

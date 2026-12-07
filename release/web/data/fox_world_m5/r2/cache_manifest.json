@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "base_layout_lf_sha256": "994cacbe3257341289c2cf7c12086006ccfed86cf9fc84577434d3339d86b017",
+  "geometry_source": "unchanged R stream sampled by bake_geometry.gd",
+  "cache_files": {
+    "biome_mask.png": "a46e15024118862c92bd433d332726c84d2855123b12c5f18c63d6cac7aaaf43",
+    "motif_color.png": "533960e84b3c4d6361c9135deb920ba76f963df042da1376a7724d28a5547528",
+    "motif_line.png": "0eec86acc1be94acdcfeaafe4213f305e295c79551a94817b967723a4f111b3b"
+  },
+  "source_usage": [
+    {
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/02_林间万物/x03.jpg",
+      "source_sha256": "8d38c44737cc06fd410084fcd41fcfa7ccd5a29dbf431dac60f122e16c60abc6",
+      "runtime_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "input_line_sha256": "a65baf7410e8e947f13e37fef3737e12ee55a506e6fa3811bf62b93b564db5ee",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    },
+    {
+      "asset_id": "hui.m4b.x01.leaf_scatter.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/01_林间初生/x01.jpg",
+      "source_sha256": "b86a9a9aa600165b943948e34613e3eba51bdbcc112d6779132bfa7de527a45b",
+      "runtime_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "input_line_sha256": "b800d5c0287a3a73c9fa41af7644fceb882039d5f55671618fc62b6383246446",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    },
+    {
+      "asset_id": "hui.m4b.x03.dry_leaves.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/02_林间万物/x03.jpg",
+      "source_sha256": "8d38c44737cc06fd410084fcd41fcfa7ccd5a29dbf431dac60f122e16c60abc6",
+      "runtime_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "input_line_sha256": "4f4d18fbcf07320f2cae0598c4fd1f6fb8deb86f3469ad4b9af1c816294a9612",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    },
+    {
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/01_林间初生/x01.jpg",
+      "source_sha256": "b86a9a9aa600165b943948e34613e3eba51bdbcc112d6779132bfa7de527a45b",
+      "runtime_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "input_line_sha256": "390b18b28ccae487e178ad74ed165a4195e8abf616c254b396d5272adbd15c88",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    },
+    {
+      "asset_id": "hui.m4b.x01.small_rocks.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/01_林间初生/x01.jpg",
+      "source_sha256": "b86a9a9aa600165b943948e34613e3eba51bdbcc112d6779132bfa7de527a45b",
+      "runtime_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "input_line_sha256": "a746ca53e8978f83da8a002e0979bdce1d2e248f756e4768e76cfa6081f5c3d1",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    },
+    {
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "purpose": "R2 isolated ground-transition compilation at existing allowed32px; no new independent asset registration",
+      "basis": "User M5-B1-R2: reuse existing terrain/vegetation/props, record additional uses; existing isolated R grant retained",
+      "source_file": "asset_library/source/01_林间初生/x01.jpg",
+      "source_sha256": "b86a9a9aa600165b943948e34613e3eba51bdbcc112d6779132bfa7de527a45b",
+      "runtime_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "provenance": {
+        "method": "batch_configured_roi",
+        "permission_basis": "user_confirmation_2026-11-30",
+        "author": "User-supplied HUI design sources",
+        "license": "user_confirmed_use_modify_distribute_for_HUI",
+        "evidence": "asset_library/reports/m4b/source_permission.md"
+      },
+      "input_color_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "input_line_sha256": "00d90eefb77174f9d70157d07e07dbd30c74e57d088bf6d32f8eb73778949a49",
+      "global_status_unchanged": "runtime_ready",
+      "ai_callable": false
+    }
+  ],
+  "compiled_texture_bytes_rgba8": 1970176,
+  "scope": "isolated R2 ground compiler output, not an asset registry or AI resource"
+}

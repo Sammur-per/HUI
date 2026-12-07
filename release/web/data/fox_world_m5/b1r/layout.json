@@ -1,0 +1,2002 @@
+{
+  "schema_version": 1,
+  "variant": "r",
+  "direction": "C_open_to_deep",
+  "title": "R · 古树—小径—溪岸独立美术样板",
+  "map_size": [
+    2560,
+    1440
+  ],
+  "spawn": [
+    830,
+    1090
+  ],
+  "camera_focus": [
+    1300,
+    650
+  ],
+  "main_path": [
+    [
+      650,
+      1160
+    ],
+    [
+      830,
+      1090
+    ],
+    [
+      1020,
+      1030
+    ],
+    [
+      1240,
+      1040
+    ],
+    [
+      1450,
+      1010
+    ],
+    [
+      1500,
+      910
+    ],
+    [
+      1480,
+      770
+    ],
+    [
+      1450,
+      650
+    ],
+    [
+      1450,
+      510
+    ],
+    [
+      1440,
+      380
+    ]
+  ],
+  "stream_curve": [
+    [
+      1980,
+      1500
+    ],
+    [
+      1770,
+      1190
+    ],
+    [
+      1870,
+      990
+    ],
+    [
+      1685,
+      760
+    ],
+    [
+      1770,
+      580
+    ],
+    [
+      1990,
+      340
+    ],
+    [
+      2090,
+      -90
+    ]
+  ],
+  "stream_source_size": [
+    430,
+    300
+  ],
+  "stream_cross_scale": 300,
+  "zones": [
+    {
+      "id": "forest_path",
+      "name_zh": "自然林间小径",
+      "center": [
+        900,
+        1070
+      ],
+      "bounds": [
+        650,
+        900,
+        600,
+        350
+      ],
+      "character": "林冠围合的亮处，地表细节集中于路缘"
+    },
+    {
+      "id": "ancient_garden",
+      "name_zh": "古树生态群落",
+      "center": [
+        1190,
+        880
+      ],
+      "bounds": [
+        850,
+        350,
+        650,
+        660
+      ],
+      "character": "保留树根、苔藓、菌菇及小径绕行空间"
+    },
+    {
+      "id": "river_bank",
+      "name_zh": "R3溪岸环境",
+      "center": [
+        1630,
+        1000
+      ],
+      "bounds": [
+        1440,
+        700,
+        500,
+        550
+      ],
+      "character": "湿岸、碎石、近水植物；深水仍不可通行"
+    }
+  ],
+  "placements": [
+    {
+      "entity_instance_id": "creek.r_001",
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "position": [
+        780,
+        460
+      ],
+      "display_height": 430,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.46,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_002",
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "position": [
+        1260,
+        220
+      ],
+      "display_height": 440,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.35,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_003",
+      "asset_id": "hui.m4b.tree.ancient.a.v1",
+      "asset_sha256": "9d54b22eaa2571e17a5d4f2988e7ae235514f178a64515666a2819db6d3aed21",
+      "position": [
+        1820,
+        190
+      ],
+      "display_height": 460,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.35,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_004",
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "position": [
+        2260,
+        510
+      ],
+      "display_height": 500,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.48,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_005",
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "position": [
+        450,
+        720
+      ],
+      "display_height": 390,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.8,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.b1_ancient_01",
+      "asset_id": "hui.m4b.tree.ancient.a.v1",
+      "asset_sha256": "9d54b22eaa2571e17a5d4f2988e7ae235514f178a64515666a2819db6d3aed21",
+      "position": [
+        1190,
+        880
+      ],
+      "display_height": 450,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_007",
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "position": [
+        1550,
+        460
+      ],
+      "display_height": 440,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.9,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_008",
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "position": [
+        2350,
+        950
+      ],
+      "display_height": 520,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.85,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_009",
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "position": [
+        140,
+        1430
+      ],
+      "display_height": 450,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.78,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_010",
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "position": [
+        2420,
+        1430
+      ],
+      "display_height": 530,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.8,
+      "collision": "tree_ground_circle",
+      "collision_radius": 36,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_011",
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "position": [
+        240,
+        650
+      ],
+      "display_height": 155,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_012",
+      "asset_id": "hui.m4b.x01.oak.v1",
+      "asset_sha256": "7d868c253d6a4a3918350171ce1d40d8b807d6c2d91af0f1bffed5f0b2fcb2e1",
+      "position": [
+        610,
+        500
+      ],
+      "display_height": 160,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_013",
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "position": [
+        990,
+        360
+      ],
+      "display_height": 155,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_014",
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "position": [
+        1450,
+        250
+      ],
+      "display_height": 155,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_015",
+      "asset_id": "hui.m4b.x01.oak.v1",
+      "asset_sha256": "7d868c253d6a4a3918350171ce1d40d8b807d6c2d91af0f1bffed5f0b2fcb2e1",
+      "position": [
+        1500,
+        390
+      ],
+      "display_height": 145,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_016",
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "position": [
+        2210,
+        680
+      ],
+      "display_height": 155,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_017",
+      "asset_id": "hui.m4b.x01.oak.v1",
+      "asset_sha256": "7d868c253d6a4a3918350171ce1d40d8b807d6c2d91af0f1bffed5f0b2fcb2e1",
+      "position": [
+        2230,
+        1120
+      ],
+      "display_height": 150,
+      "rotation_degrees": 0,
+      "layer": "background",
+      "opacity": 0.65,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_018",
+      "asset_id": "hui.m4b.x01.sapling.v1",
+      "asset_sha256": "ca8ba43e6d46723b4a5e3a32572f0b28520eada3296c7a04beec4ff3f9be95eb",
+      "position": [
+        930,
+        780
+      ],
+      "display_height": 110,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 0.9,
+      "collision": "tree_ground_circle",
+      "collision_radius": 18,
+      "community": "forest_structure",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_019",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1095,
+        868
+      ],
+      "display_height": 52.6,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_020",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        1050,
+        896
+      ],
+      "display_height": 37.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_021",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        1230,
+        892
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_022",
+      "asset_id": "hui.m4b.x01.leaf_scatter.v1",
+      "asset_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "position": [
+        1138,
+        925
+      ],
+      "display_height": 39.5,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_023",
+      "asset_id": "hui.m4b.x01.white_flowers.v1",
+      "asset_sha256": "fb44af32719f2bd6efce3cdf93fa8f5c5fecb4bae081c0a032424048fb64f97d",
+      "position": [
+        1300,
+        903
+      ],
+      "display_height": 48.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_024",
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "position": [
+        1265,
+        938
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_025",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        1008,
+        924
+      ],
+      "display_height": 35.7,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_026",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        1333,
+        890
+      ],
+      "display_height": 43.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "root_garden",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_027",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        230,
+        1168
+      ],
+      "display_height": 45.8,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_028",
+      "asset_id": "hui.m4b.x01.purple_flowers.v1",
+      "asset_sha256": "4b1c691bd44a328336a5bbadc00608774cea695e30ebdea86924d27e7b2d07af",
+      "position": [
+        277,
+        1191
+      ],
+      "display_height": 35.7,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_029",
+      "asset_id": "hui.m4b.x01.white_flowers.v1",
+      "asset_sha256": "fb44af32719f2bd6efce3cdf93fa8f5c5fecb4bae081c0a032424048fb64f97d",
+      "position": [
+        342,
+        1172
+      ],
+      "display_height": 48.0,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_030",
+      "asset_id": "hui.m4b.x04.landform_7.v1",
+      "asset_sha256": "875bed64498a2921eefa5aec234e4697190f6cc3c6adce894097943cdb454b17",
+      "position": [
+        378,
+        1202
+      ],
+      "display_height": 40.6,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_031",
+      "asset_id": "hui.m4b.x01.small_rocks.v1",
+      "asset_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "position": [
+        256,
+        1218
+      ],
+      "display_height": 32.9,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_032",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        318,
+        1228
+      ],
+      "display_height": 38.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_033",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        690,
+        1118
+      ],
+      "display_height": 45.8,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_034",
+      "asset_id": "hui.m4b.x01.purple_flowers.v1",
+      "asset_sha256": "4b1c691bd44a328336a5bbadc00608774cea695e30ebdea86924d27e7b2d07af",
+      "position": [
+        737,
+        1141
+      ],
+      "display_height": 35.7,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_035",
+      "asset_id": "hui.m4b.x01.white_flowers.v1",
+      "asset_sha256": "fb44af32719f2bd6efce3cdf93fa8f5c5fecb4bae081c0a032424048fb64f97d",
+      "position": [
+        802,
+        1122
+      ],
+      "display_height": 48.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_036",
+      "asset_id": "hui.m4b.x04.landform_7.v1",
+      "asset_sha256": "875bed64498a2921eefa5aec234e4697190f6cc3c6adce894097943cdb454b17",
+      "position": [
+        838,
+        1152
+      ],
+      "display_height": 40.6,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_037",
+      "asset_id": "hui.m4b.x01.small_rocks.v1",
+      "asset_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "position": [
+        716,
+        1168
+      ],
+      "display_height": 32.9,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_038",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        778,
+        1178
+      ],
+      "display_height": 38.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "meadow_edge",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_039",
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "position": [
+        652,
+        753
+      ],
+      "display_height": 67.6,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_040",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        705,
+        788
+      ],
+      "display_height": 58.3,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_041",
+      "asset_id": "hui.m4b.x04.landform_9.v1",
+      "asset_sha256": "0b412c9204176ae78253de22cd76a835aad50c7fc232dc698ef3002ba2190aca",
+      "position": [
+        770,
+        773
+      ],
+      "display_height": 57.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_042",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        743,
+        818
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_043",
+      "asset_id": "hui.m4b.x01.berries.v1",
+      "asset_sha256": "b3fd87946b82f69cae56b67363610e32a6cc028302622fe4c37ef90ac47b9bf3",
+      "position": [
+        622,
+        804
+      ],
+      "display_height": 55.5,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_044",
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "position": [
+        792,
+        819
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_045",
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "position": [
+        1332,
+        568
+      ],
+      "display_height": 67.6,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_046",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1385,
+        603
+      ],
+      "display_height": 58.3,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_047",
+      "asset_id": "hui.m4b.x04.landform_9.v1",
+      "asset_sha256": "0b412c9204176ae78253de22cd76a835aad50c7fc232dc698ef3002ba2190aca",
+      "position": [
+        1450,
+        588
+      ],
+      "display_height": 57.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_048",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        1423,
+        633
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_049",
+      "asset_id": "hui.m4b.x01.berries.v1",
+      "asset_sha256": "b3fd87946b82f69cae56b67363610e32a6cc028302622fe4c37ef90ac47b9bf3",
+      "position": [
+        1302,
+        619
+      ],
+      "display_height": 55.5,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_050",
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "position": [
+        1472,
+        634
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_051",
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "position": [
+        1402,
+        1178
+      ],
+      "display_height": 67.6,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_052",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1455,
+        1213
+      ],
+      "display_height": 58.3,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_053",
+      "asset_id": "hui.m4b.x04.landform_9.v1",
+      "asset_sha256": "0b412c9204176ae78253de22cd76a835aad50c7fc232dc698ef3002ba2190aca",
+      "position": [
+        1520,
+        1198
+      ],
+      "display_height": 57.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_054",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        1493,
+        1243
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_055",
+      "asset_id": "hui.m4b.x01.berries.v1",
+      "asset_sha256": "b3fd87946b82f69cae56b67363610e32a6cc028302622fe4c37ef90ac47b9bf3",
+      "position": [
+        1372,
+        1229
+      ],
+      "display_height": 55.5,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_056",
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "position": [
+        1542,
+        1244
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "fern_pocket",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_057",
+      "asset_id": "hui.m4b.x01.large_rock.v1",
+      "asset_sha256": "ef9956091485eb44a01aac3be3505c83c3fb65a1e7ae151d86c7230358ac2460",
+      "position": [
+        850,
+        950
+      ],
+      "display_height": 66.6,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "rock_ground_capsule",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_058",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        807,
+        969
+      ],
+      "display_height": 32,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_059",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        896,
+        963
+      ],
+      "display_height": 35.0,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_060",
+      "asset_id": "hui.m4b.x03.chanterelle.v1",
+      "asset_sha256": "da5c5b36c5834ac1a4a456f70bf896a3b5b8fb44fd50f00d83c8854f55683f15",
+      "position": [
+        790,
+        983
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_061",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        920,
+        976
+      ],
+      "display_height": 45.1,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_062",
+      "asset_id": "hui.m4b.x01.leaf_scatter.v1",
+      "asset_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "position": [
+        842,
+        998
+      ],
+      "display_height": 36.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_063",
+      "asset_id": "hui.m4b.x01.large_rock.v1",
+      "asset_sha256": "ef9956091485eb44a01aac3be3505c83c3fb65a1e7ae151d86c7230358ac2460",
+      "position": [
+        1530,
+        1080
+      ],
+      "display_height": 66.6,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "rock_ground_capsule",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_064",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        1487,
+        1099
+      ],
+      "display_height": 32,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_065",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        1576,
+        1093
+      ],
+      "display_height": 35.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_066",
+      "asset_id": "hui.m4b.x03.chanterelle.v1",
+      "asset_sha256": "da5c5b36c5834ac1a4a456f70bf896a3b5b8fb44fd50f00d83c8854f55683f15",
+      "position": [
+        1470,
+        1113
+      ],
+      "display_height": 36.4,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_067",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1600,
+        1106
+      ],
+      "display_height": 45.1,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_068",
+      "asset_id": "hui.m4b.x01.leaf_scatter.v1",
+      "asset_sha256": "b26c8e9dd7cd9eb2965af6de92389451362207fe6aa884d08a0336af11fe4a19",
+      "position": [
+        1522,
+        1128
+      ],
+      "display_height": 36.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "moss_rock",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_069",
+      "asset_id": "hui.m4b.x01.pebble.v1",
+      "asset_sha256": "ba61c0dd0cb8e2bed264e628be5dc6fcc526cfa432b9f15cfdf3277f6806ebb4",
+      "position": [
+        1690,
+        1090
+      ],
+      "display_height": 33.3,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_070",
+      "asset_id": "hui.m4b.x04.landform_4.v1",
+      "asset_sha256": "e9c246520bb392d12400102f3ad22910809db77a4e1c0f84975ba7eabe85271f",
+      "position": [
+        1737,
+        1113
+      ],
+      "display_height": 33.8,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_071",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        1658,
+        1070
+      ],
+      "display_height": 49.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_072",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        1650,
+        1112
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_073",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1617,
+        1086
+      ],
+      "display_height": 43.2,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_074",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        1601,
+        1120
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_075",
+      "asset_id": "hui.m4b.x01.pebble.v1",
+      "asset_sha256": "ba61c0dd0cb8e2bed264e628be5dc6fcc526cfa432b9f15cfdf3277f6806ebb4",
+      "position": [
+        1590,
+        800
+      ],
+      "display_height": 33.3,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_076",
+      "asset_id": "hui.m4b.x04.landform_4.v1",
+      "asset_sha256": "e9c246520bb392d12400102f3ad22910809db77a4e1c0f84975ba7eabe85271f",
+      "position": [
+        1637,
+        823
+      ],
+      "display_height": 33.8,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_077",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        1558,
+        780
+      ],
+      "display_height": 49.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_078",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        1550,
+        822
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_079",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1517,
+        796
+      ],
+      "display_height": 43.2,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_080",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        1501,
+        830
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_081",
+      "asset_id": "hui.m4b.x01.pebble.v1",
+      "asset_sha256": "ba61c0dd0cb8e2bed264e628be5dc6fcc526cfa432b9f15cfdf3277f6806ebb4",
+      "position": [
+        1680,
+        570
+      ],
+      "display_height": 33.3,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_082",
+      "asset_id": "hui.m4b.x04.landform_4.v1",
+      "asset_sha256": "e9c246520bb392d12400102f3ad22910809db77a4e1c0f84975ba7eabe85271f",
+      "position": [
+        1727,
+        593
+      ],
+      "display_height": 33.8,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_083",
+      "asset_id": "hui.m4b.x01.grass.v1",
+      "asset_sha256": "747fecceb22b5cbc14c06d8785b78948d7efe10baf3e0acf4beee28452d4fa74",
+      "position": [
+        1648,
+        550
+      ],
+      "display_height": 49.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_084",
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "position": [
+        1640,
+        592
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_085",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1607,
+        566
+      ],
+      "display_height": 43.2,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_086",
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "position": [
+        1591,
+        600
+      ],
+      "display_height": 34.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "river_bank",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_087",
+      "asset_id": "hui.m4b.x01.fallen_log.v1",
+      "asset_sha256": "6de3e8b925523e6bf42de834f9f570d8179c3147f1b8ed90450d74c1a6e8a6de",
+      "position": [
+        1470,
+        400
+      ],
+      "display_height": 56.2,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_088",
+      "asset_id": "hui.m4b.x03.dry_leaves.v1",
+      "asset_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "position": [
+        1514,
+        426
+      ],
+      "display_height": 35.7,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_089",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1415,
+        431
+      ],
+      "display_height": 53.0,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_090",
+      "asset_id": "hui.m4b.x01.pinecone.v1",
+      "asset_sha256": "a51fdf1b312080f5a8df43b0a5d058fff1d0ab4d1db7a588a58082a9ae62fb62",
+      "position": [
+        1455,
+        443
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_091",
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "position": [
+        1388,
+        386
+      ],
+      "display_height": 62.0,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_092",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        1547,
+        404
+      ],
+      "display_height": 35.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_093",
+      "asset_id": "hui.m4b.x01.fallen_log.v1",
+      "asset_sha256": "6de3e8b925523e6bf42de834f9f570d8179c3147f1b8ed90450d74c1a6e8a6de",
+      "position": [
+        1080,
+        550
+      ],
+      "display_height": 56.2,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_094",
+      "asset_id": "hui.m4b.x03.dry_leaves.v1",
+      "asset_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "position": [
+        1124,
+        576
+      ],
+      "display_height": 35.7,
+      "rotation_degrees": 3,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_095",
+      "asset_id": "hui.m4b.x01.fern.v1",
+      "asset_sha256": "ab3b37ba3bbfdf411318b9314474a098ac4b4e2d14a9dada2ae85649e52ab8ff",
+      "position": [
+        1025,
+        581
+      ],
+      "display_height": 53.0,
+      "rotation_degrees": -2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_096",
+      "asset_id": "hui.m4b.x01.pinecone.v1",
+      "asset_sha256": "a51fdf1b312080f5a8df43b0a5d058fff1d0ab4d1db7a588a58082a9ae62fb62",
+      "position": [
+        1065,
+        593
+      ],
+      "display_height": 34.3,
+      "rotation_degrees": -4,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.r_097",
+      "asset_id": "hui.m4b.x01.shrub.v1",
+      "asset_sha256": "52671a5607b122fcf726cf3fc0e67e66006ef52adcaa0aa93685bedaaab7f633",
+      "position": [
+        998,
+        536
+      ],
+      "display_height": 62.0,
+      "rotation_degrees": 2,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "existing_B1_usage"
+    },
+    {
+      "entity_instance_id": "creek.r_098",
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "position": [
+        1157,
+        554
+      ],
+      "display_height": 35.0,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "opacity": 1,
+      "collision": "none",
+      "collision_radius": 0,
+      "community": "deep_litter",
+      "request_ref": "proposal_18_ids"
+    },
+    {
+      "entity_instance_id": "creek.b1_fox_01",
+      "asset_id": "hui.m4b.animation.fox.v1",
+      "asset_sha256": "483edba711c428d42b05211395a666a25b63e95132e6173e97ef98413168a8ff",
+      "position": [
+        830,
+        1090
+      ],
+      "display_height": 90,
+      "rotation_degrees": 0,
+      "layer": "ysort",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    },
+    {
+      "entity_instance_id": "creek.b1_ground_01",
+      "asset_id": "hui.m4b.terrain.procedural.soil.v1",
+      "asset_sha256": "d6ad97be9fac04459431272b660ba8cd2849fe45b5870aaffcde8a4c452231e3",
+      "position": [
+        0,
+        0
+      ],
+      "display_height": 0,
+      "rotation_degrees": 0,
+      "layer": "ground",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    },
+    {
+      "entity_instance_id": "creek.b1_stream_01",
+      "asset_id": "hui.m4b.stream.r3.v1",
+      "asset_sha256": "54d275583535cfe11eb6eeb95c6779a31aac2d8e3ae89b1813488cd5842fc257",
+      "position": [
+        0,
+        0
+      ],
+      "display_height": 300,
+      "rotation_degrees": 0,
+      "layer": "ground",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    },
+    {
+      "entity_instance_id": "creek.b1_forest_audio_01",
+      "asset_id": "hui.m4b.audio.nature.forest_wind.v1",
+      "asset_sha256": "420c8fa5bf5acc0f267195867e2f965ae8ef2a2fcf9f5118e9eea9f906d253d8",
+      "position": [
+        480,
+        1050
+      ],
+      "display_height": 0,
+      "rotation_degrees": -4,
+      "layer": "configuration",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    },
+    {
+      "entity_instance_id": "creek.b1_creek_audio_01",
+      "asset_id": "hui.m4b.audio.nature.creek_flow.v1",
+      "asset_sha256": "6ac74963a43fc28c236d5c35867f0852cefad514d7a69bba1c5ddf566404cd11",
+      "position": [
+        480,
+        1050
+      ],
+      "display_height": 0,
+      "rotation_degrees": -4,
+      "layer": "configuration",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    },
+    {
+      "entity_instance_id": "creek.b1_awakening_audio_01",
+      "asset_id": "hui.m4b.audio.original.01_chujue.v1",
+      "asset_sha256": "b85a304a7b5585c8119d2a7d7ab35fb7764d937ff63a8dc11b5ed31258f812e5",
+      "position": [
+        480,
+        1050
+      ],
+      "display_height": 0,
+      "rotation_degrees": -4,
+      "layer": "configuration",
+      "collision": "none",
+      "opacity": 1.0,
+      "community": "core",
+      "request_ref": "existing_B1_usage",
+      "collision_radius": 0
+    }
+  ],
+  "blockers": [
+    {
+      "id": "sample_west",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          470,
+          0
+        ],
+        [
+          470,
+          1440
+        ],
+        [
+          0,
+          1440
+        ]
+      ]
+    },
+    {
+      "id": "sample_south",
+      "points": [
+        [
+          0,
+          1360
+        ],
+        [
+          2560,
+          1360
+        ],
+        [
+          2560,
+          1440
+        ],
+        [
+          0,
+          1440
+        ]
+      ]
+    },
+    {
+      "id": "sample_north",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2560,
+          0
+        ],
+        [
+          2560,
+          170
+        ],
+        [
+          0,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "sample_east",
+      "points": [
+        [
+          2470,
+          0
+        ],
+        [
+          2560,
+          0
+        ],
+        [
+          2560,
+          1440
+        ],
+        [
+          2470,
+          1440
+        ]
+      ]
+    }
+  ],
+  "scope": "isolated_r_art_sample",
+  "other_regions_open": false,
+  "ai_callable": false,
+  "sample_scope_id": "hui.m5b1r.isolated_sample.20261130"
+}

@@ -1,0 +1,68 @@
+{
+  "knowledge_id": "trail.leaf_litter_cover.v1",
+  "region_id": "trail",
+  "entity_id": "habitat.trail.r_022.10132.10054",
+  "runtime_binding_confirmed": false,
+  "name_zh": "落叶之下",
+  "content_version": 1,
+  "review_status": "pending_review",
+  "source_verification_status": "primary_source_accessed",
+  "human_review_status": "not_reviewed",
+  "art_review_status": "not_reviewed",
+  "runtime_enabled": false,
+  "ai_callable": false,
+  "illustration": {
+    "asset_id": null,
+    "required": "同源落叶、表层土壤及根系的独立剖面插画；不能把叶片贴花或现场截图冒充结构图"
+  },
+  "observe_structures": [
+    "落叶覆盖层",
+    "表层土壤"
+  ],
+  "basic": "森林地表的枯枝落叶可以覆盖土壤，减轻雨滴对裸露土面的直接冲击。",
+  "deeper": "美国农业部NRCS说明，森林枯枝落叶覆盖有助于保护土壤表面；凋落物层与土壤中的小动物、昆虫和微生物会利用枯叶及树枝，参与有机质形成和养分循环。",
+  "scope": "一般森林土壤机制。不据游戏中的叶片贴图判断现场土壤养分、含水量、健康程度或实际分解速度；不承诺特定树种或微生物鉴定。",
+  "dynamic_demonstration": {
+    "status": "pending_design_review",
+    "proposal": "比较覆盖与裸露表面对示意雨滴的受击差异；不绘制未经核验的定量侵蚀数据"
+  },
+  "source": {
+    "institution": "USDA Natural Resources Conservation Service",
+    "title": "Soil Health on Forestland",
+    "url": "https://www.nrcs.usda.gov/conservation-basics/soil/soil-health/soil-health-on-forestland",
+    "sections": [
+      "Optimize Soil Cover",
+      "Optimize Biodiversity"
+    ],
+    "accessed_date": "2026-12-06",
+    "evidence": "本轮web工具成功读取官方页面；上述两节分别说明凋落物覆盖与土壤生物作用。只完成来源访问与范围对照，未完成人工科学签收。",
+    "short_evidence_quote": "Plant litter on the forest floor acts like crop residue, protecting the soil surface from raindrop impact and soil movement."
+  },
+  "completion": {
+    "entry_requires": [
+      "entity_binding_verified",
+      "illustration_human_approved",
+      "content_human_approved",
+      "actual_observe_contact"
+    ],
+    "core": [
+      "主动查看覆盖层与表层土壤",
+      "主动观看覆盖/裸露的限定机制示意"
+    ],
+    "read_all_deeper_required": false,
+    "quiz_required": false,
+    "early_exit_allowed": true,
+    "partial_progress_required": true
+  },
+  "color_profile": {
+    "status": "pending_review",
+    "knowledge_completion_awards_color": false
+  },
+  "approval_requirements": [
+    "确认trail叶片实体可达并建立稳定描述表绑定",
+    "人工核验中文表述与科学范围",
+    "集中审核同源结构图/热点/动态机制",
+    "GPU及存档往返测试后另行启用"
+  ],
+  "notes": "仅集中审核候选，不加入regional_notes.json、正式图鉴、知识完成或运行时白名单。"
+}

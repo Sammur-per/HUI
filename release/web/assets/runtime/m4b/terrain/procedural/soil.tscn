@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Shader" path="res://assets/runtime/m4b/effects/ground.gdshader" id="1"]
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("1")
+shader_parameter/ground_type = 0.0
+[node name="soil" type="ColorRect"]
+offset_right=256.0
+offset_bottom=256.0
+material=SubResource("1")

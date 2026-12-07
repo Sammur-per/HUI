@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUI M5-A save v1",
+  "type": "object",
+  "required": [
+    "version",
+    "state"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "session_id",
+        "world_id",
+        "content_version",
+        "world_seed",
+        "region_id",
+        "fox_position",
+        "fox_direction",
+        "awakening_progress",
+        "world_time",
+        "weather_state",
+        "exploration_state",
+        "perception_progress",
+        "observed_entities",
+        "animal_states",
+        "discovered_knowledge",
+        "experience_records"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "enum": [
+            1
+          ]
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "world_id": {
+          "type": "string",
+          "enum": [
+            "autumn_forest"
+          ]
+        },
+        "content_version": {
+          "type": "string"
+        },
+        "world_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "region_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "fox_position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "fox_direction": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "awakening_progress": {
+          "type": "object",
+          "required": [
+            "phase",
+            "step"
+          ],
+          "properties": {
+            "phase": {
+              "type": "string",
+              "enum": [
+                "not_started",
+                "playing",
+                "complete"
+              ]
+            },
+            "step": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          },
+          "additionalProperties": false
+        },
+        "world_time": {
+          "type": "object",
+          "required": [
+            "elapsed_seconds",
+            "day_phase"
+          ],
+          "properties": {
+            "elapsed_seconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "day_phase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "weather_state": {
+          "type": "object",
+          "required": [
+            "kind",
+            "strength",
+            "remaining_seconds"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "clear",
+                "wind",
+                "light_rain",
+                "mist"
+              ]
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "remaining_seconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 86400
+            }
+          },
+          "additionalProperties": false
+        },
+        "exploration_state": {
+          "type": "object",
+          "required": [
+            "visited_regions",
+            "revealed_cells",
+            "color_stages"
+          ],
+          "properties": {
+            "visited_regions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,40}$"
+              },
+              "minItems": 1,
+              "maxItems": 7
+            },
+            "revealed_cells": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "region_id",
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "region_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,40}$"
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4095
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4095
+                  }
+                },
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 4096
+            },
+            "color_stages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "entity_instance_id",
+                  "stage"
+                ],
+                "properties": {
+                  "entity_instance_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                },
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false
+        },
+        "perception_progress": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "entity_instance_id",
+              "mode",
+              "stage"
+            ],
+            "properties": {
+              "entity_instance_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "hearing",
+                  "scent"
+                ]
+              },
+              "stage": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "observed_entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "animal_states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "entity_instance_id",
+              "behavior_profile_id",
+              "state",
+              "position",
+              "elapsed_seconds"
+            ],
+            "properties": {
+              "entity_instance_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.]{0,100}$"
+              },
+              "behavior_profile_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,40}$"
+              },
+              "state": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,40}$"
+              },
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000000.0,
+                  "maximum": 1000000.0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "elapsed_seconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "discovered_knowledge": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "experience_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "kind",
+              "world_seconds",
+              "region_id",
+              "entity_instance_id",
+              "knowledge_id",
+              "description"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string",
+                "pattern": "^e[0-9]{6}$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "fixture",
+                  "awakening",
+                  "entered_region",
+                  "observed",
+                  "perceived",
+                  "knowledge"
+                ]
+              },
+              "world_seconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000.0
+              },
+              "region_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,40}$"
+              },
+              "entity_instance_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knowledge_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "pattern": "^.{0,240}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 2048
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

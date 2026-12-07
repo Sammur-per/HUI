@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "forest_listening",
+  "title": "林间倾听",
+  "message": "松鼠停下挖掘，抬起头望向林间。",
+  "environment": {
+    "weather": "still",
+    "light": "dusk"
+  },
+  "npc": {
+    "entity": "squirrel",
+    "behavior": "listen"
+  },
+  "choices": [
+    {
+      "id": "listen",
+      "label": "停下倾听",
+      "energy_delta": 1
+    },
+    {
+      "id": "continue",
+      "label": "继续探索",
+      "energy_delta": 0
+    }
+  ],
+  "provenance": {
+    "source": "offline_rule",
+    "model": "none",
+    "request_id": ""
+  },
+  "beat": "squirrel_listens"
+}

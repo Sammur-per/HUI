@@ -1,0 +1,524 @@
+{
+  "status": "requested_not_effective",
+  "scope": "B1-R independent review only; no production approval",
+  "additional_asset_ids": 18,
+  "tree_display_exception": "390–560 visible-height px; existing native visible height 1100; no texture upscaling",
+  "instance_budget_request": "128 only for R; original 64 remains unchanged",
+  "requests": [
+    {
+      "asset_id": "hui.m4b.tree.ancient.a.v1",
+      "asset_sha256": "9d54b22eaa2571e17a5d4f2988e7ae235514f178a64515666a2819db6d3aed21",
+      "source_evidence": "asset_library/registry/tree_redraw_generation_manifest.json",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          160,
+          300
+        ],
+        "native_visible_height": 1100,
+        "default": 160,
+        "rule": "same archived pivot; proposed independent footprint, formal map unchanged"
+      },
+      "requested_display": [
+        460,
+        560
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        36,
+        36
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.tree.ancient.b.v1",
+      "asset_sha256": "090e34fe73eb205dd0f7f03ddf57750e59b7b2b23689afe1025c2429f88a02e6",
+      "source_evidence": "asset_library/registry/tree_redraw_generation_manifest.json",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          160,
+          300
+        ],
+        "native_visible_height": 1100,
+        "default": 160,
+        "rule": "same archived pivot; proposed independent footprint, formal map unchanged"
+      },
+      "requested_display": [
+        430,
+        520
+      ],
+      "planned_instances": 4,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        36,
+        36
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.tree.ancient.c.v1",
+      "asset_sha256": "866b69c740dec6ce8421420130f45ce652062735225b6117ca27cf668ceb6458",
+      "source_evidence": "asset_library/registry/tree_redraw_generation_manifest.json",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          160,
+          300
+        ],
+        "native_visible_height": 1100,
+        "default": 160,
+        "rule": "same archived pivot; proposed independent footprint, formal map unchanged"
+      },
+      "requested_display": [
+        390,
+        530
+      ],
+      "planned_instances": 4,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        36,
+        36
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.x01.berries.v1",
+      "asset_sha256": "b3fd87946b82f69cae56b67363610e32a6cc028302622fe4c37ef90ac47b9bf3",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 94,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        59,
+        59
+      ],
+      "planned_instances": 3,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.fallen_log.v1",
+      "asset_sha256": "6de3e8b925523e6bf42de834f9f570d8179c3147f1b8ed90450d74c1a6e8a6de",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 67,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        54,
+        54
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.moss_stone.v1",
+      "asset_sha256": "9574f56f00722625cd82167a25361468b513fbffed2120b2c62254fa991b963a",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 37,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        33,
+        38
+      ],
+      "planned_instances": 6,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.mushrooms.v1",
+      "asset_sha256": "42d8349e0c3591539c47f543630715234b6673aef907e7ded57edc63af5e1b05",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 84,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        35,
+        37
+      ],
+      "planned_instances": 6,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.oak.v1",
+      "asset_sha256": "7d868c253d6a4a3918350171ce1d40d8b807d6c2d91af0f1bffed5f0b2fcb2e1",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          180
+        ],
+        "native_visible_height": 161,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        145,
+        160
+      ],
+      "planned_instances": 3,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        14,
+        24
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.x01.pebble.v1",
+      "asset_sha256": "ba61c0dd0cb8e2bed264e628be5dc6fcc526cfa432b9f15cfdf3277f6806ebb4",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 32,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        32,
+        32
+      ],
+      "planned_instances": 3,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.pine.v1",
+      "asset_sha256": "c5f001b3db0c9bd1e363c39cfea692d93679a8583c5a1c02bbba884954e3bd15",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          180
+        ],
+        "native_visible_height": 155,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        155,
+        165
+      ],
+      "planned_instances": 4,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        14,
+        24
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.x01.pinecone.v1",
+      "asset_sha256": "a51fdf1b312080f5a8df43b0a5d058fff1d0ab4d1db7a588a58082a9ae62fb62",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 58,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        33,
+        33
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.purple_flowers.v1",
+      "asset_sha256": "4b1c691bd44a328336a5bbadc00608774cea695e30ebdea86924d27e7b2d07af",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 94,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        38,
+        38
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.sapling.v1",
+      "asset_sha256": "ca8ba43e6d46723b4a5e3a32572f0b28520eada3296c7a04beec4ff3f9be95eb",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          100,
+          180
+        ],
+        "native_visible_height": 120,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        150,
+        150
+      ],
+      "planned_instances": 1,
+      "action": "inspect",
+      "collision": "tree_ground_circle",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective",
+      "collision_radius_range": [
+        14,
+        24
+      ]
+    },
+    {
+      "asset_id": "hui.m4b.x01.small_rocks.v1",
+      "asset_sha256": "709f32515d0f82bd95ec56bc922458b67c0df85210a590321ddb99da77a83510",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 53,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        35,
+        35
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x01.twig.v1",
+      "asset_sha256": "5c24e450ce8a068b3429193e78d272bb4f12ad4028b9dd9cf09f0b416371ffc0",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 52,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        34,
+        35
+      ],
+      "planned_instances": 4,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x03.chanterelle.v1",
+      "asset_sha256": "da5c5b36c5834ac1a4a456f70bf896a3b5b8fb44fd50f00d83c8854f55683f15",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 89,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        35,
+        35
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x03.dry_leaves.v1",
+      "asset_sha256": "d37e42cd6c1ac779602bd2b15a498707c4972552cf330d45f01c76d97eca2b35",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 101,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        38,
+        38
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x03.moss.v1",
+      "asset_sha256": "e3207eace37cef1ed31a61aa76a1e0f70080b59b0f7cc96249ef4c570f9a621e",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 103,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        32,
+        34
+      ],
+      "planned_instances": 6,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_4.v1",
+      "asset_sha256": "e9c246520bb392d12400102f3ad22910809db77a4e1c0f84975ba7eabe85271f",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 81,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        36,
+        36
+      ],
+      "planned_instances": 3,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_7.v1",
+      "asset_sha256": "875bed64498a2921eefa5aec234e4697190f6cc3c6adce894097943cdb454b17",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 75,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        39,
+        39
+      ],
+      "planned_instances": 2,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    },
+    {
+      "asset_id": "hui.m4b.x04.landform_9.v1",
+      "asset_sha256": "0b412c9204176ae78253de22cd76a835aad50c7fc232dc698ef3002ba2190aca",
+      "source_evidence": "asset_library/reports/m4b/source_permission.md",
+      "existing_display": {
+        "visible_height_px": [
+          32,
+          70
+        ],
+        "native_visible_height": 84,
+        "rule": "uniform aspect-preserving scale; native source limits remain; no stretch"
+      },
+      "requested_display": [
+        57,
+        57
+      ],
+      "planned_instances": 3,
+      "action": "inspect",
+      "collision": "none",
+      "purpose": "群落装饰或结构性森林层次；无新增交互",
+      "ai_callable": false,
+      "status": "requested_not_effective"
+    }
+  ],
+  "approved": false,
+  "reviewer": null
+}

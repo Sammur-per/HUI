@@ -1,0 +1,20 @@
+{
+  "mother_first": {
+    "speaker": "母狐",
+    "text": "鼻子比眼睛诚实。"
+  },
+  "squirrel_mutter": {
+    "speaker": "松鼠",
+    "text": "今年的松果，又少了。"
+  },
+  "squirrel_thanks": {
+    "speaker": "松鼠",
+    "text": "谢了，小家伙。溪边那个洞，上个月我看见过田鼠。",
+    "hold_seconds": 8
+  },
+  "hare_warning": {
+    "speaker": "野兔",
+    "text": "吃饭的时候，也要听着天上。",
+    "hold_seconds": 3
+  }
+}

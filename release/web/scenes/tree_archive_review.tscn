@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/ui/tree_archive_review.gd" id="1"]
+[node name="tree_archive_review" type="Node2D"]
+script = ExtResource("1")

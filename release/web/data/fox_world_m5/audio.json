@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "environments": [
+    {
+      "environment_id": "forest_creek",
+      "beds": [
+        {
+          "entity_instance_id": "creek.forest_audio",
+          "asset_id": "hui.m4b.audio.nature.forest_wind.v1",
+          "volume_linear": 0.25,
+          "loop": true
+        },
+        {
+          "entity_instance_id": "creek.creek_audio",
+          "asset_id": "hui.m4b.audio.nature.creek_flow.v1",
+          "volume_linear": 0.4,
+          "loop": true
+        }
+      ],
+      "events": [
+        {
+          "event_id": "awakening",
+          "entity_instance_id": "creek.awakening_audio",
+          "asset_id": "hui.m4b.audio.original.01_chujue.v1",
+          "repeat_policy": "once_per_session"
+        }
+      ],
+      "implementation": "configuration_only"
+    }
+  ]
+}

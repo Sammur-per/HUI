@@ -1,0 +1,228 @@
+{
+  "fern.sori": {
+    "title": "蕨叶背面",
+    "source_title": "Ferns of the National Forests in Alaska, p. 4",
+    "institution": "USDA Forest Service",
+    "url": "https://www.fs.usda.gov/wildflowers/regions/alaska/documents/FernsNFsinAK.pdf#page=4",
+    "review_status": "human_verified",
+    "basic": "蕨类的孢子生于孢子囊。孢子囊可以聚成群，常见于能育叶的背面。",
+    "scope": "通用结构，不鉴定画中的物种或成熟度。",
+    "entity_id": "habitat.ancient_grove.r_019.10096.10008",
+    "version": 1,
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "action": "翻看叶背",
+    "study": {
+      "texture": "",
+      "points": [
+        {
+          "name": "叶片",
+          "id": "frond",
+          "uv": [
+            0.5,
+            0.45
+          ]
+        }
+      ]
+    },
+    "question": "孢子囊可能出现在哪里？"
+  },
+  "rock.frost_weathering": {
+    "title": "沿着裂隙",
+    "source_title": "Weathering",
+    "institution": "US National Park Service",
+    "url": "https://www.nps.gov/subjects/erosion/weathering.htm",
+    "review_status": "human_verified",
+    "basic": "水进入岩石裂隙后，若结冰膨胀，可能使裂隙扩大。",
+    "scope": "机制示意，单凭裂纹不能判断眼前岩石的风化历史。",
+    "entity_id": "habitat.rock_slope.r_030.9761.10077",
+    "version": 1,
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "action": "细看裂隙",
+    "study": {
+      "texture": "res://assets/ui/knowledge_hud/rock_study.svg",
+      "points": [
+        {
+          "name": "主裂隙",
+          "uv": [
+            0.44,
+            0.62
+          ],
+          "id": "main_crack"
+        },
+        {
+          "name": "裂隙分支",
+          "uv": [
+            0.52,
+            0.43
+          ],
+          "id": "branch"
+        }
+      ]
+    },
+    "question": "岩石裂隙如何形成？"
+  },
+  "flower.pollination": {
+    "entity_id": "habitat.flower_glade.r_023.9785.10044",
+    "title": "花药与柱头",
+    "action": "寻找花心",
+    "basic": "授粉是花粉从花药传到柱头的过程。",
+    "scope": "不据此判断刚才访花的昆虫已完成授粉。",
+    "institution": "USDA Forest Service",
+    "source_title": "Pollinator-Friendly Best Management Practices · Appendix E",
+    "url": "https://www.fs.usda.gov/wildflowers/pollinators/BMPs/documents/PollinatorFriendlyBMPsFederalLands05152015.pdf#page=52",
+    "version": 1,
+    "review_status": "human_verified",
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "study": {
+      "texture": "res://assets/ui/knowledge_hud/flower_study.svg",
+      "points": [
+        {
+          "name": "花药",
+          "uv": [
+            0.434,
+            0.305
+          ],
+          "id": "anther"
+        },
+        {
+          "name": "柱头",
+          "uv": [
+            0.547,
+            0.29
+          ],
+          "id": "stigma"
+        }
+      ]
+    },
+    "question": "花药与柱头有什么区别？"
+  },
+  "bird.calls": {
+    "entity_id": "habitat.bird_wood.r_024.10131.10065",
+    "title": "栖枝上的声音",
+    "action": "留意声源",
+    "basic": "鸟可以用联系叫声提示自己的位置，也可以发出警戒叫声。",
+    "scope": "眼前的录音无法据此判定鸟的意图。",
+    "institution": "Cornell Lab of Ornithology",
+    "source_title": "Bird Song",
+    "url": "https://academy.allaboutbirds.org/birdsong/",
+    "version": 1,
+    "review_status": "human_verified",
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界"
+  },
+  "squirrel.cache": {
+    "entity_id": "creek.squirrel_probe",
+    "title": "松鼠与食物",
+    "action": "留意前爪",
+    "basic": "有些松鼠会贮藏食物，留待以后取用。",
+    "scope": "眼前松鼠的动作不能证明它正在贮食。",
+    "institution": "US National Park Service",
+    "source_title": "Winter Survival Adaptations: Caching Food",
+    "url": "https://www.nps.gov/teachers/classrooms/winter-survival-adaptations-caching-food.htm",
+    "version": 1,
+    "review_status": "human_verified",
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界"
+  },
+  "water.oxygen": {
+    "entity_id": "creek.b1_stream_01",
+    "title": "溪水与空气",
+    "action": "细看水面",
+    "basic": "溪水里的溶解氧可以来自与大气的交换。",
+    "scope": "水纹不能告诉我们这段溪水的水质。",
+    "institution": "US Geological Survey",
+    "source_title": "Dissolved Oxygen and Water",
+    "url": "https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water",
+    "version": 1,
+    "review_status": "human_verified",
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "study": {
+      "texture": "res://assets/ui/knowledge_hud/water_study.svg",
+      "points": [
+        {
+          "name": "水面",
+          "uv": [
+            0.22,
+            0.59
+          ],
+          "id": "surface"
+        },
+        {
+          "name": "水与空气交界",
+          "uv": [
+            0.405,
+            0.49
+          ],
+          "id": "interface"
+        }
+      ]
+    },
+    "question": "水中氧气从哪里来？"
+  },
+  "fox.den": {
+    "entity_id": "habitat.den.r_022.9902.10050",
+    "title": "根拱下的狐穴",
+    "action": "察看穴口",
+    "basic": "赤狐可以在洞穴中养育幼狐。",
+    "scope": "看见洞穴不代表里面一定有幼狐。",
+    "institution": "US National Park Service",
+    "source_title": "Red Fox · Big Thicket National Preserve",
+    "url": "https://www.nps.gov/bith/learn/nature/red-fox.htm",
+    "version": 1,
+    "review_status": "human_verified",
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "archived": true
+  },
+  "clearing.fern_spores": {
+    "title": "蕨叶背面",
+    "source_title": "Ferns of the National Forests in Alaska, p. 4",
+    "institution": "USDA Forest Service",
+    "url": "https://www.fs.usda.gov/wildflowers/regions/alaska/documents/FernsNFsinAK.pdf#page=4",
+    "review_status": "human_verified",
+    "basic": "蕨类的孢子生于孢子囊。孢子囊可以聚成群，常见于能育叶的背面。",
+    "scope": "通用结构，不鉴定画中的物种或成熟度。",
+    "entity_id": "habitat.den.r_019.10105.9984",
+    "version": 1,
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "action": "翻看叶背",
+    "study": {
+      "texture": "",
+      "points": [
+        {
+          "name": "叶片",
+          "id": "frond",
+          "uv": [
+            0.5,
+            0.45
+          ]
+        }
+      ]
+    },
+    "question": "孢子囊可能出现在哪里？"
+  },
+  "trail.fern_spores": {
+    "title": "蕨叶背面",
+    "source_title": "Ferns of the National Forests in Alaska, p. 4",
+    "institution": "USDA Forest Service",
+    "url": "https://www.fs.usda.gov/wildflowers/regions/alaska/documents/FernsNFsinAK.pdf#page=4",
+    "review_status": "human_verified",
+    "basic": "蕨类的孢子生于孢子囊。孢子囊可以聚成群，常见于能育叶的背面。",
+    "scope": "通用结构，不鉴定画中的物种或成熟度。",
+    "entity_id": "habitat.trail.r_019.9890.10081",
+    "version": 1,
+    "review_basis": "2026-12-04 Iris 批准此限定内容与适用边界",
+    "action": "翻看叶背",
+    "study": {
+      "texture": "",
+      "points": [
+        {
+          "name": "叶片",
+          "id": "frond",
+          "uv": [
+            0.5,
+            0.45
+          ]
+        }
+      ]
+    },
+    "question": "孢子囊可能出现在哪里？"
+  }
+}
