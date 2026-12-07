@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 	var parent_usec:=Time.get_ticks_usec()-start
 	timing.parent_process_max_usec=maxi(timing.parent_process_max_usec,parent_usec)
 	if syncing:timing.state_sync_calls+=1
-	if initialized:
+	if initialized and soil.is_visible_in_tree():
 		var revision: int=soil.trace_revision
 		soil.track_position(player.position,player.velocity.length()>1 and player.sprite.animation==&"walk")
 		if revision!=soil.trace_revision:

@@ -10,6 +10,9 @@ var shell:Control
 var disc:Control
 var life_heading:Label
 var life_note:Label
+const TOUR_TEXT:=["万物 · 选择想体验的生命","创生 · 体验水滴的一生","图鉴 · 回看认识的万物","手记 · 翻阅已收藏的旅程","归处 · 查看足迹与设置"]
+var tour_time:=0.
+var tour:Control
 var fox_guide:Control
 var life_action:Button
 var selected_life:="fox"
@@ -63,6 +66,12 @@ func _ready()->void:
 		content.add_child(heading)
 		entries[spec[0]]=content
 	tabs.current_tab=0
+	tour=Control.new()
+	add_child(tour)
+	tour.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tour.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	tour.draw.connect(_draw_tour)
+
 
 func mount(owner_shell:Control)->void:
 	shell=owner_shell
@@ -172,7 +181,37 @@ func mount(owner_shell:Control)->void:
 	entries["归处"].add_child(lived)
 	select_life("fox")
 
+func _curve(c:Control,a:Vector2,b:Vector2,bend:Vector2)->void:
+	var ink:=Color("#846936")
+	var control:=(a+b)*.5+bend
+	var segments:=maxi(9,ceili((a.distance_to(control)+control.distance_to(b))/5.))
+	for i in range(0,segments,2):
+		var t:=float(i)/segments
+		var u:=float(i+1)/segments
+		c.draw_line(a.lerp(control,t).lerp(control.lerp(b,t),t),a.lerp(control,u).lerp(control.lerp(b,u),u),ink,2.5,true)
+	var dir:=control.direction_to(b)
+	c.draw_polyline(PackedVector2Array([b-dir*10.+dir.orthogonal()*6.,b,b-dir*10.-dir.orthogonal()*6.]),ink,2.5,true)
+
+func _draw_tour()->void:
+	var i:=floori(tour_time/3.)
+	if i>=TOUR_TEXT.size():return
+	var bar:=tabs.get_tab_bar()
+	var r:=bar.get_tab_rect(i)
+	var tip:Vector2=tour.get_global_transform().affine_inverse()*(bar.get_global_transform()*(r.get_center()+Vector2(0,r.size.y*.5+3)))
+	var x:=clampf(tip.x+20,12,tour.size.x-316)
+	var box:=Rect2(x,tip.y+68,300,44)
+	tour.draw_style_box(ChapterStyle.paper(),box)
+	tour.draw_string(preload("res://assets/ui/fonts/NotoSerifSC.ttf"),box.position+Vector2(0,30),TOUR_TEXT[i],HORIZONTAL_ALIGNMENT_CENTER,300,21,BLUE_INK)
+	_curve(tour,box.position+Vector2(55,0),tip,Vector2(-35,5))
+
 func _process(_delta:float)->void:
+	if is_visible_in_tree() and is_instance_valid(tour) and tour.visible:
+		if tabs.current_tab!=0 or selected_life!="fox":tour_time=15.
+		else:tour_time+=_delta
+		tour.visible=tour_time<15.
+		tour.queue_redraw()
+		fox_guide.visible=not tour.visible and selected_life=="fox" and not life_action.disabled
+
 	if is_instance_valid(fox_hit) and fox_hit.is_visible_in_tree():
 		var at:Vector2=disc.rings[1].get_global_transform_with_canvas()*fox_local
 		fox_hit.position=illustration.get_global_transform_with_canvas().affine_inverse()*at-fox_hit.size*.5
@@ -206,7 +245,7 @@ func select_life(id:String)->void:
 		life_action.text="重历此生" if completed_lives.has("水滴") else "开启此生"
 		life_action.disabled=false
 
-	fox_guide.visible=id=="fox" and not life_action.disabled
+	fox_guide.visible=id=="fox" and not life_action.disabled and not tour.visible
 
 func _draw_fox_guide()->void:
 	var ink:=Color("#705b36")
@@ -215,8 +254,7 @@ func _draw_fox_guide()->void:
 	fox_guide.draw_style_box(paper,Rect2(0,2,164,44))
 	fox_guide.draw_string(preload("res://assets/ui/fonts/NotoSerifSC.ttf"),Vector2(0,31),"进入狐狸世界",HORIZONTAL_ALIGNMENT_CENTER,164,23,Color("#344d45"))
 	var tip:=Vector2(fox_guide.size.x-2,24)
-	fox_guide.draw_dashed_line(Vector2(168,24),tip,ink,3,7)
-	fox_guide.draw_polyline(PackedVector2Array([tip+Vector2(-11,-7),tip,tip+Vector2(-11,7)]),ink,3,true)
+	_curve(fox_guide,Vector2(166,24),tip,Vector2(2,-22))
 
 func _open_life()->void:
 	if selected_life=="fox":shell._open_seven_forest()

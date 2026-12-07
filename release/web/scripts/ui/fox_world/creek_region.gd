@@ -256,6 +256,7 @@ func _process(delta: float) -> void:
 		_sync_elapsed = 0
 		manager.session.update_fox("creek", player.position, Vector2(player.direction, 0))
 	for sprite: Sprite2D in _canopy:
+		if not sprite.is_visible_in_tree():continue
 		var body_center := player.global_position + Vector2(0, -36)
 		var local_point := sprite.to_local(body_center) - sprite.offset
 		var uv := local_point / sprite.texture.get_size()

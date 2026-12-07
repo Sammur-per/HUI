@@ -1,6 +1,6 @@
 # 洄 HUI · 公网试玩源码
 
-[进入游戏](https://play.nian-ai.cn/) · 发布目录 `nav-smooth-v1` · Godot 4.7.2 Compatibility，单线程 WebAssembly。
+[进入游戏](https://play.nian-ai.cn/) · 发布目录 `forest-tour-v1` · Godot 4.7.2 Compatibility，单线程 WebAssembly。
 
 ## 从哪里读起
 
@@ -17,7 +17,7 @@
 2. 执行 `godot --headless --editor --path . --import`，首次建立缓存若报告全局字体尚未导入，在导入完成后重跑确认。用编辑器打开这里的 `project.godot`，按 F5 运行。
 3. 创建 `dist/`，执行 `godot --headless --path . --export-release "HUI Web" dist/index.html`。用 HTTP 服务访问该目录。源码仓库省略构建产物、用户存档与服务端凭据。
 
-## 此次性能核查
+## 上一版导航性能核查
 
 在桌面 Chrome 的 SwiftShader 软件渲染环境，以 1280 × 720 横屏触控模拟，从公网分别打开前后两个版本。对导航、切栏和森林入口各采集约 4.5 秒浏览器动画回调间隔，并检查实际森林启动信号。关闭了隐藏星盘的逐帧更新和遮盖背景的重绘，切场前先呈现遮罩。进入森林仍有长帧，手机 GPU 帧率待真机测量。
 

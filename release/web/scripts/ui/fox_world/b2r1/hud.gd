@@ -70,14 +70,15 @@ func clear_presses()->void:
 	for b:TouchAction in buttons.values():b.clear_touch()
 	knowledge_done.clear_touch();knowledge_close.clear_touch()
 func _process(delta:float)->void:
-	_refresh_context()
 	_elapsed+=delta
 	if _elapsed<.1:return
 	_elapsed=0
+	_refresh_context()
 	if not world.get("play_ready"):status.text="洄 HUI · 正在读取独立探索记录";return
-	var stats:Dictionary=world.call("exploration_stats")
 	status.text=world.region_caption() if world.has_method("region_caption") else "洄 HUI · 溪畔林缘"
-	if world.get("debug_hud"):status.text+="    行迹 %d · 感知 %d · 接触 %d · 知识 %d"%[stats.paths,stats.perception,stats.contacts,stats.knowledge]
+	if world.get("debug_hud"):
+		var stats:Dictionary=world.call("exploration_stats")
+		status.text+="    行迹 %d · 感知 %d · 接触 %d · 知识 %d"%[stats.paths,stats.perception,stats.contacts,stats.knowledge]
 	notice.text=world.get("message")
 	var focused:String=world.get("focused_id")
 	var resting:bool=world.get("actual_speed")<=1. and world.get("stationary_seconds")>=.65

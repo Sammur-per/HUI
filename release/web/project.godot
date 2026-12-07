@@ -17,6 +17,8 @@ ProfileService="*res://scripts/core/profile_service.gd"
 
 [display]
 
+window/dpi/allow_hidpi.web=false
+
 window/subwindows/embed_subwindows=true
 
 window/size/viewport_width=1280
