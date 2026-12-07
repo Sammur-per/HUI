@@ -6,7 +6,7 @@
 
 [![PLAY HUI](https://img.shields.io/badge/PLAY_HUI-开启万物之旅-397C78?style=for-the-badge)](https://play.nian-ai.cn)
 
-[产品理念](#01--关于洄--about)　·　[核心体验](#02--万物之旅--experience)　·　[知识与-ai](#03--知识与-ai--intelligence)　·　[技术与源码](#05--技术架构--architecture)
+[万物之旅](#experience)　·　[狐狸世界](#forest)　·　[知微](#knowledge)　·　[在线体验](#play)　·　[源码](#repository)
 
 </div>
 
@@ -20,101 +20,63 @@
 
 洄 HUI 是一个 AI 原生沉浸式生命体验与知识探索项目。我们希望将自然科学、人文知识与自由探索相连接，让用户以另一种存在的视角重新认识世界。
 
-## 02 / 万物之旅 · Experience
+**历万物之生，见天地之广。**
 
-<table>
-<tr>
-<td width="50%">
+<a id="experience"></a>
+## 万物之旅 · Experience
 
-![01](https://img.shields.io/badge/01-万物星盘-294B60?style=flat-square)
+万物星盘 → 入境 → 初觉 → 自由探索 → 知微 → 洄归
 
-**选择另一种存在**
+<table><tr><td width="50%"><img src="docs/showcase/star-chart.jpg" alt="万物星盘中选择赤狐或水滴"><br><b>从星盘出发</b><br>选择赤狐，走进「林间初醒」。</td><td width="50%"><img src="docs/showcase/fox-world.jpg" alt="狐狸苏醒后在林间草地自由探索"><br><b>从身体开始认识世界</b><br>初觉结束后，轻触开始探索。沿浅色小径走，或停在草木旁倾听。</td></tr></table>
 
-从万物星盘出发，开启一段新的生命体验。
+<a id="forest"></a>
+## 首个生命世界 · The Fox World
 
-</td>
-<td width="50%">
+<img src="docs/showcase/fox-world.jpg" width="100%" alt="公网试玩实录，狐狸位于草木与小径之间，右侧显示感知入口">
 
-![02](https://img.shields.io/badge/02-入境探索-507D91?style=flat-square)
+林间初醒、小径、花间空地、百鸟林、古树、清溪与岩坡共享一片连续的森林。草木随风摆动，桥下的溪水仍在流。松鼠有自己的觅食与警觉行为。图中是玩家跟随镜头，来自线上 V1；当前试玩入口已更新探索指引。
 
-**亲历生命的世界**
+<a id="knowledge"></a>
+## 知微 · Knowledge
 
-以狐狸等生命的视角感知环境，自由探索。
+初次入林，顺着气流走近草叶上的暖金星光。点开插画，看看叶片怎样借助阳光制造养分；再点画面，回到刚才站立的草地。十五张插画对应十五处林间细节。古树另设结构观察与循水演绎，供玩家深入探究。
 
-</td>
-</tr>
-<tr>
-<td>
+## AI 创生与知乎知识生态 · Intelligence
 
-![03](https://img.shields.io/badge/03-知微-628D87?style=flat-square)
+~~~mermaid
+flowchart LR
+ A[生命旅程] --> B[记录真实经历]
+ B --> C[画卷与生命手记]
+ B --> D[服务端 AI 接口]
+ D --> E[受约束的生成结果]
+ classDef sea fill:#082737,color:#D8DDD8,stroke:#507D91
+ classDef green fill:#397C78,color:white
+ class A,B sea
+ class C,D,E green
+~~~
 
-**发现现象背后的知识**
+游戏已实现离线记录与手记。项目保留服务端 AI 接口，本次公网版本的在线调用待验证。知乎授权检索仍待接入验收。
 
-通过科学插图、情境交互与知识解释深入理解自然。
+<a id="play"></a>
+## 在线体验 · Play
 
-</td>
-<td>
+**[在浏览器中进入洄 HUI →](https://play.nian-ai.cn/)**
 
-![04](https://img.shields.io/badge/04-洄归-397C78?style=flat-square)
+推荐桌面 Chrome。首次进入需要加载约 145 MB 的引擎与游戏数据。点击「入洄」，选择「赤狐」。方向键移动，Shift 奔跑；手机横持，用左下摇杆移动，右侧按钮感知。第一次试玩建议先找到草叶星光，再去溪边寻找木桥。
 
-**携理解而归**
+## 技术架构 · Architecture
 
-将探索经历与知识沉淀为个人体验，是项目持续发展的方向。
+Godot 4.7.2 通过 Compatibility 渲染器输出单线程 WebAssembly。Nginx 提供 HTTPS 固定入口，浏览器从独立版本目录下载引擎与 PCK。客户端负责输入、生态模拟与旅程记录，AI 凭据仅由服务端持有。
 
-</td>
-</tr>
-</table>
+<a id="repository"></a>
+## 快速开始与源码 · Repository
 
-首个体验世界以狐狸与森林生态为主题。项目持续开发中，具体可用功能以实际构建为准。
+用对应版本的 Godot 打开仓库根目录的 project.godot，按 F5 启动主场景。场景位于 scenes/，游戏逻辑位于 scripts/，世界配置与素材分别位于 data/ 和 assets/。仓库开发约定见[开发工作流](docs/dev-workflow.md)。当前线上候选与仓库源码仍在整合。
 
-## 03 / 知识与 AI · Intelligence
+## 开发路线与团队 · Roadmap & Credits
 
-洄探索将情境化知识交互、可信知识检索与 AI 辅助世界构建相连接。
-
-**体验 → 好奇 → 知识 → 追问 → 理解**
-
-知乎知识服务与创生引擎是持续迭代方向，不代表所有规划能力均已上线。
-
-## 04 / 开启体验 · Play
-
-[进入洄 HUI](https://play.nian-ai.cn)
-
-建议使用桌面 Chrome 或 Edge 浏览器，首次加载可能需要等待。线上体验与源码版本可能存在时间差。
+洄 HUI 项目团队正在补齐移动端实走、逐张知识动画和浏览器存档回归。游戏内公开试玩的授权与原始插画、字体、音乐的再分发许可分别管理。
 
 ---
-
-## 05 / 技术架构 · Architecture
-
-![Godot](https://img.shields.io/badge/Godot-4.x-507D91?style=flat-square&logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-294B60?style=flat-square) ![Python](https://img.shields.io/badge/Python-628D87?style=flat-square&logo=python&logoColor=white) ![Web](https://img.shields.io/badge/Web-0B3447?style=flat-square)
-
-- **Godot / GDScript** — 二维场景、角色控制与交互。
-- **Python** — 知识与 AI 服务相关实现。
-- **Web / Nginx** — 浏览器体验与固定 HTTPS 入口。
-
-## 06 / 项目结构 · Repository
-
-| 目录 | 内容 |
-| --- | --- |
-| [assets](assets/) | 游戏资源 |
-| [data](data/) | 数据资源 |
-| [scenes](scenes/) | 场景 |
-| [scripts](scripts/) | 游戏逻辑 |
-| [server](server/) | 服务端 |
-| [tools](tools/) | 工程工具 |
-| [docs](docs/) | 项目文档 |
-
-本地开发请使用与项目匹配的 Godot 版本打开项目工程，并参照仓库内的实际配置及文档。
-
-## 07 / 开发状态与许可 · Status
-
-本仓库持续更新。尚未完成或验证的能力不视为正式交付。代码及第三方素材的使用权限以各自许可为准。
-
----
-
-<div align="center">
 
 **从现实出发，向万物而行，携理解而归。**
-
-HUI · 洄
-
-</div>
