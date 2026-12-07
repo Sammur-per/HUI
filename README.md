@@ -27,14 +27,14 @@
 
 万物星盘 → 入境 → 初觉 → 自由探索 → 知微 → 洄归
 
-<table><tr><td width="50%"><img src="docs/showcase/star-chart.jpg" alt="万物星盘中选择赤狐或水滴"><br><b>从星盘出发</b><br>选择赤狐，走进「林间初醒」。</td><td width="50%"><img src="docs/showcase/fox-world.jpg" alt="狐狸苏醒后在林间草地自由探索"><br><b>从身体开始认识世界</b><br>初觉结束后，轻触开始探索。沿浅色小径走，或停在草木旁倾听。</td></tr></table>
+<table><tr><td width="50%"><a href="docs/showcase/star-chart.png"><img src="docs/showcase/star-chart.png" alt="三环万物星盘与中央入洄入口"></a><br><b>从星盘出发</b><br>选择赤狐，走进「林间初醒」。</td><td width="50%"><a href="docs/showcase/exploration.png"><img src="docs/showcase/exploration.png" alt="林间初醒，狐狸身旁可见第一束微光的方向提示"></a><br><b>从身体开始认识世界</b><br>初觉结束后，轻触开始探索。沿浅色小径走，或停在草木旁倾听。</td></tr></table>
 
 <a id="forest"></a>
 ## 首个生命世界 · The Fox World
 
-<img src="docs/showcase/fox-world.jpg" width="100%" alt="公网试玩实录，狐狸位于草木与小径之间，右侧显示感知入口">
+<a href="docs/showcase/forest.png"><img src="docs/showcase/forest.png" width="100%" alt="七区森林全景，左侧花间空地、中央清溪木桥和右上古树由浅色小径连接"></a>
 
-林间初醒、小径、花间空地、百鸟林、古树、清溪与岩坡共享一片连续的森林。草木随风摆动，桥下的溪水仍在流。松鼠有自己的觅食与警觉行为。图中是玩家跟随镜头，来自线上 V1；当前试玩入口已更新探索指引。
+林间初醒、小径、花间空地、百鸟林、古树、清溪与岩坡共享一片连续的森林。草木随风摆动，桥下的溪水仍在流。松鼠有自己的觅食与警觉行为。上图取自当前游戏场景的全景镜头，点击可查看 2172 × 724 原图，沿小径辨认七个区域。
 
 <a id="knowledge"></a>
 ## 知微 · Knowledge
