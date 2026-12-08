@@ -111,10 +111,10 @@
   "world_search": "搜索你想体验的生命或事物",
   "world_explore": "探索万物",
   "world_recent": "上次玩到",
-  "world_builtin": "内置游戏",
-  "world_empty_search": "这个分类还没有内置游戏。",
+  "world_builtin": "推荐体验",
+  "world_empty_search": "这个分类暂时没有推荐体验。",
   "world_no_match": "没有找到匹配的一生，试试其他名称或分类。",
-  "world_no_recent": "还没有上次进度，选一个内置游戏开始。",
+  "world_no_recent": "还没有旅程记录，选一段推荐体验开始。",
   "world_landing_line": "世界，从此处开始。",
   "world_library_back": "返回星盘",
   "world_categories": [
